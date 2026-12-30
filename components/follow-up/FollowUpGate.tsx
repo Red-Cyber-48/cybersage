@@ -2,12 +2,13 @@
 
 import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
-import { accountStore, type Profile } from "@/lib/account";
+import { accountStore, isWaitingForCheck, type Profile } from "@/lib/account";
 import { loadFollowUp, useFollowUp, type FollowUp } from "@/lib/follow-up";
 import type { Lang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 import { AccountsDisabled, SignInLinks } from "../AccountNotice";
 import { Icon } from "../icons";
+import { OrganisationPending } from "./OrganisationPending";
 
 const texts = {
   fr: {
@@ -38,11 +39,13 @@ type FollowUpGateProps = {
   lang: Lang;
   /** The first page of the space has no "back" link. */
   isHome?: boolean;
+  /** Also open to an organisation that has not been checked yet. */
+  isOpenToAll?: boolean;
   children: (space: { profile: Profile; data: FollowUp }) => ReactNode;
 };
 
 /** Opens the space to supervisors only, once their data has arrived. */
-export function FollowUpGate({ lang, isHome = false, children }: FollowUpGateProps) {
+export function FollowUpGate({ lang, isHome = false, isOpenToAll = false, children }: FollowUpGateProps) {
   const text = texts[lang];
   const account = accountStore.use();
   const { status, data } = useFollowUp();
@@ -80,6 +83,10 @@ export function FollowUpGate({ lang, isHome = false, children }: FollowUpGatePro
         )}
       </>
     );
+  }
+
+  if (account.status === "supervisor" && isWaitingForCheck(account.profile) && !isOpenToAll) {
+    return <OrganisationPending lang={lang} name={account.profile.display_name} />;
   }
 
   if (account.status !== "supervisor" || status !== "ready") {

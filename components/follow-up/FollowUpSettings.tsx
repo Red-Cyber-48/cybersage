@@ -12,6 +12,7 @@ const texts = {
   fr: {
     title: "Mon profil",
     name: "Le nom que voient vos élèves",
+    verified: "Ce nom a été vérifié : il ne peut plus changer.",
     phone: "Votre téléphone",
     phoneHint: "Vos élèves auront un bouton pour vous appeler en cas de doute. Laissez vide si vous ne voulez pas.",
     save: "Enregistrer",
@@ -28,6 +29,7 @@ const texts = {
   en: {
     title: "My profile",
     name: "The name your students see",
+    verified: "This name has been checked: it can no longer change.",
     phone: "Your phone number",
     phoneHint: "Your students will have a button to call you when in doubt. Leave it empty if you prefer.",
     save: "Save",
@@ -45,7 +47,7 @@ const texts = {
 
 export function FollowUpSettings({ lang }: { lang: Lang }) {
   return (
-    <FollowUpGate lang={lang}>
+    <FollowUpGate lang={lang} isOpenToAll>
       {({ profile }) => <Settings key={profile.id} lang={lang} profile={profile} />}
     </FollowUpGate>
   );
@@ -78,9 +80,12 @@ function Settings({ lang, profile }: { lang: Lang; profile: Profile }) {
       <form onSubmit={save}>
         <div className="field">
           <label htmlFor="profile-name">{text.name}</label>
+          {profile.verified_at && <span id="profile-name-hint">{text.verified}</span>}
           <input
             id="profile-name"
             required
+            readOnly={Boolean(profile.verified_at)}
+            aria-describedby={profile.verified_at ? "profile-name-hint" : undefined}
             maxLength={80}
             value={name}
             onChange={(event) => setName(event.target.value)}

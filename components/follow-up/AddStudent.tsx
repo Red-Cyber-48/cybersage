@@ -37,6 +37,7 @@ const texts = {
       "unknown-code": "Ce code n’existe pas, ou il est trop ancien. Demandez-en un nouveau.",
       "too-many-attempts": "Trop d’essais. Attendez une heure, puis réessayez.",
       "wrong-account": "Ce code ne marche pas avec votre compte.",
+      "too-many-students": "Vous ne pouvez plus inscrire d’élève. Un compte famille en accepte dix, un établissement cinq cents.",
       failed: "Cela n’a pas marché. Vérifiez votre connexion, puis réessayez.",
     },
   },
@@ -65,6 +66,7 @@ const texts = {
       "unknown-code": "This code does not exist, or it is too old. Ask for a new one.",
       "too-many-attempts": "Too many tries. Wait an hour, then try again.",
       "wrong-account": "This code does not work with your account.",
+      "too-many-students": "You cannot register more students. A family account accepts ten, an organisation five hundred.",
       failed: "It did not work. Check your connection, then try again.",
     },
   },
@@ -112,8 +114,9 @@ function AddStudentForm({ lang, profile, groups }: AddStudentFormProps) {
     setIsWorking(true);
     try {
       setError(await action());
-    } catch {
-      setError("failed");
+    } catch (problem) {
+      const isFull = (problem as { message?: string }).message === "Too many students";
+      setError(isFull ? "too-many-students" : "failed");
     }
     setIsWorking(false);
   }

@@ -42,6 +42,7 @@ const texts: Record<
     organisation: [
       "Résidence, club, association, mairie, centre social : inscrivez vos élèves avec un simple prénom, et rangez-les dans plusieurs groupes.",
       "Un carnet de notes, un graphique des thèmes à retravailler, un rapport chaque mois, et un label à afficher quand le groupe a réussi.",
+      "Nous vérifions chaque établissement à la main avant d’ouvrir son espace. Personne ne peut donc prendre son nom.",
     ],
     stepsTitle: "Comment commencer",
     steps: [
@@ -69,6 +70,7 @@ const texts: Record<
     organisation: [
       "Care home, club, charity, town hall, community centre: register your students with just a first name, and sort them into several groups.",
       "A gradebook, a chart of the themes to work on, a report every month, and a label to display when the group has succeeded.",
+      "We check every organisation by hand before opening its space, so nobody can use its name.",
     ],
     stepsTitle: "How to start",
     steps: [

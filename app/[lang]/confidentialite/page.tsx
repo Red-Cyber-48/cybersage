@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { toLang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 type Section = { title: string; paragraphs?: string[]; list?: string[] };
 
@@ -62,6 +63,13 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
           "Le site n’affiche pas de publicité, ne vend rien et ne mesure pas vos visites. Il ne vous demandera jamais votre numéro de carte ni un code de votre banque.",
         ],
       },
+      {
+        title: "Nous écrire",
+        paragraphs: [
+          `Pour une question sur vos données : ${CONTACT_EMAIL}`,
+          "C’est une adresse d’exemple, car ce site est un projet d’école. Personne ne reçoit encore ces messages.",
+        ],
+      },
     ],
     help: "Je me sers du site sans compte",
   },
@@ -119,6 +127,13 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "No advertising",
         paragraphs: [
           "The site shows no advertising, sells nothing and does not track your visits. It will never ask for your card number or a code from your bank.",
+        ],
+      },
+      {
+        title: "Write to us",
+        paragraphs: [
+          `For a question about your data: ${CONTACT_EMAIL}`,
+          "This is an example address, because this site is a school project. Nobody receives these messages yet.",
         ],
       },
     ],

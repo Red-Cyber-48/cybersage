@@ -93,6 +93,8 @@ docs/         la reprise du projet, l'avancement et les captures
 
 **Les droits dans la base de données.** Le navigateur parle directement à Supabase. Ce qui protège les données, ce sont les règles écrites dans `supabase/migrations` : pour chaque table, qui peut lire ou écrire quelle ligne. `tests/database.test.ts` les vérifie en se faisant passer pour chaque type de personne.
 
+**Des établissements vérifiés.** Un établissement ne peut inscrire personne avant d'avoir été validé à la main. Sinon, n'importe qui pourrait prendre le nom d'une résidence pour tromper ses habitants.
+
 **Pas de mot de passe pour l'élève.** Un établissement inscrit quelqu'un avec un prénom et reçoit un numéro à dix chiffres, à imprimer sur une carte. La base ne garde que l'empreinte de ce numéro. Dix erreurs bloquent les essais pendant une heure.
 
 **Les notifications.** Le navigateur envoie seulement l'identifiant de la question. Le serveur la relit lui-même dans la base, puis décide qui prévenir. Une fois par jour, une tâche envoie les rappels et efface ce qui ne doit pas être gardé.

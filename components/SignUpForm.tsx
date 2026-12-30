@@ -26,6 +26,7 @@ const texts = {
     email: "Votre e-mail",
     password: "Choisissez un mot de passe",
     passwordHint: "Au moins dix caractères. Trois mots sans rapport entre eux, c’est facile à retenir et difficile à deviner.",
+    check: "Nous vérifions chaque établissement avant d’ouvrir son espace. Écrivez son nom officiel : il ne pourra plus changer ensuite.",
     data: "Nous gardons seulement ce qui est écrit ici et vos progrès.",
     dataLink: "Voir le détail",
     submit: "Créer mon compte",
@@ -54,6 +55,7 @@ const texts = {
     email: "Your e-mail address",
     password: "Choose a password",
     passwordHint: "At least ten characters. Three unrelated words are easy to remember and hard to guess.",
+    check: "We check every organisation before opening its space. Write its official name: it cannot change afterwards.",
     data: "We only keep what is written here and your progress.",
     dataLink: "See the details",
     submit: "Create my account",
@@ -153,8 +155,10 @@ export function SignUpForm({ lang }: { lang: Lang }) {
       </h1>
       <div className="field">
         <label htmlFor="name">{text.names[role]}</label>
+        {role === "organisation" && <span id="name-hint">{text.check}</span>}
         <input
           id="name"
+          aria-describedby={role === "organisation" ? "name-hint" : undefined}
           required
           maxLength={role === "learner" ? 60 : 80}
           autoComplete={role === "organisation" ? "organization" : "given-name"}

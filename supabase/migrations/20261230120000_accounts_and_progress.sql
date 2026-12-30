@@ -21,6 +21,9 @@ create table public.profiles (
   display_name text not null check (char_length(trim(display_name)) between 1 and 80),
   -- Only shown to the students this person follows, for the "call my relative" button.
   phone text check (phone ~ '^\+?[0-9]{6,15}$'),
+  -- Only for organisations: empty until someone has checked that the request really comes
+  -- from them. The browser can read this date but never write it.
+  verified_at timestamptz,
   created_at timestamptz not null default now()
 );
 
@@ -201,6 +204,16 @@ language sql stable security definer set search_path = '' as $$
   );
 $$;
 
+-- Who may add students and accept invitations: relatives, and organisations once verified.
+create function private.can_follow() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (
+    select 1 from public.profiles
+    where id = (select auth.uid())
+      and (role = 'family' or (role = 'organisation' and verified_at is not null))
+  );
+$$;
+
 -- True when this follow-up belongs to the care home, club... that registered the student.
 -- The student sees it but cannot end it: only the organisation can.
 create function private.is_required_follow_up(target_student uuid, target_supervisor uuid) returns boolean
@@ -209,7 +222,8 @@ language sql stable security definer set search_path = '' as $$
     select 1
     from public.students s
     join public.profiles p on p.id = s.created_by
-    where s.id = target_student and s.created_by = target_supervisor and p.role = 'organisation'
+    where s.id = target_student and s.created_by = target_supervisor
+      and p.role = 'organisation' and p.verified_at is not null
   );
 $$;
 
@@ -393,12 +407,14 @@ declare
   me uuid := auth.uid();
   new_student uuid;
 begin
-  if not exists (
-    select 1 from public.profiles where id = me and role in ('organisation', 'family')
-  ) then
-    raise exception 'Only a supervisor can add a student';
+  if not private.can_follow() then
+    raise exception 'Only a relative or a verified organisation can add a student';
   end if;
-  if (select count(*) from public.students where created_by = me) >= 500 then
+  -- A family stays small. Otherwise a "family" account could replace an organisation
+  -- that nobody has verified.
+  if (select count(*) from public.students where created_by = me) >= (
+    select case role when 'family' then 10 else 500 end from public.profiles where id = me
+  ) then
     raise exception 'Too many students';
   end if;
   if target_group is not null and not private.owns_group(target_group) then
@@ -553,7 +569,7 @@ begin
     values (me, (result.match).student_id)
     on conflict (user_id) do update set student_id = excluded.student_id;
   else
-    if my_role is null or my_role = 'learner' then
+    if not private.can_follow() then
       return jsonb_build_object('status', 'wrong-account');
     end if;
     insert into public.supervisions (student_id, supervisor_id)
@@ -701,6 +717,52 @@ begin
     and not exists (select 1 from public.student_logins where student_id = s.id);
 end;
 $$;
+
+-- The name was part of the check: once verified, an organisation cannot take another one.
+-- auth.uid() is empty in the Supabase dashboard, where a spelling mistake can be corrected.
+create function private.protect_verified_name() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if auth.uid() is not null then
+    raise exception 'The name of a verified organisation cannot be changed';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function private.protect_verified_name() from public;
+create trigger protect_verified_name before update of display_name on public.profiles
+  for each row
+  when (old.verified_at is not null and new.display_name is distinct from old.display_name)
+  execute function private.protect_verified_name();
+
+-- The two tools below are for the person who runs the site, in the Supabase SQL editor.
+-- The browser cannot reach them. How to check an organisation: see docs/HANDOFF.md.
+
+create view private.organisations_to_verify as
+  select p.display_name as name, u.email, p.phone, p.created_at
+  from public.profiles p join auth.users u on u.id = p.id
+  where p.role = 'organisation' and p.verified_at is null
+  order by p.created_at;
+revoke all on private.organisations_to_verify from public, anon, authenticated;
+
+-- Opens the space of an organisation. The name must be given too, exactly as it was checked,
+-- in case the organisation changed it in the meantime.
+create function private.verify_organisation(account_email text, checked_name text)
+returns text
+language plpgsql set search_path = '' as $$
+begin
+  update public.profiles p set verified_at = now()
+  from auth.users u
+  where u.id = p.id and lower(u.email) = lower(trim(account_email))
+    and p.role = 'organisation' and p.display_name = trim(checked_name)
+    and p.verified_at is null;
+  if not found then
+    raise exception 'No organisation is waiting with this e-mail address and this name';
+  end if;
+  return trim(checked_name) || ' is verified';
+end;
+$$;
+revoke all on function private.verify_organisation(text, text) from public;
 
 -- When a follow-up ends, the student also leaves the groups of that supervisor.
 create function private.leave_groups() returns trigger

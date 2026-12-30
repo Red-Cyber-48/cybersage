@@ -14,6 +14,7 @@ const SUPABASE_STUB = `
   create schema auth;
   create table auth.users (
     id uuid primary key default gen_random_uuid(),
+    email text unique,
     is_anonymous boolean not null default false,
     created_at timestamptz not null default now()
   );
@@ -53,19 +54,30 @@ async function call(user: User, expression: string, values: unknown[] = []) {
   return (await as(user, `select ${expression} as value`, values))[0].value;
 }
 
+let userCount = 0;
+
 async function createUser(isAnonymous = false): Promise<User> {
   const [row] = await asOwner(
-    "insert into auth.users (is_anonymous) values ($1) returning id",
-    [isAnonymous],
+    "insert into auth.users (is_anonymous, email) values ($1, $2) returning id",
+    [isAnonymous, isAnonymous ? null : `person${++userCount}@test.example`],
   );
   return { id: row.id as string, isAnonymous };
 }
 
-async function createAccount(role: string, name: string): Promise<User> {
+/** Organisations are verified at once, unless the test is about the check itself. */
+async function createAccount(role: string, name: string, isVerified = true): Promise<User> {
   const user = await createUser();
   await call(user, "public.set_up_account($1::public.account_role, $2)", [role, name]);
+  if (role === "organisation" && isVerified) await verify(user, name);
   return user;
 }
+
+/** What the person who runs the site does in the Supabase SQL editor. */
+const verify = (user: User, name: string) =>
+  asOwner(
+    "select private.verify_organisation((select email from auth.users where id = $1), $2)",
+    [user.id, name],
+  );
 
 /** A supervisor adds a student, who then signs in with the number on their card. */
 async function createConnectedStudent(supervisor: User, name: string) {
@@ -108,7 +120,7 @@ describe("accounts", () => {
   test("a device with a student number cannot become a supervisor", async () => {
     const visitor = await createUser(true);
     await assert.rejects(call(visitor, "public.set_up_account('family', 'Fake')"), /e-mail/);
-    await assert.rejects(call(visitor, "public.create_student('Someone')"), /supervisor/);
+    await assert.rejects(call(visitor, "public.create_student('Someone')"), /Only a relative/);
   });
 
   test("nobody can change their role or read the profile of a stranger", async () => {
@@ -184,6 +196,55 @@ describe("student number", () => {
       call(family, "public.create_access_code($1, 'login')", [id]),
       /Not allowed/,
     );
+  });
+});
+
+describe("verified organisations", () => {
+  test("an organisation that nobody has checked can neither add nor follow anyone", async () => {
+    const home = await createAccount("organisation", "Les Tilleuls", false);
+    await assert.rejects(call(home, "public.create_student('Dominique')"), /verified organisation/);
+
+    const learner = await createAccount("learner", "Alix");
+    const [{ id }] = await as(learner, "select id from public.students");
+    const code = await call(learner, "public.create_access_code($1, 'supervision')", [id]);
+    const answer = (await call(home, "public.redeem_code($1)", [code])) as Row;
+    assert.equal(answer.status, "wrong-account");
+    assert.deepEqual(await as(home, "select * from public.students"), []);
+
+    const waiting = await asOwner("select name from private.organisations_to_verify");
+    assert.deepEqual(waiting, [{ name: "Les Tilleuls" }]);
+    await verify(home, "Les Tilleuls");
+    assert.ok(await call(home, "public.create_student('Dominique')"));
+    assert.deepEqual(await asOwner("select * from private.organisations_to_verify"), []);
+  });
+
+  test("an organisation cannot verify itself", async () => {
+    const home = await createAccount("organisation", "Les Tilleuls", false);
+    await assert.rejects(as(home, "update public.profiles set verified_at = now()"), /denied/);
+    await assert.rejects(call(home, "private.verify_organisation('a', 'b')"), /denied/);
+    await assert.rejects(as(home, "select * from private.organisations_to_verify"), /denied/);
+  });
+
+  test("the checked name is the one that stays", async () => {
+    const home = await createAccount("organisation", "Les Tilleuls", false);
+    await as(home, "update public.profiles set display_name = 'Ma banque'");
+    await assert.rejects(verify(home, "Les Tilleuls"), /No organisation is waiting/);
+
+    await as(home, "update public.profiles set display_name = 'Les Tilleuls'");
+    await verify(home, "Les Tilleuls");
+    await assert.rejects(
+      as(home, "update public.profiles set display_name = 'Ma banque'"),
+      /cannot be changed/,
+    );
+    // The phone number can still change, and the site owner can correct the name.
+    await as(home, "update public.profiles set display_name = 'Les Tilleuls', phone = '0199001234'");
+    await asOwner("update public.profiles set display_name = 'Les Tilleuls bleus'");
+  });
+
+  test("a family account stays small", async () => {
+    const family = await createAccount("family", "Camille");
+    for (let i = 0; i < 10; i++) await call(family, "public.create_student('Dominique')");
+    await assert.rejects(call(family, "public.create_student('Dominique')"), /Too many students/);
   });
 });
 

@@ -8,10 +8,14 @@ import { getSupabase, isAccountEnabled, mayBeSignedIn, unwrap } from "./supabase
 
 export type Role = "organisation" | "family" | "learner";
 
-export type Profile = { id: string; role: Role; display_name: string; phone: string | null };
+export type Profile = { id: string; role: Role; display_name: string; phone: string | null; verified_at: string | null };
+
+/** Relatives can start at once. An organisation waits until it has been checked by hand. */
+export const isWaitingForCheck = (profile: Profile) =>
+  profile.role === "organisation" && !profile.verified_at;
 
 /** Someone who follows a student. "Required": only the organisation can end this follow-up. */
-export type Follower = Pick<Profile, "id" | "display_name" | "phone" | "role"> & {
+export type Follower = Pick<Profile, "id" | "display_name" | "phone" | "role" | "verified_at"> & {
   isRequired: boolean;
 };
 
@@ -32,7 +36,7 @@ export const accountStore = createLocalStore<Account>("account", { status: "load
 async function readAccount(user: User): Promise<Account> {
   const supabase = await getSupabase();
   const findProfile = () =>
-    unwrap(supabase.from("profiles").select("id, role, display_name, phone").eq("id", user.id));
+    unwrap(supabase.from("profiles").select("id, role, display_name, phone, verified_at").eq("id", user.id));
 
   let [profile] = (await findProfile()) as Profile[];
   // First visit after the confirmation e-mail: the choices made at sign-up are applied now.
@@ -57,7 +61,7 @@ async function readAccount(user: User): Promise<Account> {
     unwrap(
       supabase
         .from("supervisions")
-        .select("profiles(id, display_name, phone, role)")
+        .select("profiles(id, display_name, phone, role, verified_at)")
         .eq("student_id", login.student_id)
         .order("created_at"),
     ),
@@ -67,7 +71,11 @@ async function readAccount(user: User): Promise<Account> {
     .flatMap((row) => row.profiles as unknown as Omit<Follower, "isRequired">)
     .map((follower) => ({
       ...follower,
-      isRequired: follower.role === "organisation" && follower.id === student.created_by,
+      // The same rule as private.is_required_follow_up() in the database.
+      isRequired:
+        follower.role === "organisation" &&
+        Boolean(follower.verified_at) &&
+        follower.id === student.created_by,
     }));
 
   return {

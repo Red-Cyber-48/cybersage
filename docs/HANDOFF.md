@@ -23,8 +23,20 @@ Le site est complet et testé en local, avec et sans comptes. Il reste la mise e
 4. **Clés de notification.** `npx web-push generate-vapid-keys`
 5. **Vercel.** *Settings > Environment Variables* : ajouter les six variables de `.env.example`, puis relancer un déploiement. Seules celles qui commencent par `NEXT_PUBLIC_` sont visibles dans le navigateur.
 6. **GitHub.** *Settings > Secrets and variables > Actions* : ajouter `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY`.
-7. **Confidentialité.** Ajouter une adresse de contact dans `app/[lang]/confidentialite/page.tsx`. Elle est nécessaire dès que de vraies personnes ouvrent un compte.
-8. **Essai.** Créer un établissement, ajouter un élève, ouvrir le site sur un téléphone avec son numéro, envoyer un doute, y répondre.
+7. **Contact.** L'adresse affichée sur « Vos données » est inventée, et la page le dit. Avant que de vraies personnes ouvrent un compte, mettre une vraie adresse dans `lib/site.ts` (`CONTACT_EMAIL`) et retirer la phrase « C'est une adresse d'exemple » dans `app/[lang]/confidentialite/page.tsx`.
+8. **Essai.** Créer un établissement, le valider (voir plus bas), ajouter un élève, ouvrir le site sur un téléphone avec son numéro, envoyer un doute, y répondre.
+
+## Valider un établissement
+
+Un établissement qui crée un compte voit un écran d'attente. Il ne peut inscrire ou suivre personne avant d'être validé. Tout se fait dans Supabase, *SQL Editor* :
+
+1. Voir les demandes : `select * from private.organisations_to_verify;`
+2. Chercher soi-même le numéro public de l'établissement, sur son site officiel ou dans un annuaire. Ne pas utiliser celui de la demande.
+3. Appeler, et demander si la personne qui a cet e-mail a bien ouvert un compte.
+4. Si oui : `select private.verify_organisation('E-MAIL', 'NOM EXACT');`
+5. Si non : supprimer le compte dans *Authentication > Users*.
+
+Une fois validé, un établissement ne peut plus changer de nom. Une faute se corrige dans *Table Editor > profiles*. Aucun message ne prévient qu'une demande est arrivée : il faut regarder la liste de temps en temps.
 
 ## Les tâches automatiques
 
@@ -41,6 +53,7 @@ GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans
 - **Une seule fonction « J'ai un doute ».** Vérification, photo et avis d'un proche sont dans le même parcours.
 - **« Stop » gagne toujours.** Si deux proches répondent, un « Stop » remplace un « C'est bon », jamais l'inverse.
 - **Le lien avec l'établissement.** Un élève inscrit par un établissement ne peut pas retirer ce lien, sinon le suivi n'aurait plus de sens. Il en est averti avant d'accepter, puis sur « Mes proches ». Tous les autres liens se retirent à tout moment. La règle est dans la base (`private.is_required_follow_up`), pas seulement dans l'interface.
+- **Un établissement est validé à la main.** La règle est dans la base (`private.can_follow`), pas seulement à l'écran.
 - **La banque et les services restent sur l'appareil.** Ils servent à personnaliser les exemples. Ils ne sont jamais envoyés.
 - **Pas de rappel après deux mois de silence.** Et jamais plus d'un par semaine.
 - **Trois questions par essai, sur six.** Les notes restent « sur 3 », et on réussit toujours à partir de 2. Les questions déjà vues sont notées sur l'appareil seulement.
@@ -51,7 +64,7 @@ GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans
 
 ## Limites connues
 
-- **Un établissement n'est pas vérifié.** N'importe qui peut créer ce type de compte, sous n'importe quel nom. L'écran d'acceptation demande donc à l'élève de vérifier qui lui a donné le numéro. Avant une grande diffusion, il faudrait valider chaque établissement à la main.
+- **Un compte famille n'est pas vérifié.** N'importe qui peut en créer un, sous n'importe quel nom. Il est donc limité à dix élèves inscrits, et l'écran d'acceptation dit que le numéro ne vient pas d'un établissement vérifié.
 - **Un proche peut se tromper.** Si l'outil voyait un risque très élevé, un « C'est bon » s'affiche avec un avertissement.
 - **Les comptes inactifs restent.** Aucune durée maximale n'est encore fixée. Il faudra en choisir une et l'écrire sur la page « Vos données ».
 - **Pas de sauvegarde automatique** avec l'offre gratuite de Supabase.

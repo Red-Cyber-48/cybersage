@@ -2,6 +2,13 @@ import type { Translated } from "./i18n.ts";
 
 export const SITE_NAME = "Cyber-Sage";
 
+/**
+ * An invented address: ".example" is reserved, so no message can reach a stranger.
+ * Replace it, and the sentence next to it in app/[lang]/confidentialite/page.tsx,
+ * before real people open accounts.
+ */
+export const CONTACT_EMAIL = "contact@cyber-sage.example";
+
 export const siteTitle: Translated<string> = {
   fr: `${SITE_NAME} : apprendre à éviter les arnaques`,
   en: `${SITE_NAME}: learn how to avoid scams`,

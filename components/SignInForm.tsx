@@ -25,7 +25,8 @@ const texts = {
     next: "Continuer",
     hello: (name: string) => `Bonjour ${name}`,
     followed: (names: string) => `${names} verra vos progrès et vos notes, pour vous aider.`,
-    required: "C’est cet établissement qui gère votre inscription : lui seul peut arrêter ce suivi.",
+    required: "C’est un établissement que nous avons vérifié. Il gère votre inscription : lui seul peut arrêter ce suivi.",
+    notChecked: "Ce numéro ne vient pas d’un établissement vérifié. Il doit venir d’un proche.",
     beware: "Acceptez seulement si vous connaissez vraiment ces personnes et qu’elles vous ont donné ce numéro. Quelqu’un vous l’a dicté au téléphone sans que vous le connaissiez ? Raccrochez.",
     itsMe: "C’est bien moi",
     notMe: "Ce n’est pas moi",
@@ -54,7 +55,8 @@ const texts = {
     next: "Continue",
     hello: (name: string) => `Hello ${name}`,
     followed: (names: string) => `${names} will see your progress and your grades, to help you.`,
-    required: "This organisation manages your registration: only they can end this follow-up.",
+    required: "This is an organisation that we have checked. It manages your registration: only they can end this follow-up.",
+    notChecked: "This number does not come from a verified organisation. It must come from someone close to you.",
     beware: "Accept only if you really know these people and they gave you this number. Did a stranger read it to you over the phone? Hang up.",
     itsMe: "Yes, it is me",
     notMe: "It is not me",
@@ -156,8 +158,8 @@ export function SignInForm({ lang }: { lang: Lang }) {
             {text.followed(new Intl.ListFormat(lang).format(preview.supervisors))}
           </p>
         )}
-        {preview.isRequired && <p className="prose">{text.required}</p>}
-        {/* Anyone can open an organisation account under any name: the person must check. */}
+        <p className="prose">{preview.isRequired ? text.required : text.notChecked}</p>
+        {/* Anyone can open a family account under any name: the person must check. */}
         <div className={styles.beware}>
           <AlertMark />
           <p>{text.beware}</p>
