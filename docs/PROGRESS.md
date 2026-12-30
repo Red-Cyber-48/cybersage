@@ -3,8 +3,8 @@
 ## Fait
 
 - [x] Site en français et en anglais, thèmes clair, sombre et contraste fort, trois tailles de texte
-- [x] 7 leçons avec reprise, lecture facile, révisions espacées, badges et diplômes
-- [x] Quiz, jeu à deux, téléphone d'essai personnalisé
+- [x] 11 leçons de six questions, dont trois tirées à chaque essai, avec reprise, lecture facile, révisions espacées, badges et diplômes
+- [x] Quiz (21 situations, 10 par partie), jeu à deux, téléphone d'essai personnalisé (12 messages, 6 par partie)
 - [x] « J'ai un doute » : vérification, photo, avis d'un proche et réponse
 - [x] Trousse de secours, numéros utiles, dictionnaire, fiches à imprimer, histoires inventées, arnaque du jour
 - [x] Comptes famille, établissement et élève, numéro d'élève, invitations
@@ -15,13 +15,13 @@
 ## Vérifié en local
 
 - [x] `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`, `npm audit --omit=dev`
-- [x] 105 pages : aucune erreur axe dans les trois thèmes, aucun lien interne cassé, aucun débordement de 320 à 1280 px
+- [x] 129 pages : aucune erreur axe dans les trois thèmes, aucun lien interne cassé, aucun débordement de 320 à 1280 px
 - [x] Parcours complet avec une vraie base Supabase locale : inscription, carte, leçon, doute avec photo, réponse, invitation, retrait d'un proche
 - [x] Clavier, impression, hors ligne, stockage bloqué, appareil sans voix
 
 ## Reste à faire
 
-- [ ] Ouvrir à la main les pages Banque de France et economie.gouv.fr (voir `HANDOFF.md`)
+- [ ] Ouvrir à la main les pages Banque de France, economie.gouv.fr et moncompteformation.gouv.fr (voir `HANDOFF.md`)
 - [ ] Essayer la voix et les notifications sur de vrais téléphones (testées seulement avec une voix et un service simulés)
 - [ ] Faire relire l'anglais par une personne dont c'est la langue
 - [ ] Faire essayer le site par quelques personnes du public visé

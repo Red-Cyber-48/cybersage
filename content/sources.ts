@@ -130,6 +130,41 @@ export const sources = {
     publisher: "Service-Public",
     url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34800",
   },
+  fakeShops: {
+    label: "Faux site commercial sur internet : signaler ou porter plainte",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34000",
+  },
+  shopChecks: {
+    label: "Achats en ligne : vérifier qu’un site est fiable",
+    publisher: "Ministère de l’Économie",
+    url: "https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/achats-en-ligne-comment-verifier-la-fiabilite-dun-site-internet",
+  },
+  amfCrypto: {
+    label: "« Crypto-monnaies » (bitcoin, etc.) : attention aux arnaques",
+    publisher: "AMF, l’Autorité des marchés financiers",
+    url: "https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/crypto-actifs-bitcoin-etc/crypto-monnaies-bitcoin-etc-attention-aux-arnaques",
+  },
+  amfBlacklist: {
+    label: "Listes noires des sociétés non autorisées, et signaux qui doivent alerter",
+    publisher: "AMF, l’Autorité des marchés financiers",
+    url: "https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/listes-noires-et-mises-en-garde",
+  },
+  amfHelp: {
+    label: "AMF Épargne Info Service : poser une question, signaler une arnaque",
+    publisher: "AMF, l’Autorité des marchés financiers",
+    url: "https://www.amf-france.org/fr/espace-epargnants/lamf-et-vous/epargne-info-service",
+  },
+  cpf: {
+    label: "Compte personnel de formation (CPF) : droits, retraite, fraudes et contacts",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F10705",
+  },
+  cpfScam: {
+    label: "Arnaque au CPF : protéger son compte formation",
+    publisher: "Ministère de l’Économie",
+    url: "https://www.economie.gouv.fr/particuliers/numerique-et-cybersecurite/arnaque-au-cpf-comment-proteger-son-compte-formation",
+  },
 } satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

@@ -66,7 +66,7 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
     "faux-sms": {
       story: [
         { icon: "sms", text: "Vous recevez un SMS." },
-        { icon: "exclamation", text: "Il parle d’un colis ou d’une amende." },
+        { icon: "exclamation", text: "Il parle d’un colis ou d’une carte." },
         { icon: "close", text: "C’est faux." },
       ],
       signs: [
@@ -78,6 +78,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "hand", text: "Ne touchez pas le lien." },
         { icon: "sms", text: "Envoyez le SMS au 33700." },
         { icon: "close", text: "Effacez le SMS." },
+      ],
+    },
+    "fausse-amende": {
+      story: [
+        { icon: "sms", text: "Vous recevez un message." },
+        { icon: "exclamation", text: "Il dit : « Payez votre amende. »" },
+        { icon: "close", text: "C’est faux." },
+      ],
+      signs: [
+        { icon: "clock", text: "On dit : « Vite ! »" },
+        { icon: "internet", text: "Il y a un lien, ou un code à photographier." },
+        { icon: "card", text: "On demande votre carte." },
+      ],
+      actions: [
+        { icon: "hand", text: "Ne touchez pas le lien." },
+        { icon: "internet", text: "Écrivez vous-même : amendes.gouv.fr" },
+        { icon: "sms", text: "Envoyez le SMS au 33700." },
       ],
     },
     "faux-mail": {
@@ -113,6 +130,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "people", text: "Demandez à un proche." },
       ],
     },
+    "faux-site-de-vente": {
+      story: [
+        { icon: "internet", text: "Vous voyez une belle boutique sur internet." },
+        { icon: "card", text: "Vous payez." },
+        { icon: "close", text: "Rien n’arrive. La boutique était fausse." },
+      ],
+      signs: [
+        { icon: "exclamation", text: "Le prix est très bas." },
+        { icon: "clock", text: "On dit : « Plus que cinq minutes ! »" },
+        { icon: "question", text: "Il n’y a pas d’adresse, pas de téléphone." },
+      ],
+      actions: [
+        { icon: "clock", text: "Attendez demain pour acheter." },
+        { icon: "search", text: "Cherchez le nom du site avec le mot « arnaque »." },
+        { icon: "people", text: "Demandez à un proche." },
+      ],
+    },
     "arnaque-sentimentale": {
       story: [
         { icon: "sms", text: "Vous parlez avec une personne sur internet." },
@@ -128,6 +162,39 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "close", text: "N’envoyez jamais d’argent." },
         { icon: "people", text: "Parlez-en à un proche." },
         { icon: "check", text: "Ce n’est pas votre faute." },
+      ],
+    },
+    "faux-placement": {
+      story: [
+        { icon: "people", text: "Une personne dit : « Vous allez gagner beaucoup d’argent. »" },
+        { icon: "card", text: "Vous donnez un peu d’argent, puis beaucoup." },
+        { icon: "close", text: "L’argent ne revient pas." },
+      ],
+      signs: [
+        { icon: "exclamation", text: "On dit : « Aucun risque. » C’est faux." },
+        { icon: "clock", text: "On dit : « Vite ! »" },
+        { icon: "lock", text: "Il faut payer pour reprendre son argent." },
+      ],
+      actions: [
+        { icon: "close", text: "Ne donnez pas d’argent." },
+        { icon: "phone", text: "Appelez votre banque." },
+        { icon: "people", text: "Parlez-en à un proche." },
+      ],
+    },
+    "arnaque-cpf": {
+      story: [
+        { icon: "phone", text: "Une personne vous appelle." },
+        { icon: "book", text: "Elle parle de votre compte formation, le CPF." },
+        { icon: "close", text: "Elle veut voler l’argent de ce compte." },
+      ],
+      signs: [
+        { icon: "clock", text: "Elle dit : « Vous allez tout perdre. » C’est faux." },
+        { icon: "lock", text: "Elle demande votre numéro de sécurité sociale." },
+      ],
+      actions: [
+        { icon: "hand", text: "Raccrochez." },
+        { icon: "close", text: "Ne donnez aucun numéro." },
+        { icon: "internet", text: "Pour voir votre compte, écrivez : moncompteformation.gouv.fr" },
       ],
     },
   },
@@ -185,7 +252,7 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
     "faux-sms": {
       story: [
         { icon: "sms", text: "You receive a text." },
-        { icon: "exclamation", text: "It is about a parcel or a fine." },
+        { icon: "exclamation", text: "It is about a parcel or a card." },
         { icon: "close", text: "It is fake." },
       ],
       signs: [
@@ -197,6 +264,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "hand", text: "Do not touch the link." },
         { icon: "sms", text: "In France, send the text to 33700." },
         { icon: "close", text: "Delete the text." },
+      ],
+    },
+    "fausse-amende": {
+      story: [
+        { icon: "sms", text: "You receive a message." },
+        { icon: "exclamation", text: "It says: “Pay your fine.”" },
+        { icon: "close", text: "It is fake." },
+      ],
+      signs: [
+        { icon: "clock", text: "They say: “Quick!”" },
+        { icon: "internet", text: "There is a link, or a code to photograph." },
+        { icon: "card", text: "They ask for your card." },
+      ],
+      actions: [
+        { icon: "hand", text: "Do not touch the link." },
+        { icon: "internet", text: "Type it yourself: amendes.gouv.fr" },
+        { icon: "sms", text: "In France, send the text to 33700." },
       ],
     },
     "faux-mail": {
@@ -232,6 +316,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "people", text: "Ask someone close." },
       ],
     },
+    "faux-site-de-vente": {
+      story: [
+        { icon: "internet", text: "You see a beautiful shop on the internet." },
+        { icon: "card", text: "You pay." },
+        { icon: "close", text: "Nothing arrives. The shop was fake." },
+      ],
+      signs: [
+        { icon: "exclamation", text: "The price is very low." },
+        { icon: "clock", text: "They say: “Only five minutes left!”" },
+        { icon: "question", text: "There is no address and no phone number." },
+      ],
+      actions: [
+        { icon: "clock", text: "Wait until tomorrow to buy." },
+        { icon: "search", text: "Look up the name of the website with the word “scam”." },
+        { icon: "people", text: "Ask someone close." },
+      ],
+    },
     "arnaque-sentimentale": {
       story: [
         { icon: "sms", text: "You talk to someone on the internet." },
@@ -247,6 +348,39 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "close", text: "Never send money." },
         { icon: "people", text: "Talk to someone close." },
         { icon: "check", text: "It is not your fault." },
+      ],
+    },
+    "faux-placement": {
+      story: [
+        { icon: "people", text: "Someone says: “You are going to earn a lot of money.”" },
+        { icon: "card", text: "You give a little money, then a lot." },
+        { icon: "close", text: "The money does not come back." },
+      ],
+      signs: [
+        { icon: "exclamation", text: "They say: “No risk.” It is not true." },
+        { icon: "clock", text: "They say: “Quick!”" },
+        { icon: "lock", text: "You have to pay to get your money back." },
+      ],
+      actions: [
+        { icon: "close", text: "Do not give any money." },
+        { icon: "phone", text: "Call your bank." },
+        { icon: "people", text: "Talk to someone close." },
+      ],
+    },
+    "arnaque-cpf": {
+      story: [
+        { icon: "phone", text: "Someone calls you." },
+        { icon: "book", text: "They talk about your French training account, the CPF." },
+        { icon: "close", text: "They want to steal the money in it." },
+      ],
+      signs: [
+        { icon: "clock", text: "They say: “You will lose everything.” It is not true." },
+        { icon: "lock", text: "They ask for your social security number." },
+      ],
+      actions: [
+        { icon: "hand", text: "Hang up." },
+        { icon: "close", text: "Do not give any number." },
+        { icon: "internet", text: "To see your account, type: moncompteformation.gouv.fr" },
       ],
     },
   },

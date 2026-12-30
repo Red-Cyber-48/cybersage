@@ -14,7 +14,7 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
       {
         title: "Sans compte",
         paragraphs: [
-          "Vos résultats, votre leçon en cours, la taille du texte et les couleurs sont gardés sur votre appareil. Personne d’autre ne les voit, nous non plus.",
+          "Vos résultats, votre leçon en cours, les questions déjà vues, la taille du texte et les couleurs sont gardés sur votre appareil. Personne d’autre ne les voit, nous non plus.",
           "Pour tout effacer, videz les données du site dans les réglages de votre navigateur.",
         ],
       },
@@ -73,7 +73,7 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
       {
         title: "Without an account",
         paragraphs: [
-          "Your results, your current lesson, the text size and the colours are kept on your device. Nobody else can see them, and neither can we.",
+          "Your results, your current lesson, the questions you have seen, the text size and the colours are kept on your device. Nobody else can see them, and neither can we.",
           "To erase everything, clear the site’s data in your browser settings.",
         ],
       },

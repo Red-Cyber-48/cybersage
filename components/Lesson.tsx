@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { EasyLesson, EasyLine } from "@/content/easy-lessons";
 import type { LessonQuestion, Scam } from "@/content/types";
+import { draw } from "@/lib/draw";
 import type { Lang } from "@/lib/i18n";
 import { createLocalStore } from "@/lib/local-store";
 import { toPath } from "@/lib/navigation";
 import { getLessonsToReview, isPassed } from "@/lib/progress";
-import { progressStore, savePosition, saveResult } from "@/lib/progress-store";
+import { getSeen, progressStore, rememberSeen, savePosition, saveResult } from "@/lib/progress-store";
 import { personalise } from "@/lib/services";
 import { servicesStore } from "@/lib/services-store";
+import { shuffle } from "@/lib/shuffle";
 import { stopSpeech } from "@/lib/speech";
 import { useStudyTime } from "@/lib/use-study-time";
 import { AddressLesson } from "./AddressLesson";
@@ -94,6 +96,17 @@ const texts = {
   },
 };
 
+/** Every try has three questions, so all the grades are out of 3. */
+const QUESTION_COUNT = 3;
+
+/** Three questions, different from the last ones, with their choices in a new order. */
+function drawQuestions(slug: string, questions: LessonQuestion[]): LessonQuestion[] {
+  const numbered = questions.map((question, index) => ({ id: String(index), question }));
+  const drawn = draw(numbered, QUESTION_COUNT, getSeen(slug), (item) => item.id);
+  rememberSeen(slug, drawn.map((item) => item.id));
+  return drawn.map(({ question }) => ({ ...question, choices: shuffle(question.choices) }));
+}
+
 /** Kept for all the lessons once chosen. */
 const easyReadingStore = createLocalStore("easy-reading", false);
 
@@ -101,6 +114,7 @@ type LessonProps = {
   lang: Lang;
   scam: Scam;
   easy: EasyLesson;
+  /** All the questions of this lesson. Only some of them are asked. */
   questions: LessonQuestion[];
   skill: string;
   titles: Record<string, string>;
@@ -115,13 +129,16 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
 
   // Null: the start screen. Then reading screens, questions, and the result.
   const [step, setStep] = useState<number | null>(null);
+  // Drawn when the questions start, never during the first render:
+  // the server and the browser must display the same thing.
+  const [asked, setAsked] = useState<LessonQuestion[]>([]);
   const [answers, setAnswers] = useState<boolean[]>([]);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const screens = scam.addressLesson && !isEasy
     ? (["story", "signs", "address", "advice"] as const)
     : (["story", "signs", "advice"] as const);
-  const total = screens.length + questions.length;
+  const total = screens.length + QUESTION_COUNT;
   const isFinished = step === total;
 
   useStudyTime(step !== null && !isFinished);
@@ -137,17 +154,20 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
     stopSpeech();
     // The questions are quick: someone who stops there finds the first one again.
     savePosition(scam.slug, Math.min(newStep, screens.length));
-    if (newStep === screens.length) setAnswers([]);
+    if (newStep === screens.length) {
+      setAsked(drawQuestions(scam.slug, questions));
+      setAnswers([]);
+    }
     setStep(newStep);
   }
 
   function goToNextQuestion() {
     if (step === null) return;
     stopSpeech();
-    if (answers.length === questions.length) {
+    if (answers.length === QUESTION_COUNT) {
       const score = answers.filter(Boolean).length;
       savePosition(scam.slug, null);
-      saveResult(scam.slug, score, questions.length);
+      saveResult(scam.slug, score, QUESTION_COUNT);
     }
     setStep(step + 1);
   }
@@ -197,12 +217,12 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
 
   if (isFinished) {
     const score = answers.filter(Boolean).length;
-    const hasPassed = isPassed({ score, total: questions.length });
+    const hasPassed = isPassed({ score, total: QUESTION_COUNT });
     return (
       <div className={styles.lesson}>
         {pageTitle}
         <h2 ref={headingRef} tabIndex={-1} className={styles.score}>
-          {text.score(score, questions.length)}
+          {text.score(score, QUESTION_COUNT)}
         </h2>
         {hasPassed ? (
           <>
@@ -254,12 +274,13 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
     return (
       <div className={styles.lesson}>
         {pageTitle}
-        <StepBar label={text.question(questionIndex + 1, questions.length)} step={step + 1} total={total} />
+        <StepBar label={text.question(questionIndex + 1, QUESTION_COUNT)} step={step + 1} total={total} />
         <Question
           key={questionIndex}
           lang={lang}
-          question={questions[questionIndex]}
-          isLast={questionIndex === questions.length - 1}
+          question={asked[questionIndex]}
+          bank={bank}
+          isLast={questionIndex === QUESTION_COUNT - 1}
           headingRef={headingRef}
           onAnswer={(isCorrect) => setAnswers([...answers, isCorrect])}
           onNext={goToNextQuestion}
@@ -347,7 +368,15 @@ function EasyLines({ lines }: { lines: EasyLine[] }) {
       {lines.map((line) => (
         <li key={line.text}>
           <IconMark icon={line.icon} className={styles.easyMark} />
-          {line.text}
+          <span>
+            {/* An address may only be cut before .gouv.fr, never in the middle of a word. */}
+            {line.text.split(/(?=\.gouv)/).map((part, index) => (
+              <Fragment key={part}>
+                {index > 0 && <wbr />}
+                {part}
+              </Fragment>
+            ))}
+          </span>
         </li>
       ))}
     </ul>
@@ -357,6 +386,7 @@ function EasyLines({ lines }: { lines: EasyLine[] }) {
 type QuestionProps = {
   lang: Lang;
   question: LessonQuestion;
+  bank: string;
   isLast: boolean;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   onAnswer: (isCorrect: boolean) => void;
@@ -364,7 +394,7 @@ type QuestionProps = {
 };
 
 /** One question. The answer is explained right after the choice, right or wrong. */
-function Question({ lang, question, isLast, headingRef, onAnswer, onNext }: QuestionProps) {
+function Question({ lang, question, bank, isLast, headingRef, onAnswer, onNext }: QuestionProps) {
   const text = texts[lang];
   const [chosen, setChosen] = useState<number | null>(null);
   const resultRef = useRef<HTMLParagraphElement>(null);
@@ -384,6 +414,7 @@ function Question({ lang, question, isLast, headingRef, onAnswer, onNext }: Ques
       <h2 ref={headingRef} tabIndex={-1}>
         {question.question}
       </h2>
+      {question.message && <MessageMock lang={lang} message={personalise(question.message, bank)} />}
       {chosen === null ? (
         <div>
           {question.choices.map((choice, index) => (

@@ -11,7 +11,7 @@ import styles from "./HabitsForm.module.css";
 
 const texts = {
   fr: {
-    habits: "Qu’est-ce que vous utilisez ?",
+    habits: "Qu’est-ce qui vous concerne ?",
     options: {
       calls: "Le téléphone, pour les appels",
       texts: "Les SMS ou WhatsApp",
@@ -20,6 +20,9 @@ const texts = {
       shopping: "Les achats ou les ventes en ligne",
       dating: "Les réseaux sociaux ou les sites de rencontre",
       computer: "Un ordinateur",
+      driving: "Une voiture ou une moto",
+      savings: "Des économies que je voudrais placer",
+      work: "Un travail, ou une recherche d’emploi",
     },
     bank: "Quelle est votre banque ?",
     bankHelp: "Son nom apparaîtra dans les exemples, pour que ce soit plus vrai.",
@@ -33,7 +36,7 @@ const texts = {
     phone: "Essayer sur le téléphone d’essai",
   },
   en: {
-    habits: "What do you use?",
+    habits: "What concerns you?",
     options: {
       calls: "The telephone, for calls",
       texts: "Text messages or WhatsApp",
@@ -42,6 +45,9 @@ const texts = {
       shopping: "Buying or selling online",
       dating: "Social media or dating sites",
       computer: "A computer",
+      driving: "A car or a motorbike",
+      savings: "Savings I would like to invest",
+      work: "A job, or looking for one",
     },
     bank: "Which bank are you with?",
     bankHelp: "Its name will appear in the examples, to make them feel real.",

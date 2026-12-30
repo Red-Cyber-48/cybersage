@@ -3,7 +3,7 @@ import Link from "next/link";
 import { IconMark } from "@/components/marks";
 import { Icon } from "@/components/icons";
 import { channels } from "@/content/channels";
-import { scams } from "@/content/scams";
+import { scams, scamSlugs } from "@/content/scams";
 import { toLang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 import styles from "./page.module.css";
@@ -12,13 +12,13 @@ const texts = {
   fr: {
     title: "Les fiches arnaques",
     description:
-      "Sept arnaques expliquées simplement, à lire ou à imprimer : faux conseiller bancaire, appel « Allô », faux proche, faux SMS, phishing, faux dépannage, arnaque sentimentale.",
+      `${scamSlugs.length} arnaques expliquées simplement, à lire ou à imprimer : faux conseiller bancaire, faux SMS, fausse amende, faux site de vente, faux placement, arnaque au CPF, et d’autres.`,
     lead: "Comment vous a-t-on contacté ? Choisissez la situation qui ressemble à la vôtre.",
   },
   en: {
     title: "The scam sheets",
     description:
-      "Seven scams explained simply, to read or to print: fake bank adviser, “Hello?” calls, fake relative, fake texts, phishing, fake repair, romance scam.",
+      `${scamSlugs.length} scams explained simply, to read or to print: fake bank adviser, fake texts, fake fine, fake online shop, fake investment, training account scam, and more.`,
     lead: "How were you contacted? Choose the situation that looks like yours.",
   },
 };

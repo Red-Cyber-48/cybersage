@@ -41,6 +41,17 @@
   width: 4rem;
 }
 
+/* On a phone, a long address needs the room. */
+@container (max-width: 26rem) {
+  .easy li {
+    gap: 0.8rem;
+  }
+
+  .easyMark {
+    width: 3.2rem;
+  }
+}
+
 .answers {
   display: grid;
   gap: 0.9rem;

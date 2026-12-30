@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { CallMessage, QuizSituation } from "@/content/types";
+import { draw } from "@/lib/draw";
 import type { Lang } from "@/lib/i18n";
 import { toPlainText } from "@/lib/marked-text";
 import { toPath } from "@/lib/navigation";
-import { saveResult } from "@/lib/progress-store";
+import { getSeen, rememberSeen, saveResult } from "@/lib/progress-store";
 import { personalise } from "@/lib/services";
 import { servicesStore } from "@/lib/services-store";
 import { shuffle } from "@/lib/shuffle";
@@ -24,9 +25,10 @@ const texts = {
       sms: "Que pensez-vous de ce SMS ?",
       email: "Que pensez-vous de cet e-mail ?",
       call: "Que pensez-vous de cet appel ?",
-      screen: "Que pensez-vous de cet écran ?",
+      screen: "Que pensez-vous de cette page ?",
+      letter: "Que pensez-vous de ce courrier ?",
     },
-    intro: "Dix messages et appels. Pour chacun, dites si c’est une arnaque ou si c’est normal.",
+    intro: "Dix situations, différentes à chaque partie. Pour chacune, dites si c’est une arnaque ou si c’est normal.",
     calm: "Prenez tout votre temps. Se tromper ici ne coûte rien, et c’est comme cela qu’on apprend.",
     duoIntro: "Passez-vous l’appareil. Chacun répond à son tour, et vous gagnez ensemble. Parlez-en avant de répondre, c’est tout l’intérêt.",
     player: (number: number) => `Prénom du joueur ${number}`,
@@ -65,9 +67,10 @@ const texts = {
       sms: "What do you think of this text?",
       email: "What do you think of this e-mail?",
       call: "What do you think of this call?",
-      screen: "What do you think of this screen?",
+      screen: "What do you think of this page?",
+      letter: "What do you think of this letter?",
     },
-    intro: "Ten messages and calls. For each one, say whether it is a scam or whether it is normal.",
+    intro: "Ten situations, different each time. For each one, say whether it is a scam or whether it is normal.",
     calm: "Take all the time you need. A mistake here costs nothing, and it is how we learn.",
     duoIntro: "Pass the device to each other. You answer in turn, and you win together. Talk before you answer, that is the whole point.",
     player: (number: number) => `First name of player ${number}`,
@@ -103,6 +106,24 @@ const texts = {
   },
 };
 
+/** Ten situations in each game. Some are normal: seeing scams everywhere is not the goal. */
+const SCAM_COUNT = 7;
+const NORMAL_COUNT = 3;
+
+/** The game alone and the game for two share the same list of situations already seen. */
+const SEEN_KEY = "quiz";
+
+function drawSituations(situations: QuizSituation[]): QuizSituation[] {
+  const seen = getSeen(SEEN_KEY);
+  const getId = (situation: QuizSituation) => String(situation.id);
+  const drawn = [
+    ...draw(situations.filter((situation) => situation.isScam), SCAM_COUNT, seen, getId),
+    ...draw(situations.filter((situation) => !situation.isScam), NORMAL_COUNT, seen, getId),
+  ];
+  rememberSeen(SEEN_KEY, drawn.map(getId));
+  return shuffle(drawn);
+}
+
 type Answer = { situation: QuizSituation; isCorrect: boolean };
 
 function getCallSpeech(message: CallMessage): SpeechPart[] {
@@ -115,6 +136,7 @@ function getCallSpeech(message: CallMessage): SpeechPart[] {
 
 type QuizProps = {
   lang: Lang;
+  /** All the situations. Ten of them are drawn for each game. */
   situations: QuizSituation[];
   titles: Record<string, string>;
   /** Two people share the device and answer in turn. */
@@ -144,7 +166,7 @@ export function Quiz({ lang, situations, titles, isDuo = false }: QuizProps) {
   }, [order, position, currentAnswer]);
 
   function start() {
-    setOrder(shuffle(situations));
+    setOrder(drawSituations(situations));
     setPosition(0);
     setAnswers([]);
   }

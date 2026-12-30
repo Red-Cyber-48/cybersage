@@ -43,7 +43,9 @@ GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans
 - **Le lien avec l'établissement.** Un élève inscrit par un établissement ne peut pas retirer ce lien, sinon le suivi n'aurait plus de sens. Il en est averti avant d'accepter, puis sur « Mes proches ». Tous les autres liens se retirent à tout moment. La règle est dans la base (`private.is_required_follow_up`), pas seulement dans l'interface.
 - **La banque et les services restent sur l'appareil.** Ils servent à personnaliser les exemples. Ils ne sont jamais envoyés.
 - **Pas de rappel après deux mois de silence.** Et jamais plus d'un par semaine.
-- **Le label** demande trois élèves au moins, et trois élèves sur quatre avec les sept leçons validées. L'affiche précise que ce n'est pas une certification officielle.
+- **Trois questions par essai, sur six.** Les notes restent « sur 3 », et on réussit toujours à partir de 2. Les questions déjà vues sont notées sur l'appareil seulement.
+- **Une partie de quiz** compte sept arnaques et trois messages normaux. Une journée du téléphone d'essai compte quatre arnaques et deux messages normaux. Il faut donc toujours assez de messages normaux, sinon on finit par répondre « arnaque » à tout.
+- **Le label** demande trois élèves au moins, et trois élèves sur quatre avec toutes les leçons validées. L'affiche précise que ce n'est pas une certification officielle.
 - **Les histoires** sont inventées, et la page le dit.
 - **Les couleurs ont un sens.** Un bleu pour agir, un rouge pour le danger, un vert pour le bon réflexe, un jaune pour ce qui est suspect. Les blocs ont la forme d'une bulle de message, comme le logo.
 
@@ -62,6 +64,12 @@ Un élève peut accepter que son cas serve d'exercice (`can_reuse`). Rien n'est 
 2. Réécrire le cas à la main : aucun nom, aucune vraie adresse, un numéro en `06 39 98`.
 3. L'ajouter dans `content/fr/quiz.ts` et `content/en/quiz.ts`, puis lancer `npm test`.
 
+## Ajouter une question ou une arnaque
+
+- **Une question de leçon** : dans `content/fr/lessons.ts`, puis la même au même endroit dans `content/en/lessons.ts`. Six au minimum par leçon.
+- **Une situation de quiz** : dans `content/fr/quiz.ts` et `content/en/quiz.ts`, avec un numéro `id` jamais utilisé.
+- **Une arnaque entière** : partir de `content/fr/scams.ts`. Les types et `npm test` signalent ce qui manque ailleurs (leçon, lecture facile, compétence, quiz). Ne changez jamais l'identifiant d'une arnaque existante : les résultats enregistrés y sont liés.
+
 ## Vérification des faits (30 décembre 2026)
 
 Pages officielles ouvertes et relues :
@@ -75,16 +83,25 @@ Pages officielles ouvertes et relues :
 | 17Cyber : diagnostic, conseils, tchat avec un policier ou un gendarme | service-public.gouv.fr, A18024 |
 | Perceval : carte toujours en votre possession, numéro d'opposition à préparer | service-public.gouv.fr, F31324 |
 | Un conseiller bancaire ne demande jamais un code ni de valider une opération | service-public.gouv.fr, A17437 |
-| L'ANTAI n'envoie jamais de SMS | antai.gouv.fr |
+| L'ANTAI n'envoie jamais de SMS, de faux courriers existent, on paie sur amendes.gouv.fr | antai.gouv.fr |
+| CPF : il paie des formations, il ne se retire pas et ne se transfère pas, il reste ouvert pendant toute la vie professionnelle | service-public.gouv.fr, F10705 |
+| Mon Compte Formation : 09 70 82 35 51, lundi au vendredi, 9 h à 17 h | service-public.gouv.fr, F10705 |
+| Faux site de vente : recours et plainte en ligne avec THESEE | service-public.gouv.fr, F34000 |
+| Faux placements : signes d'alerte, petit retrait accordé puis bloqué, fausses taxes, seconde arnaque « au remboursement » | amf-france.org |
+| AMF Épargne Info Service : 01 53 45 62 00, lundi au vendredi, 9 h à 12 h 30 | amf-france.org |
 
 Confirmés seulement par un moteur de recherche, car ces sites refusent les lectures automatiques. **À ouvrir à la main avant la mise en ligne :**
 
 - le prix de 0,35 € la minute et les chiffres de la fraude (banque-france.fr) ;
-- le coursier et la voix imitée (economie.gouv.fr).
+- le coursier et la voix imitée (economie.gouv.fr) ;
+- l'interdiction du démarchage pour le CPF, sauf pour une formation déjà en cours (loi du 19 décembre 2022, economie.gouv.fr) ;
+- les vérifications avant un achat : nom du site avec le mot « arnaque », mentions légales, cadenas qui ne prouve rien (economie.gouv.fr).
+
+Le site moncompteformation.gouv.fr était en maintenance ce jour-là : à ouvrir aussi.
 
 Non retrouvé en ligne : les plages 06 39 98 et 01 99 00 réservées à la fiction.
 
-`content/daily-messages.ts` contient sept arnaques réelles et datées. Il faut les renouveler de temps en temps.
+`content/daily-messages.ts` contient huit arnaques réelles et datées. Il faut les renouveler de temps en temps.
 
 ## Pièges
 

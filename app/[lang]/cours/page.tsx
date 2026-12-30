@@ -2,23 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LessonList } from "@/components/LessonList";
 import { NextLesson } from "@/components/NextLesson";
-import { scams } from "@/content/scams";
+import { scams, scamSlugs } from "@/content/scams";
 import { toLang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 
 const texts = {
   fr: {
     title: "Apprendre",
-    description: "Sept leçons de cinq minutes pour reconnaître les arnaques du quotidien, avec trois questions à la fin.",
-    lead: "Sept leçons de cinq minutes. Touchez le bouton, on s’occupe du reste.",
+    description: `${scamSlugs.length} leçons de cinq minutes pour reconnaître les arnaques du quotidien, avec trois questions à la fin.`,
+    lead: `${scamSlugs.length} leçons de cinq minutes. Touchez le bouton, on s’occupe du reste.`,
     all: "Toutes les leçons",
     habits: "Choisir ce qui me concerne",
     habitsDetail: "Indiquez ce que vous utilisez : les leçons les plus utiles pour vous passeront en premier.",
   },
   en: {
     title: "Learn",
-    description: "Seven five-minute lessons to spot everyday scams, with three questions at the end.",
-    lead: "Seven five-minute lessons. Tap the button, we take care of the rest.",
+    description: `${scamSlugs.length} five-minute lessons to spot everyday scams, with three questions at the end.`,
+    lead: `${scamSlugs.length} five-minute lessons. Tap the button, we take care of the rest.`,
     all: "All the lessons",
     habits: "Choose what concerns me",
     habitsDetail: "Tell us what you use: the most useful lessons for you will come first.",

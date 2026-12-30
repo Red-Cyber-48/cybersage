@@ -37,11 +37,24 @@ export type CallMessage = {
 
 export type ScreenMessage = {
   kind: "screen";
+  /** "alarm": a frightening window. "page": an ordinary web page, such as a shop. */
+  look: "alarm" | "page";
+  /** Shown at the top of an ordinary page, like in a browser. */
+  address?: string;
   title: MarkedText;
   lines: MarkedText[];
 };
 
-export type Message = SmsMessage | EmailMessage | CallMessage | ScreenMessage;
+/** A paper letter. "code" is the text next to the drawing of a QR code. */
+export type LetterMessage = {
+  kind: "letter";
+  sender: string;
+  title: MarkedText;
+  lines: MarkedText[];
+  code?: MarkedText;
+};
+
+export type Message = SmsMessage | EmailMessage | CallMessage | ScreenMessage | LetterMessage;
 
 export type AddressExample = {
   before: string;
@@ -69,7 +82,6 @@ export type Scam = {
 
 export type QuizSituation = {
   id: number;
-  channel: Channel;
   /** What the person already knows before the message arrives. */
   context?: string;
   message: Message;
@@ -82,9 +94,11 @@ export type QuizSituation = {
 
 export type Choice = { text: string; isCorrect: boolean };
 
-/** One question at the end of a lesson. */
+/** One question of a lesson. Three of them are drawn each time. */
 export type LessonQuestion = {
   question: string;
+  /** Some questions show a message to judge. */
+  message?: Message;
   choices: Choice[];
   explanation: string;
 };
@@ -107,6 +121,7 @@ export type Story = { title: string; paragraphs: string[]; lesson: string };
 export type PhoneEvent = {
   id: string;
   time: string;
+  isScam: boolean;
   message: SmsMessage | EmailMessage | CallMessage;
   context?: string;
   choices: { text: string; isSafe: boolean; result: string }[];

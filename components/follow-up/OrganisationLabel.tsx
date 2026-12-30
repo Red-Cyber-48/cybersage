@@ -15,24 +15,24 @@ import styles from "./OrganisationLabel.module.css";
 const texts = {
   fr: {
     title: "Le label de l’établissement",
-    lead: `Une affiche à mettre à l’entrée, quand trois élèves sur quatre ont validé les sept leçons, avec au moins ${LABEL_MIN_STUDENTS} élèves.`,
+    lead: `Une affiche à mettre à l’entrée, quand trois élèves sur quatre ont validé toutes les leçons, avec au moins ${LABEL_MIN_STUDENTS} élèves.`,
     progress: (finished: number, needed: number) => `${finished} ${finished > 1 ? "élèves ont" : "élève a"} tout validé, il en faut ${needed}`,
     keepGoing: "Encore un peu de patience. Le tableau de votre espace montre qui encourager.",
     earned: "Bravo, votre établissement a gagné son label.",
     print: "Imprimer l’affiche",
     poster: "Ici, on est formé aux arnaques",
-    detail: (count: number) => `${count} personnes ont appris à déjouer les sept arnaques du quotidien.`,
+    detail: (count: number) => `${count} personnes ont appris à déjouer ${scamSlugs.length} arnaques du quotidien.`,
     note: "Label délivré par un projet étudiant. Ce n’est pas une certification officielle.",
   },
   en: {
     title: "The label of the organisation",
-    lead: `A poster to put at the entrance, when three students out of four have passed the seven lessons, with at least ${LABEL_MIN_STUDENTS} students.`,
+    lead: `A poster to put at the entrance, when three students out of four have passed all the lessons, with at least ${LABEL_MIN_STUDENTS} students.`,
     progress: (finished: number, needed: number) => `${finished} ${finished === 1 ? "student has" : "students have"} passed everything, ${needed} are needed`,
     keepGoing: "A little more patience. The table in your space shows who to encourage.",
     earned: "Well done, your organisation has earned its label.",
     print: "Print the poster",
     poster: "Here, we know how to spot scams",
-    detail: (count: number) => `${count} people have learned to avoid the seven everyday scams.`,
+    detail: (count: number) => `${count} people have learned to avoid ${scamSlugs.length} everyday scams.`,
     note: "Label given by a student project. It is not an official certification.",
   },
 };

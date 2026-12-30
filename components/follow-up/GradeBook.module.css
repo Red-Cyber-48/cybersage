@@ -5,7 +5,7 @@
 }
 
 .table {
-  min-width: 54rem;
+  min-width: 60rem;
   border-collapse: collapse;
 }
 
@@ -17,7 +17,7 @@
 
 .table th,
 .table td {
-  padding: 0.5rem 0.7rem;
+  padding: 0.5rem 0.4rem;
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
@@ -83,10 +83,22 @@
 
   .table {
     min-width: 0;
+    font-size: 9pt;
+  }
+
+  .table th,
+  .table td {
+    padding: 1mm;
+  }
+
+  .grade {
+    gap: 0.5mm;
     font-size: 10pt;
   }
 
   .icon {
+    width: 4.5mm;
+    height: 4.5mm;
     print-color-adjust: exact;
   }
 }

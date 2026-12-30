@@ -2,8 +2,24 @@ import type { PhoneEvent } from "../types.ts";
 
 export const phoneEvents: PhoneEvent[] = [
   {
+    id: "fine",
+    time: "8:30",
+    isScam: true,
+    message: {
+      kind: "sms",
+      sender: "06 39 98 72 05",
+      lines: ["Unpaid parking. Pay €17 today to avoid €50: parking-payment…"],
+    },
+    choices: [
+      { text: "Pay, €17 is not much", isSafe: false, result: "The real price is your card number. The scammer would use it for large purchases." },
+      { text: "Type stationnement.gouv.fr myself to check", isSafe: true, result: "Very good. In France, it is the official website, and you are the one choosing the way." },
+      { text: "Reply “I do not have a car”", isSafe: false, result: "The scammer does not care. But they now know that your number is in use." },
+    ],
+  },
+  {
     id: "parcel",
     time: "9:12",
+    isScam: true,
     message: {
       kind: "sms",
       sender: "06 39 98 41 27",
@@ -18,6 +34,7 @@ export const phoneEvents: PhoneEvent[] = [
   {
     id: "bank",
     time: "10:40",
+    isScam: true,
     message: {
       kind: "call",
       caller: "“{bank|Your bank}”",
@@ -36,6 +53,7 @@ export const phoneEvents: PhoneEvent[] = [
   {
     id: "dentist",
     time: "11:25",
+    isScam: false,
     context: "You have an appointment at the dentist’s on Thursday.",
     message: {
       kind: "sms",
@@ -48,8 +66,43 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "real-parcel",
+    time: "12:10",
+    isScam: false,
+    context: "You ordered a book on Monday. It was due to arrive today.",
+    message: {
+      kind: "sms",
+      sender: "Delivery",
+      lines: ["Your parcel is in your letterbox. Have a nice day."],
+    },
+    choices: [
+      { text: "Go and look in the letterbox", isSafe: true, result: "Yes. You were expecting this parcel, and there is no link and nothing to pay." },
+      { text: "Report it to 33700", isSafe: false, result: "No need: this message is normal. But being careful is a good habit." },
+    ],
+  },
+  {
+    id: "training",
+    time: "13:15",
+    isScam: true,
+    message: {
+      kind: "call",
+      caller: "Unknown number: 01 99 00 27 64",
+      turns: [
+        { speaker: "caller", text: "Hello, you have money left in your training account. I can sign you up before it is lost." },
+        { speaker: "you", text: "Lost?" },
+        { speaker: "caller", text: "Yes, on Friday. I only need your social security number." },
+      ],
+    },
+    choices: [
+      { text: "Give my social security number", isSafe: false, result: "With this number, the scammer can act in your place and empty your training account." },
+      { text: "Ask them to call back tomorrow", isSafe: false, result: "They will call back, and they will insist. You owe them nothing: hang up." },
+      { text: "Hang up", isSafe: true, result: "Perfect. Your rights will not disappear. To see them, type moncompteformation.gouv.fr." },
+    ],
+  },
+  {
     id: "son",
     time: "14:05",
+    isScam: true,
     message: {
       kind: "sms",
       sender: "06 39 98 65 10",
@@ -62,8 +115,27 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "shop",
+    time: "15:20",
+    isScam: true,
+    message: {
+      kind: "email",
+      senderName: "Garden clearance",
+      senderAddress: "promo@garden-clearance…",
+      subject: "Only 10 minutes left!",
+      lines: ["Hello,", "Garden furniture: €79 instead of €690. Last items."],
+      button: "Order",
+    },
+    choices: [
+      { text: "Order quickly, the offer is too good", isSafe: false, result: "Exactly, it is too good. The money goes, and the furniture never arrives." },
+      { text: "Tap the button, just to look", isSafe: false, result: "The website is beautiful, the countdown is running, and you want it more and more. Check before you go there." },
+      { text: "Look up the name of the website with the word “scam”", isSafe: true, result: "Well done. One minute of searching, and you know who you are dealing with." },
+    ],
+  },
+  {
     id: "health",
     time: "16:30",
+    isScam: true,
     message: {
       kind: "email",
       senderName: "Health insurance",
@@ -79,8 +151,28 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "daughter",
+    time: "17:20",
+    isScam: false,
+    context: "Your daughter Sophie is saved in your contacts.",
+    message: {
+      kind: "call",
+      caller: "Sophie (my daughter)",
+      turns: [
+        { speaker: "caller", text: "Hi! I will drop by later. Shall I get you some bread?" },
+        { speaker: "you", text: "Yes, a baguette, thank you." },
+        { speaker: "caller", text: "All right, see you soon." },
+      ],
+    },
+    choices: [
+      { text: "Wait for her calmly", isSafe: true, result: "Yes. It is her usual number, and she asks you for nothing." },
+      { text: "Call her back to check", isSafe: false, result: "It was not necessary here: she is calling from her usual number, and she asks for nothing. But checking never hurts." },
+    ],
+  },
+  {
     id: "neighbour",
     time: "18:10",
+    isScam: false,
     context: "Your neighbour Monique is saved in your contacts.",
     message: {
       kind: "call",
@@ -94,6 +186,21 @@ export const phoneEvents: PhoneEvent[] = [
     choices: [
       { text: "Go and collect the parcel", isSafe: true, result: "Yes. You know Monique, and she asks you for nothing." },
       { text: "Hang up at once", isSafe: false, result: "It was not necessary: you know her voice and she asks for nothing. But hanging up never puts you in danger." },
+    ],
+  },
+  {
+    id: "investment",
+    time: "19:05",
+    isScam: true,
+    message: {
+      kind: "sms",
+      sender: "“Winning savings” group",
+      lines: ["Welcome! Yesterday, each member earned €320 with bitcoin.", "Start tonight with €250. Guaranteed gain."],
+    },
+    choices: [
+      { text: "Try with €250, just to see", isSafe: false, result: "The money would be lost. And if you “win” at first, it is to make you invest more." },
+      { text: "Ask how it works", isSafe: false, result: "A very friendly “adviser” will write to you every day. That is how the scam begins." },
+      { text: "Leave the group and block it", isSafe: true, result: "Very good. A guaranteed gain does not exist." },
     ],
   },
 ];

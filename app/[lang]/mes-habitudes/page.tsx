@@ -5,11 +5,11 @@ import { toLang } from "@/lib/i18n";
 const texts = {
   fr: {
     title: "Ce qui me concerne",
-    lead: "Cochez ce que vous utilisez vraiment. Les leçons les plus utiles pour vous passeront en premier, et les autres resteront à découvrir ensuite.",
+    lead: "Cochez ce qui fait partie de votre vie. Les leçons les plus utiles pour vous passeront en premier, et les autres resteront à découvrir ensuite.",
   },
   en: {
     title: "What concerns me",
-    lead: "Tick what you really use. The most useful lessons for you will come first, and the others will still be there afterwards.",
+    lead: "Tick what is part of your life. The most useful lessons for you will come first, and the others will still be there afterwards.",
   },
 };
 

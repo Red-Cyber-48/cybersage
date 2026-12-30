@@ -1,4 +1,5 @@
 import { createLocalStore } from "./local-store.ts";
+import { addSeen } from "./draw.ts";
 import {
   EMPTY_PROGRESS,
   mergeProgress,
@@ -23,6 +24,20 @@ const EMPTY_OUTBOX: Outbox = { resultIds: [], positions: [], studySeconds: {} };
 
 export const progressStore = createLocalStore<Progress>("progress", EMPTY_PROGRESS);
 const outboxStore = createLocalStore<Outbox>("outbox", EMPTY_OUTBOX);
+
+/**
+ * Questions already shown, for each activity, so the next ones are different.
+ * Only useful on this device: it is never sent.
+ */
+const seenStore = createLocalStore<Record<string, string[]>>("seen-questions", {});
+
+export function getSeen(activity: string): string[] {
+  return seenStore.get()[activity] ?? [];
+}
+
+export function rememberSeen(activity: string, ids: string[]) {
+  seenStore.set({ ...seenStore.get(), [activity]: addSeen(getSeen(activity), ids) });
+}
 
 /** Set by lib/account.ts when a student is signed in. */
 let studentId: string | null = null;
@@ -74,6 +89,7 @@ export function addStudySeconds(seconds: number) {
 export function clearProgress() {
   progressStore.set(EMPTY_PROGRESS);
   outboxStore.set(EMPTY_OUTBOX);
+  seenStore.set({});
 }
 
 let currentSync: Promise<void> | null = null;

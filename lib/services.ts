@@ -5,7 +5,17 @@ import type { Message } from "../content/types.ts";
  * whose name appears in the examples. It never leaves the device:
  * the name of someone's bank is exactly what a scammer would like to know.
  */
-export type HabitId = "calls" | "texts" | "email" | "bank" | "shopping" | "dating" | "computer";
+export type HabitId =
+  | "calls"
+  | "texts"
+  | "email"
+  | "bank"
+  | "shopping"
+  | "dating"
+  | "computer"
+  | "driving"
+  | "savings"
+  | "work";
 
 export type Services = {
   habits: HabitId[];
@@ -23,9 +33,12 @@ export const lessonsByHabit: Record<HabitId, string[]> = {
   texts: ["faux-sms", "faux-proche"],
   email: ["faux-mail"],
   bank: ["faux-conseiller-bancaire", "faux-mail"],
-  shopping: ["faux-sms", "faux-mail"],
-  dating: ["arnaque-sentimentale"],
-  computer: ["faux-depannage"],
+  shopping: ["faux-site-de-vente", "faux-sms", "faux-mail"],
+  dating: ["arnaque-sentimentale", "faux-placement"],
+  computer: ["faux-depannage", "faux-site-de-vente"],
+  driving: ["fausse-amende"],
+  savings: ["faux-placement", "faux-conseiller-bancaire"],
+  work: ["arnaque-cpf"],
 };
 
 /** Puts the lessons that concern the person first. No lesson is ever removed. */

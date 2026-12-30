@@ -11,6 +11,7 @@ export function createServiceEvent(lang: Lang, service: string): PhoneEvent {
     return {
       id: `service-${service}`,
       time: "12 h 20",
+      isScam: true,
       context: `Vous utilisez vraiment ce service : ${service}.`,
       message: {
         kind: "sms",
@@ -26,6 +27,7 @@ export function createServiceEvent(lang: Lang, service: string): PhoneEvent {
   return {
     id: `service-${service}`,
     time: "12:20",
+    isScam: true,
     context: `You really use this service: ${service}.`,
     message: {
       kind: "sms",

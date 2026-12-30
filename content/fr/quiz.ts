@@ -3,7 +3,6 @@ import type { QuizSituation } from "../types.ts";
 export const quizSituations: QuizSituation[] = [
   {
     id: 1,
-    channel: "sms",
     message: {
       kind: "sms",
       sender: "06 39 98 12 45",
@@ -20,7 +19,6 @@ export const quizSituations: QuizSituation[] = [
   },
   {
     id: 2,
-    channel: "phone",
     message: {
       kind: "call",
       caller: "« {bank|Votre banque} »",
@@ -41,7 +39,6 @@ export const quizSituations: QuizSituation[] = [
   },
   {
     id: 3,
-    channel: "sms",
     context: "Vous avez pris ce rendez-vous la semaine dernière.",
     message: {
       kind: "sms",
@@ -57,7 +54,6 @@ export const quizSituations: QuizSituation[] = [
   },
   {
     id: 4,
-    channel: "sms",
     message: {
       kind: "sms",
       sender: "06 39 98 70 88",
@@ -74,7 +70,6 @@ export const quizSituations: QuizSituation[] = [
   },
   {
     id: 5,
-    channel: "email",
     message: {
       kind: "email",
       senderName: "Service des remboursements",
@@ -94,7 +89,6 @@ export const quizSituations: QuizSituation[] = [
   },
   {
     id: 6,
-    channel: "email",
     context: "Vous recevez cet e-mail chaque mois. Il ne contient ni lien ni pièce jointe.",
     message: {
       kind: "email",
@@ -112,7 +106,6 @@ export const quizSituations: QuizSituation[] = [
   },
   {
     id: 7,
-    channel: "phone",
     message: {
       kind: "call",
       caller: "« {bank|Votre banque} »",
@@ -133,10 +126,10 @@ export const quizSituations: QuizSituation[] = [
   },
   {
     id: 8,
-    channel: "internet",
     context: "Vous lisez les nouvelles sur internet. Cette page s’ouvre d’un coup, avec une alarme.",
     message: {
       kind: "screen",
+      look: "alarm",
       title: "[[1:Votre ordinateur est infecté !]]",
       lines: ["[[2:N’éteignez pas.]]", "[[3:Appelez ce numéro]] : 01 99 00 58 26"],
     },
@@ -151,7 +144,6 @@ export const quizSituations: QuizSituation[] = [
   },
   {
     id: 9,
-    channel: "phone",
     context: "Vous avez laissé une ordonnance à votre pharmacie ce matin.",
     message: {
       kind: "call",
@@ -171,7 +163,6 @@ export const quizSituations: QuizSituation[] = [
   },
   {
     id: 10,
-    channel: "sms",
     message: {
       kind: "sms",
       sender: "06 39 98 33 90",
@@ -183,6 +174,207 @@ export const quizSituations: QuizSituation[] = [
       "Un lien qui n’est pas le site officiel. Le vrai site est amendes.gouv.fr.",
     ],
     explanation: "Ne payez jamais une amende depuis un lien reçu. Tapez vous-même amendes.gouv.fr. L’agence qui traite les amendes indique qu’elle n’envoie jamais de SMS.",
-    scamSlug: "faux-sms",
+    scamSlug: "fausse-amende",
+  },
+  {
+    id: 11,
+    context: "Vous trouvez cette lettre dans votre boîte aux lettres.",
+    message: {
+      kind: "letter",
+      sender: "Centre de règlement des avis",
+      title: "Amende impayée : 135 €",
+      lines: ["[[1:Sans paiement sous 3 jours]], vous devrez 375 €.", "[[2:Photographiez ce code]] avec votre téléphone pour payer."],
+      code: "[[3:reglement-avis-express…]]",
+    },
+    isScam: true,
+    clues: [
+      "Une menace et un délai très court, pour vous faire payer vite.",
+      "Un QR code, qui cache un lien.",
+      "Une adresse qui n’est pas celle du site officiel, amendes.gouv.fr.",
+    ],
+    explanation: "De fausses amendes arrivent aussi sur papier. Ne photographiez pas le code. Tapez vous-même amendes.gouv.fr pour vérifier.",
+    scamSlug: "fausse-amende",
+  },
+  {
+    id: 12,
+    message: {
+      kind: "call",
+      caller: "Numéro inconnu : 01 99 00 15 73",
+      turns: [
+        { speaker: "caller", text: "Bonjour, c’est au sujet de votre compte formation. [[1:Vos droits expirent demain.]]" },
+        { speaker: "you", text: "Et que faut-il faire ?" },
+        { speaker: "caller", text: "[[2:Donnez-moi votre numéro de sécurité sociale]], [[3:je vous inscris tout de suite]]." },
+      ],
+    },
+    isScam: true,
+    clues: [
+      "Une fausse urgence : ces droits restent pendant toute la vie professionnelle.",
+      "Ce numéro permet d’agir à votre place.",
+      "On décide pour vous, sans vous laisser réfléchir.",
+    ],
+    explanation: "Personne n’a le droit de vous démarcher pour votre CPF, sauf pour une formation que vous suivez déjà. Raccrochez, vous ne perdez rien.",
+    scamSlug: "arnaque-cpf",
+  },
+  {
+    id: 13,
+    context: "Cette publicité apparaît pendant que vous lisez les nouvelles.",
+    message: {
+      kind: "screen",
+      look: "page",
+      address: "placement-malin…",
+      title: "[[1:Un présentateur connu dévoile sa méthode]]",
+      lines: ["Placez 250 € en cryptomonnaie. [[2:Gains garantis, aucun risque.]]", "[[3:Laissez votre numéro]], un conseiller vous rappelle."],
+    },
+    isScam: true,
+    clues: [
+      "L’image et le nom d’une célébrité, souvent volés.",
+      "Une promesse impossible. Aucun placement ne rapporte beaucoup sans risque.",
+      "Votre numéro, pour vous appeler et insister.",
+    ],
+    explanation: "Fermez la page. Si un placement vous intéresse, vérifiez d’abord sur le site de l’AMF que la société est autorisée.",
+    scamSlug: "faux-placement",
+  },
+  {
+    id: 14,
+    context: "Vous cherchez des chaussures. Vous tombez sur cette boutique, que vous ne connaissez pas.",
+    message: {
+      kind: "screen",
+      look: "page",
+      address: "grande-liquidation-chaussures…",
+      title: "Fermeture définitive : [[1:tout à -85 %]]",
+      lines: ["[[2:Il reste 6 minutes]] pour commander.", "[[3:Paiement par virement uniquement.]]"],
+    },
+    isScam: true,
+    clues: [
+      "Un prix beaucoup trop bas.",
+      "Un compte à rebours, pour vous empêcher de comparer.",
+      "Un virement, très difficile à récupérer.",
+    ],
+    explanation: "Le paquet n’arriverait jamais. Avant d’acheter, cherchez le nom du site avec le mot « arnaque », et lisez les mentions légales.",
+    scamSlug: "faux-site-de-vente",
+  },
+  {
+    id: 15,
+    context: "Vous parlez avec Patrick sur internet depuis un mois. Vous ne l’avez jamais vu.",
+    message: {
+      kind: "sms",
+      sender: "Patrick (rencontré en ligne)",
+      lines: ["Mon amour, [[1:ma caméra est encore en panne]], mais j’arrive bientôt.", "[[2:Il me manque 450 € pour le billet.]] [[3:Garde cela entre nous.]]"],
+    },
+    isScam: true,
+    clues: [
+      "Une excuse de plus pour ne pas se montrer.",
+      "Une demande d’argent, avec une belle promesse.",
+      "Le secret, pour que personne ne vous mette en garde.",
+    ],
+    explanation: "On n’envoie jamais d’argent à une personne que l’on n’a pas rencontrée. Parlez-en à quelqu’un de confiance.",
+    scamSlug: "arnaque-sentimentale",
+  },
+  {
+    id: 16,
+    context: "L’an dernier, vous avez perdu de l’argent dans un faux placement.",
+    message: {
+      kind: "call",
+      caller: "« Cabinet d’avocats »",
+      turns: [
+        { speaker: "caller", text: "Bonjour, [[1:nous avons retrouvé l’argent]] que vous avez perdu." },
+        { speaker: "you", text: "C’est vrai ?" },
+        { speaker: "caller", text: "Oui. [[2:Réglez 490 € de frais]], et nous vous rendons tout [[3:dès demain]]." },
+      ],
+    },
+    isScam: true,
+    clues: [
+      "Une bonne nouvelle que vous n’attendiez pas. Les escrocs gardent la liste de leurs victimes.",
+      "Il faut payer pour être remboursé. Ce n’est jamais normal.",
+      "Tout doit aller très vite.",
+    ],
+    explanation: "C’est une deuxième arnaque, faite pour ceux qui ont déjà été trompés. Raccrochez, et parlez-en à Info Escroqueries.",
+    scamSlug: "faux-placement",
+  },
+  {
+    id: 17,
+    message: {
+      kind: "email",
+      senderName: "Service messagerie",
+      senderAddress: "[[1:alerte@stockage-boite-mail…]]",
+      subject: "Votre boîte est pleine",
+      lines: ["Bonjour,", "Vos messages seront [[2:supprimés ce soir]]. [[3:Confirmez votre mot de passe]] pour les garder."],
+      button: "Garder mes messages",
+    },
+    isScam: true,
+    clues: [
+      "Une adresse que vous ne connaissez pas.",
+      "Une menace et une urgence.",
+      "On vous demande votre mot de passe.",
+    ],
+    explanation: "Avec votre mot de passe, l’escroc lirait tous vos messages. Ouvrez votre boîte comme d’habitude : si elle est vraiment pleine, vous le verrez.",
+    scamSlug: "faux-mail",
+  },
+  {
+    id: 18,
+    context: "Vous avez roulé un peu trop vite le mois dernier. Vous avez tapé vous-même amendes.gouv.fr, et votre avis y est bien.",
+    message: {
+      kind: "letter",
+      sender: "Avis de contravention",
+      title: "Excès de vitesse",
+      lines: ["Vous pouvez payer [[1:sur amendes.gouv.fr]].", "[[2:La date limite est dans plusieurs semaines.]]"],
+    },
+    isScam: false,
+    clues: [
+      "C’est l’adresse officielle, et vous l’avez tapée vous-même.",
+      "On vous laisse le temps de vérifier.",
+    ],
+    explanation: "Vous avez vérifié par vos propres moyens, sans suivre de lien ni de QR code. C’est exactement ce qu’il faut faire.",
+  },
+  {
+    id: 19,
+    context: "Vous achetez vos chaussures ici depuis des années. Vous avez tapé l’adresse vous-même.",
+    message: {
+      kind: "screen",
+      look: "page",
+      address: "(l’adresse que vous connaissez)",
+      title: "Nouvelle collection d’hiver",
+      lines: ["[[1:Bottines en cuir : 95 €]]", "[[2:Nos magasins, notre adresse et notre téléphone]] sont en bas de cette page."],
+    },
+    isScam: false,
+    clues: [
+      "Un prix normal, sans compte à rebours.",
+      "Un vendeur connu, que vous pouvez joindre.",
+    ],
+    explanation: "Vous connaissez cette boutique, et rien ne vous presse. Vous pouvez acheter tranquillement.",
+  },
+  {
+    id: 20,
+    context: "Hier, vous avez demandé un rendez-vous à votre agence.",
+    message: {
+      kind: "call",
+      caller: "{bank|Votre banque}",
+      turns: [
+        { speaker: "caller", text: "Bonjour, [[1:votre rendez-vous est confirmé]], jeudi à 15 h, à l’agence." },
+        { speaker: "you", text: "Je dois vous donner quelque chose ?" },
+        { speaker: "caller", text: "Non, [[2:rien par téléphone]]. À jeudi !" },
+      ],
+    },
+    isScam: false,
+    clues: [
+      "Vous attendiez cette réponse.",
+      "On ne vous demande ni code, ni information.",
+    ],
+    explanation: "C’est vous qui avez demandé ce rendez-vous, et on ne vous demande rien au téléphone.",
+  },
+  {
+    id: 21,
+    context: "Le numéro est celui de votre fille, enregistré depuis longtemps dans votre téléphone.",
+    message: {
+      kind: "sms",
+      sender: "Sophie (ma fille)",
+      lines: ["[[1:On arrive dimanche à midi]], comme prévu. [[2:J’apporte le dessert !]]"],
+    },
+    isScam: false,
+    clues: [
+      "Le numéro habituel, et un repas dont vous aviez déjà parlé.",
+      "Elle ne demande rien.",
+    ],
+    explanation: "Vous connaissez le numéro et le sujet. Il n’y a ni argent, ni lien, ni secret.",
   },
 ];

@@ -2,8 +2,24 @@ import type { PhoneEvent } from "../types.ts";
 
 export const phoneEvents: PhoneEvent[] = [
   {
+    id: "fine",
+    time: "8 h 30",
+    isScam: true,
+    message: {
+      kind: "sms",
+      sender: "06 39 98 72 05",
+      lines: ["Stationnement non réglé. Payez 17 € aujourd’hui pour éviter 50 € : reglement-stationnement…"],
+    },
+    choices: [
+      { text: "Payer, 17 € ce n’est pas grand-chose", isSafe: false, result: "Le vrai prix, c’est le numéro de votre carte. L’escroc s’en servirait pour de gros achats." },
+      { text: "Taper moi-même stationnement.gouv.fr pour vérifier", isSafe: true, result: "Très bien. C’est le site officiel, et c’est vous qui choisissez le chemin." },
+      { text: "Répondre « Je n’ai pas de voiture »", isSafe: false, result: "L’escroc s’en moque. Mais il sait maintenant que votre numéro est utilisé." },
+    ],
+  },
+  {
     id: "parcel",
     time: "9 h 12",
+    isScam: true,
     message: {
       kind: "sms",
       sender: "06 39 98 41 27",
@@ -18,6 +34,7 @@ export const phoneEvents: PhoneEvent[] = [
   {
     id: "bank",
     time: "10 h 40",
+    isScam: true,
     message: {
       kind: "call",
       caller: "« {bank|Votre banque} »",
@@ -36,6 +53,7 @@ export const phoneEvents: PhoneEvent[] = [
   {
     id: "dentist",
     time: "11 h 25",
+    isScam: false,
     context: "Vous avez rendez-vous chez le dentiste jeudi.",
     message: {
       kind: "sms",
@@ -48,8 +66,43 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "real-parcel",
+    time: "12 h 10",
+    isScam: false,
+    context: "Vous avez commandé un livre lundi. La livraison était prévue aujourd’hui.",
+    message: {
+      kind: "sms",
+      sender: "Livraison",
+      lines: ["Votre colis est dans votre boîte aux lettres. Bonne journée."],
+    },
+    choices: [
+      { text: "Aller voir dans la boîte aux lettres", isSafe: true, result: "Oui. Vous attendiez ce colis, et il n’y a ni lien, ni argent à verser." },
+      { text: "Le signaler au 33700", isSafe: false, result: "Pas besoin : ce message est normal. Mais votre prudence est une bonne habitude." },
+    ],
+  },
+  {
+    id: "training",
+    time: "13 h 15",
+    isScam: true,
+    message: {
+      kind: "call",
+      caller: "Numéro inconnu : 01 99 00 27 64",
+      turns: [
+        { speaker: "caller", text: "Bonjour, il vous reste de l’argent sur votre compte formation. Je peux vous inscrire avant qu’il soit perdu." },
+        { speaker: "you", text: "Perdu ?" },
+        { speaker: "caller", text: "Oui, vendredi. J’ai juste besoin de votre numéro de sécurité sociale." },
+      ],
+    },
+    choices: [
+      { text: "Donner mon numéro de sécurité sociale", isSafe: false, result: "Avec ce numéro, l’escroc peut agir à votre place et vider votre compte formation." },
+      { text: "Lui demander de rappeler demain", isSafe: false, result: "Il rappellera, et il insistera. Vous ne lui devez rien : raccrochez." },
+      { text: "Raccrocher", isSafe: true, result: "Parfait. Vos droits ne vont pas disparaître. Pour les voir, tapez moncompteformation.gouv.fr." },
+    ],
+  },
+  {
     id: "son",
     time: "14 h 05",
+    isScam: true,
     message: {
       kind: "sms",
       sender: "06 39 98 65 10",
@@ -62,8 +115,27 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "shop",
+    time: "15 h 20",
+    isScam: true,
+    message: {
+      kind: "email",
+      senderName: "Déstockage jardin",
+      senderAddress: "promo@destockage-jardin…",
+      subject: "Plus que 10 minutes !",
+      lines: ["Bonjour,", "Salon de jardin : 79 € au lieu de 690 €. Dernières pièces."],
+      button: "Commander",
+    },
+    choices: [
+      { text: "Commander vite, l’affaire est trop belle", isSafe: false, result: "Justement, elle est trop belle. L’argent part, et le salon de jardin n’arrive jamais." },
+      { text: "Toucher le bouton, juste pour regarder", isSafe: false, result: "Le site est beau, le compte à rebours tourne, et l’envie monte. Vérifiez avant d’y aller." },
+      { text: "Chercher le nom du site avec le mot « arnaque »", isSafe: true, result: "Bravo. Une minute de recherche, et vous savez à qui vous avez affaire." },
+    ],
+  },
+  {
     id: "health",
     time: "16 h 30",
+    isScam: true,
     message: {
       kind: "email",
       senderName: "Assurance santé",
@@ -79,8 +151,28 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "daughter",
+    time: "17 h 20",
+    isScam: false,
+    context: "Votre fille Sophie est enregistrée dans vos contacts.",
+    message: {
+      kind: "call",
+      caller: "Sophie (ma fille)",
+      turns: [
+        { speaker: "caller", text: "Coucou ! Je passe tout à l’heure. Je te prends du pain ?" },
+        { speaker: "you", text: "Oui, une baguette, merci." },
+        { speaker: "caller", text: "D’accord, à tout de suite." },
+      ],
+    },
+    choices: [
+      { text: "L’attendre tranquillement", isSafe: true, result: "Oui. C’est son numéro habituel, et elle ne vous demande rien." },
+      { text: "La rappeler pour vérifier", isSafe: false, result: "Ce n’était pas nécessaire ici : elle appelle de son numéro habituel, et elle ne demande rien. Mais vérifier ne fait jamais de mal." },
+    ],
+  },
+  {
     id: "neighbour",
     time: "18 h 10",
+    isScam: false,
     context: "Votre voisine Monique est enregistrée dans vos contacts.",
     message: {
       kind: "call",
@@ -94,6 +186,21 @@ export const phoneEvents: PhoneEvent[] = [
     choices: [
       { text: "Passer chercher le colis", isSafe: true, result: "Oui. Vous connaissez Monique, et elle ne vous demande rien." },
       { text: "Raccrocher tout de suite", isSafe: false, result: "Ce n’était pas nécessaire : vous connaissez sa voix et elle ne demande rien. Mais raccrocher ne vous met jamais en danger." },
+    ],
+  },
+  {
+    id: "investment",
+    time: "19 h 05",
+    isScam: true,
+    message: {
+      kind: "sms",
+      sender: "Groupe « Épargne gagnante »",
+      lines: ["Bienvenue ! Hier, chaque membre a gagné 320 € avec le bitcoin.", "Commencez ce soir avec 250 €. Gain garanti."],
+    },
+    choices: [
+      { text: "Essayer avec 250 €, pour voir", isSafe: false, result: "L’argent serait perdu. Et si vous « gagnez » au début, c’est pour vous faire placer plus." },
+      { text: "Demander comment cela marche", isSafe: false, result: "Un « conseiller » très aimable va vous écrire tous les jours. C’est ainsi que l’arnaque commence." },
+      { text: "Quitter le groupe et le bloquer", isSafe: true, result: "Très bien. Un gain garanti, cela n’existe pas." },
     ],
   },
 ];

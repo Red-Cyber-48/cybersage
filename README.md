@@ -20,7 +20,7 @@ Le site s'adresse à tous les adultes, à l'aise ou non avec le numérique. Il r
 
 | Pour apprendre | Pour agir | Pour accompagner |
 |---|---|---|
-| 7 leçons de cinq minutes, avec reprise automatique | « J'ai un doute » : vérification guidée | Espace famille et espace établissement |
+| 11 leçons de cinq minutes, avec reprise automatique | « J'ai un doute » : vérification guidée | Espace famille et espace établissement |
 | Version « lecture facile » de chaque leçon | Avis d'un proche, avec photo de l'écran | Carnet de notes et suivi par compétence |
 | Révisions espacées | Réponse « C'est bon » ou « Stop, appelle-moi » | Plusieurs groupes, graphique des difficultés |
 | Quiz, jeu à deux, téléphone d'essai | Trousse de secours après une arnaque | Alertes si quelqu'un bloque ou ne vient plus |
@@ -83,6 +83,8 @@ docs/         la reprise du projet, l'avancement et les captures
 
 **Le contenu séparé du code.** Pour ajouter une situation au quiz, on ajoute un objet dans `content/fr/quiz.ts` et sa traduction dans `content/en/quiz.ts`. Un test vérifie que les deux langues restent identiques dans leur structure.
 
+**Des questions qui changent.** Chaque leçon a six questions, et trois sont tirées à chaque essai. Le quiz et le téléphone d'essai font de même. `lib/draw.ts` donne d'abord celles qui n'ont jamais été vues, puis les plus anciennes.
+
 **Les progrès d'abord sur l'appareil.** Chaque résultat est écrit dans `localStorage`. Avec un compte, il est aussi mis dans une file d'attente, puis envoyé dès que le réseau revient. On ne perd donc rien dans un endroit sans connexion.
 
 **Les révisions espacées.** Une leçon réussie revient après quelques jours, puis de plus en plus tard. Une erreur la fait revenir plus tôt (`getReviewDate` dans `lib/progress.ts`).
@@ -105,6 +107,6 @@ Texte à 20 px minimum, contraste d'au moins 7 pour 1, boutons d'au moins 56 px,
 
 ## Sources
 
-Les faits et les numéros viennent de sites officiels (Banque de France, Service-Public, ministère de l'Économie, Cybermalveillance.gouv.fr, Arcep...). La liste est dans `content/sources.ts` et sur la page « À propos ». Les messages, les histoires et les exemples sont inventés, et signalés comme tels.
+Les faits et les numéros viennent de sites officiels (Banque de France, Service-Public, ministère de l'Économie, Cybermalveillance.gouv.fr, AMF, Arcep...). La liste est dans `content/sources.ts` et sur la page « À propos ». Les messages, les histoires et les exemples sont inventés, et signalés comme tels.
 
 Projet étudiant, réalisé avec l'aide de l'IA. Ce site n'est pas un service officiel.

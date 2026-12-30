@@ -141,6 +141,32 @@
   line-height: 1.25;
 }
 
+/* An ordinary web page, with its address on top. */
+.body .addressBar {
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--control-line);
+  border-radius: 1.5rem;
+}
+
+/* A sheet of paper stays white, whatever the theme of the site. */
+.letter {
+  background: #fff;
+  color: #16181d;
+}
+
+.codeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+}
+
+.code {
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
 .clue {
   padding: 0.05em 0.2em;
   border-radius: 0.2em;
@@ -161,4 +187,30 @@
   color: #fff;
   font-size: 0.9em;
   line-height: 1;
+}
+
+@media print {
+  .mock {
+    margin: 0.5rem 0;
+  }
+
+  .caption {
+    padding: 0.35rem 1.1rem;
+  }
+
+  .body {
+    padding: 0.7rem 1.1rem;
+  }
+
+  .dialogue {
+    gap: 0.35rem;
+  }
+
+  .dialogue li {
+    padding: 0.4rem 1rem;
+  }
+
+  .dialogue .you {
+    padding: 0.2rem 1rem;
+  }
 }

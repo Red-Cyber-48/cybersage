@@ -5,7 +5,7 @@ import type { Scam } from "./types.ts";
 
 export const scams: Translated<Scam[]> = { fr, en };
 
-/** The seven subjects of the site, in the order of the lessons. */
+/** The subjects of the site, in the order of the lessons. */
 export const scamSlugs = fr.map((scam) => scam.slug);
 
 export function getScam(lang: Lang, slug: string): Scam | undefined {

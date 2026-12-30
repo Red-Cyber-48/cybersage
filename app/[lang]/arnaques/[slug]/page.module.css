@@ -15,16 +15,16 @@
   display: none;
 }
 
-/* The whole sheet fits on two A4 pages. */
+/* A sheet fits on two A4 pages. Only the one with the lesson on addresses takes three. */
 @media print {
   @page {
     size: A4;
-    margin: 14mm;
+    margin: 12mm 14mm;
   }
 
   .sheet {
     font-size: 13pt;
-    line-height: 1.4;
+    line-height: 1.32;
   }
 
   .sheet h1 {
@@ -33,9 +33,14 @@
   }
 
   .sheet h2 {
-    margin: 5mm 0 2mm;
+    margin: 4mm 0 2mm;
     font-size: 16pt;
     break-after: avoid;
+  }
+
+  .sheet p {
+    max-width: none;
+    margin-bottom: 2mm;
   }
 
   .sheet section,
@@ -45,8 +50,8 @@
 
   .printFooter {
     display: block;
-    margin-top: 6mm;
-    padding-top: 3mm;
+    margin-top: 4mm;
+    padding-top: 2mm;
     border-top: 1px solid #000;
   }
 }

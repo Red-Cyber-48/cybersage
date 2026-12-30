@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createServiceEvent } from "@/content/simulator";
 import type { PhoneEvent } from "@/content/types";
+import { draw } from "@/lib/draw";
 import type { Lang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
-import { saveResult } from "@/lib/progress-store";
+import { getSeen, rememberSeen, saveResult } from "@/lib/progress-store";
 import { personalise } from "@/lib/services";
 import { servicesStore } from "@/lib/services-store";
 import { useStudyTime } from "@/lib/use-study-time";
@@ -17,7 +18,7 @@ import { StepBar } from "./StepBar";
 
 const texts = {
   fr: {
-    intro: "Voici un téléphone d’essai. Il va recevoir des SMS, des appels et des e-mails, comme le vôtre. À vous de décider quoi faire.",
+    intro: "Voici un téléphone d’essai. Il va recevoir des SMS, des appels et des e-mails, comme le vôtre. À vous de décider quoi faire. Chaque partie est différente.",
     calm: "Rien n’est réel : aucun message ne part, aucun appel n’est passé.",
     habits: "Ajouter ma banque et mes services",
     start: "Allumer le téléphone",
@@ -38,7 +39,7 @@ const texts = {
     back: "Autres exercices",
   },
   en: {
-    intro: "This is a practice phone. It will receive texts, calls and e-mails, just like yours. You decide what to do.",
+    intro: "This is a practice phone. It will receive texts, calls and e-mails, just like yours. You decide what to do. Every game is different.",
     calm: "Nothing is real: no message is sent, no call is made.",
     habits: "Add my bank and my services",
     start: "Turn on the phone",
@@ -62,12 +63,31 @@ const texts = {
 
 const icons = { sms: "sms", email: "email", call: "phone" } satisfies Record<string, IconName>;
 
+/** Each day on the practice phone has four traps and two normal events. */
+const SCAM_COUNT = 4;
+const NORMAL_COUNT = 2;
+const SEEN_KEY = "simulator";
+
+/** A new day: other events than the last time, still in the order of the clock. */
+function drawEvents(events: PhoneEvent[]): PhoneEvent[] {
+  const seen = getSeen(SEEN_KEY);
+  const getId = (event: PhoneEvent) => event.id;
+  const drawn = [
+    ...draw(events.filter((event) => event.isScam), SCAM_COUNT, seen, getId),
+    ...draw(events.filter((event) => !event.isScam), NORMAL_COUNT, seen, getId),
+  ];
+  rememberSeen(SEEN_KEY, drawn.map(getId));
+  return events.filter((event) => drawn.includes(event));
+}
+
 /** Events for the person's own services: three at most, so the exercise stays short. */
 const MAX_SERVICE_EVENTS = 3;
 
 export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEvent[] }) {
   const text = texts[lang];
   const services = servicesStore.use();
+  // Drawn after a click, never during the first render.
+  const [dayEvents, setDayEvents] = useState<PhoneEvent[]>([]);
   const [position, setPosition] = useState<number | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -75,7 +95,7 @@ export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEven
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const allEvents = [
-    ...events,
+    ...dayEvents,
     ...services.others
       .slice(0, MAX_SERVICE_EVENTS)
       .map((service) => createServiceEvent(lang, service)),
@@ -96,6 +116,7 @@ export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEven
 
   function restart() {
     setScore(0);
+    setDayEvents(drawEvents(events));
     showEvent(0);
   }
 

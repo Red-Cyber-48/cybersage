@@ -1,7 +1,15 @@
-import type { CallMessage, EmailMessage, MarkedText, Message, ScreenMessage, SmsMessage } from "@/content/types";
+import type {
+  CallMessage,
+  EmailMessage,
+  LetterMessage,
+  MarkedText,
+  Message,
+  ScreenMessage,
+  SmsMessage,
+} from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { parseMarkedText } from "@/lib/marked-text";
-import { Icon } from "./icons";
+import { Icon, type IconName } from "./icons";
 import styles from "./MessageMock.module.css";
 
 type MessageMockProps = {
@@ -17,8 +25,12 @@ const texts = {
       sms: "SMS reçu",
       email: "E-mail reçu",
       call: "Appel téléphonique",
-      screen: "Écran d’ordinateur",
+      alarm: "Écran d’ordinateur",
+      page: "Page internet",
+      letter: "Courrier reçu",
     },
+    address: "Adresse du site :",
+    code: "QR code",
     clue: "indice",
     from: "De",
     subject: "Objet",
@@ -31,8 +43,12 @@ const texts = {
       sms: "Text received",
       email: "E-mail received",
       call: "Phone call",
-      screen: "Computer screen",
+      alarm: "Computer screen",
+      page: "Web page",
+      letter: "Letter received",
     },
+    address: "Website address:",
+    code: "QR code",
     clue: "clue",
     from: "From",
     subject: "Subject",
@@ -42,7 +58,16 @@ const texts = {
   },
 };
 
-export const kindIcons = { sms: "sms", email: "email", call: "phone", screen: "internet" } as const;
+type Kind = keyof typeof texts.fr.kinds;
+
+const kindIcons: Record<Kind, IconName> = {
+  sms: "sms",
+  email: "email",
+  call: "phone",
+  alarm: "internet",
+  page: "internet",
+  letter: "email",
+};
 
 type MarkedProps = { lang: Lang; text: MarkedText; showClues: boolean };
 
@@ -134,7 +159,13 @@ function Call({ lang, message, showClues }: PartProps<CallMessage>) {
 
 function Screen({ lang, message, showClues }: PartProps<ScreenMessage>) {
   return (
-    <div className={`${styles.body} ${styles.alert}`}>
+    <div className={`${styles.body} ${message.look === "alarm" ? styles.alert : ""}`}>
+      {message.address && (
+        <p className={styles.addressBar}>
+          <span className="visually-hidden">{texts[lang].address} </span>
+          {message.address}
+        </p>
+      )}
       <p className={styles.screenTitle}>
         <Marked lang={lang} text={message.title} showClues={showClues} />
       </p>
@@ -147,14 +178,69 @@ function Screen({ lang, message, showClues }: PartProps<ScreenMessage>) {
   );
 }
 
+/** The shape of a QR code. It is only a drawing: a phone cannot read it. */
+function FakeCode() {
+  const corners = [
+    [0, 0],
+    [14, 0],
+    [0, 14],
+  ];
+  const dots = [
+    [9, 1], [11, 3], [9, 5], [8, 8], [12, 8], [16, 9],
+    [19, 8], [2, 9], [5, 10], [10, 11], [14, 12], [18, 12],
+    [8, 14], [11, 16], [15, 15], [19, 16], [9, 19], [13, 19],
+    [17, 19],
+  ];
+  return (
+    <svg viewBox="-1 -1 23 23" className={styles.code} aria-hidden="true" focusable="false">
+      {corners.map(([x, y]) => (
+        <g key={`${x}-${y}`}>
+          <rect x={x + 0.5} y={y + 0.5} width="6" height="6" fill="none" stroke="currentColor" />
+          <rect x={x + 2} y={y + 2} width="3" height="3" fill="currentColor" />
+        </g>
+      ))}
+      {dots.map(([x, y]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width="2" height="1.6" fill="currentColor" />
+      ))}
+    </svg>
+  );
+}
+
+function Letter({ lang, message, showClues }: PartProps<LetterMessage>) {
+  return (
+    <div className={`${styles.body} ${styles.letter}`}>
+      <p>{message.sender}</p>
+      <p className={styles.screenTitle}>
+        <Marked lang={lang} text={message.title} showClues={showClues} />
+      </p>
+      {message.lines.map((line) => (
+        <p key={line}>
+          <Marked lang={lang} text={line} showClues={showClues} />
+        </p>
+      ))}
+      {message.code && (
+        <div className={styles.codeRow}>
+          <FakeCode />
+          <p>
+            {texts[lang].code}
+            <br />
+            <Marked lang={lang} text={message.code} showClues={showClues} />
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /** A staged message. Nothing inside can be clicked. */
 export function MessageMock({ lang, message, showClues = false }: MessageMockProps) {
+  const kind = message.kind === "screen" ? message.look : message.kind;
   return (
-    <figure className={`${styles.mock} ${styles[message.kind] ?? ""}`}>
+    <figure className={styles.mock}>
       <figcaption className={styles.caption}>
         <span className={styles.kind}>
-          <Icon name={kindIcons[message.kind]} />
-          {texts[lang].kinds[message.kind]}
+          <Icon name={kindIcons[kind]} />
+          {texts[lang].kinds[kind]}
         </span>
         <span className={styles.invented}>{texts[lang].invented}</span>
       </figcaption>
@@ -162,6 +248,7 @@ export function MessageMock({ lang, message, showClues = false }: MessageMockPro
       {message.kind === "email" && <Email lang={lang} message={message} showClues={showClues} />}
       {message.kind === "call" && <Call lang={lang} message={message} showClues={showClues} />}
       {message.kind === "screen" && <Screen lang={lang} message={message} showClues={showClues} />}
+      {message.kind === "letter" && <Letter lang={lang} message={message} showClues={showClues} />}
     </figure>
   );
 }

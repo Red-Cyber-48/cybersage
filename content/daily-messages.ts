@@ -29,6 +29,13 @@ export const dailyMessages: Translated<DailyMessage[]> = {
       source: "unwantedCalls",
     },
     {
+      title: "Le placement qui « rend » un peu d’argent au début",
+      text: "Une fausse plateforme de cryptomonnaies laisse retirer une petite somme. En confiance, la personne verse beaucoup plus. Cet argent-là ne revient jamais, et on réclame même une fausse taxe pour le débloquer.",
+      advice: "Un premier retrait ne prouve rien. Avant de placer, vérifiez la société sur le site de l’AMF.",
+      date: "2026-07-27",
+      source: "amfCrypto",
+    },
+    {
       title: "Le SMS alarmiste au nom d’un organisme connu",
       text: "Banque, impôts, Caf, Ameli : les escrocs prennent le nom d’un organisme officiel et ajoutent un lien. Ils peuvent aussi écrire depuis le compte piraté d’un ami.",
       advice: "Ne touchez pas le lien. Allez sur le site par vous-même.",
@@ -78,6 +85,13 @@ export const dailyMessages: Translated<DailyMessage[]> = {
       advice: "Do not call back an unknown number. If it matters, they will leave a message.",
       date: "2026-08-12",
       source: "unwantedCalls",
+    },
+    {
+      title: "The investment that “pays back” a little at first",
+      text: "A fake cryptocurrency platform lets people take out a small sum. Now trusting it, they pay in much more. That money never comes back, and they are even asked for a fake tax to release it.",
+      advice: "A first withdrawal proves nothing. Before you invest, check the company on the website of the AMF, the French authority.",
+      date: "2026-07-27",
+      source: "amfCrypto",
     },
     {
       title: "The alarming text in the name of a well-known service",

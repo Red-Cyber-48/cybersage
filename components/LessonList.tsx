@@ -19,7 +19,7 @@ export const stateIcons: Record<SkillState, IconName | null> = {
   acquired: "check",
 };
 
-/** The seven lessons, those that concern the person first, with their state in words. */
+/** All the lessons, those that concern the person first, with their state in words. */
 export function LessonList({ lang, titles }: { lang: Lang; titles: Record<string, string> }) {
   const progress = progressStore.use();
   const { habits } = servicesStore.use();

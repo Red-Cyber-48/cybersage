@@ -22,6 +22,7 @@ function getTexts(message: Message): string[] {
   if (message.kind === "sms") return message.lines;
   if (message.kind === "call") return message.turns.map((turn) => turn.text);
   if (message.kind === "screen") return [message.title, ...message.lines];
+  if (message.kind === "letter") return [message.title, ...message.lines, message.code ?? ""];
   return [message.senderAddress, message.subject, ...message.lines, message.button ?? ""];
 }
 
@@ -48,17 +49,27 @@ test("both languages have the same scams, lessons, situations and events", () =>
     ]);
   assert.deepEqual(summary("en"), summary("fr"));
   assert.deepEqual(
-    phoneEvents.en.map((event) => [event.id, event.choices.map((choice) => choice.isSafe)]),
-    phoneEvents.fr.map((event) => [event.id, event.choices.map((choice) => choice.isSafe)]),
+    phoneEvents.en.map((event) => [event.id, event.isScam, event.choices.map((choice) => choice.isSafe)]),
+    phoneEvents.fr.map((event) => [event.id, event.isScam, event.choices.map((choice) => choice.isSafe)]),
   );
+  // The questions already shown are remembered by position, in both languages.
+  const lessonShape = (lang: "fr" | "en") =>
+    scamSlugs.map((slug) =>
+      lessonQuestions[lang][slug].map(({ message, choices }) => [
+        message?.kind,
+        choices.map((choice) => choice.isCorrect),
+      ]),
+    );
+  assert.deepEqual(lessonShape("en"), lessonShape("fr"));
   assert.equal(stories.en.length, stories.fr.length);
   assert.equal(dailyMessages.en.length, dailyMessages.fr.length);
 });
 
-test("lessons: three questions, each with one good answer and an explanation", () => {
+test("lessons: enough questions for two different tries, each with one good answer", () => {
   for (const lang of languages) {
     for (const [slug, questions] of Object.entries(lessonQuestions[lang])) {
-      assert.equal(questions.length, 3, `${lang} ${slug}`);
+      assert.ok(questions.length >= 6, `${lang} ${slug}`);
+      assert.ok(questions.some((question) => question.message), `${lang} ${slug}: no message to judge`);
       for (const question of questions) {
         const correct = question.choices.filter((choice) => choice.isCorrect);
         assert.equal(correct.length, 1, question.question);
@@ -68,8 +79,11 @@ test("lessons: three questions, each with one good answer and an explanation", (
   }
 });
 
-test("practice phone: every event has a safe choice and an unsafe one", () => {
+test("practice phone: enough events for two different days, each with a safe choice and an unsafe one", () => {
   for (const lang of languages) {
+    // Each day draws four traps and two normal events.
+    assert.ok(phoneEvents[lang].filter((event) => event.isScam).length >= 8);
+    assert.ok(phoneEvents[lang].filter((event) => !event.isScam).length >= 4);
     for (const event of [...phoneEvents[lang], createServiceEvent(lang, "Service")]) {
       assert.ok(event.choices.some((choice) => choice.isSafe), event.id);
       assert.ok(event.choices.some((choice) => !choice.isSafe), event.id);
@@ -77,9 +91,12 @@ test("practice phone: every event has a safe choice and an unsafe one", () => {
   }
 });
 
-test("quiz: ten situations, and every clue is marked in its message", () => {
+test("quiz: enough situations for two different games, and every clue is marked", () => {
   for (const lang of languages) {
-    assert.equal(quizSituations[lang].length, 10);
+    const scamCount = quizSituations[lang].filter((situation) => situation.isScam).length;
+    // Each game draws seven scams and three normal situations.
+    assert.ok(scamCount >= 14);
+    assert.ok(quizSituations[lang].length - scamCount >= 6);
     for (const situation of quizSituations[lang]) {
       const marked = getTexts(situation.message)
         .flatMap(parseMarkedText)
@@ -90,16 +107,20 @@ test("quiz: ten situations, and every clue is marked in its message", () => {
   }
 });
 
-test("quiz: every scam leads to an existing lesson", () => {
+test("quiz: every scam leads to an existing lesson, and every lesson but one has its situation", () => {
   for (const situation of quizSituations.fr.filter((situation) => situation.isScam)) {
     assert.ok(scamSlugs.includes(situation.scamSlug ?? ""), `situation ${situation.id}`);
   }
+  // A silent call has nothing to judge: it is only in its lesson.
+  const covered = new Set(quizSituations.fr.map((situation) => situation.scamSlug));
+  assert.deepEqual(scamSlugs.filter((slug) => !covered.has(slug)), ["appel-allo"]);
 });
 
 test("examples: phone numbers are reserved for fiction, addresses are cut", () => {
   for (const lang of languages) {
     const messages = [
       ...scams[lang].map((scam) => scam.example),
+      ...Object.values(lessonQuestions[lang]).flat().flatMap((question) => question.message ?? []),
       ...quizSituations[lang].map((situation) => situation.message),
       ...phoneEvents[lang].map((event) => event.message),
       createServiceEvent(lang, "Service").message,
