@@ -262,7 +262,18 @@ export const fakeRelative: Translated<FullLesson> = {
           kind: "gestures",
           title: "Trois gestes, toujours les mêmes",
           gestures: [
-            { icon: "hand", title: "Je n’envoie rien", text: "Ni argent, ni code, ni prénom. Je raccroche, ou je ne réponds pas." },
+            {
+              icon: "hand",
+              title: "Je n’envoie rien",
+              text: "Ni argent, ni code, ni prénom. Je raccroche, ou je ne réponds pas.",
+              help: [
+                {
+                  icon: "card",
+                  title: "Ma banque affiche une alerte sur le nom",
+                  text: "Avant un virement, votre banque compare le nom que vous écrivez et le nom du compte. S’ils ne correspondent pas, elle vous prévient. N’envoyez rien. Et sans alerte, appelez quand même votre proche.",
+                },
+              ],
+            },
             {
               icon: "phone",
               title: "J’appelle le numéro habituel",
@@ -614,7 +625,18 @@ export const fakeRelative: Translated<FullLesson> = {
           kind: "gestures",
           title: "Three steps, always the same",
           gestures: [
-            { icon: "hand", title: "I send nothing", text: "No money, no code, no name. I hang up, or I do not answer." },
+            {
+              icon: "hand",
+              title: "I send nothing",
+              text: "No money, no code, no name. I hang up, or I do not answer.",
+              help: [
+                {
+                  icon: "card",
+                  title: "My bank shows a warning about the name",
+                  text: "In France, before a transfer, your bank compares the name you type with the name on the account. If they do not match, it warns you. Send nothing. And even without a warning, call your relative.",
+                },
+              ],
+            },
             {
               icon: "phone",
               title: "I call the usual number",

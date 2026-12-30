@@ -34,6 +34,11 @@ const texts = {
     examplesTitle: "Les exemples",
     examples:
       "Tous les messages, les dialogues et les histoires sont inventés. Les numéros affichés dans ces exemples sont réservés à la fiction, et les adresses des faux sites ne mènent nulle part. « L’arnaque du jour », elle, décrit de vraies arnaques, avec sa source.",
+    legalTitle: "Mentions légales",
+    legal: [
+      "Ce site est un projet étudiant, sans but commercial. Comme la loi le permet dans ce cas, le nom de son auteur n’est pas affiché.",
+      "Hébergeur : Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Site : vercel.com.",
+    ],
     sourcesTitle: "Les sources",
     sources:
       "Les conseils et les numéros viennent de sites officiels, consultés en décembre 2026. Les prix et les horaires peuvent changer : en cas de doute, ouvrez la page officielle.",
@@ -63,6 +68,11 @@ const texts = {
     examplesTitle: "The examples",
     examples:
       "All the messages, dialogues and stories are invented. The numbers shown in these examples are reserved for fiction, and the addresses of the fake sites lead nowhere. “Today’s scam” is different: it describes real scams, with their source.",
+    legalTitle: "Legal notice",
+    legal: [
+      "This website is a student project, with no commercial purpose. French law allows its author not to show their name in this case.",
+      "Host: Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States. Website: vercel.com.",
+    ],
     sourcesTitle: "Sources",
     sources:
       "The advice and the numbers come from official French websites, consulted in December 2026. Prices and opening hours may change: if in doubt, open the official page.",
@@ -120,6 +130,11 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/a-propos"
 
         <h2>{text.examplesTitle}</h2>
         <p>{text.examples}</p>
+
+        <h2 id="mentions-legales">{text.legalTitle}</h2>
+        {text.legal.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
 
         <h2 id="sources">{text.sourcesTitle}</h2>
         <p>{text.sources}</p>

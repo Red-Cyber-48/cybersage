@@ -608,8 +608,13 @@ begin
   if my_student is null then
     raise exception 'Not a student';
   end if;
-  if extra_seconds not between 1 and 86400 or study_day > current_date + 1 then
+  if extra_seconds not between 1 and 86400 then
     raise exception 'Invalid study time';
+  end if;
+  -- The clock of this device is wrong. Its time is ignored without an error:
+  -- the browser would send it again for ever, and never read the progress.
+  if study_day > current_date + 1 then
+    return;
   end if;
   insert into public.study_days as d (student_id, day, seconds)
   values (my_student, study_day, extra_seconds)

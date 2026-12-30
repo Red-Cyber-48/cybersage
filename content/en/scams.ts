@@ -41,7 +41,7 @@ export const scams: Scam[] = [
       "Look at your accounts yourself, opening the app or the website the way you always do.",
       "Tell someone close to you.",
     ],
-    sources: ["bankNeverAsks", "maskedNumbers", "perceval", "fakeAdviser", "fraudReport"],
+    sources: ["bankNeverAsks", "maskedNumbers", "perceval", "fakeAdviser", "payeeCheck", "fraudReport"],
   },
   {
     slug: "appel-allo",
@@ -117,7 +117,7 @@ export const scams: Scam[] = [
       "If they do not answer, call another member of the family.",
       "Choose a family password together, known only to you. If in doubt, ask for it.",
     ],
-    sources: ["voiceCloning", "fakeChild", "phishingGuide", "thesee"],
+    sources: ["voiceCloning", "fakeChild", "payeeCheck", "phishingGuide", "thesee"],
   },
   {
     slug: "faux-sms",

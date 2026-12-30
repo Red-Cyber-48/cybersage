@@ -1,10 +1,10 @@
 "use client";
 
 import { contacts, cyber17Url } from "@/content/contacts";
-import { getStepsFor, losses, type LossId } from "@/content/emergency";
+import { getStepsFor, losses } from "@/content/emergency";
 import { sources } from "@/content/sources";
 import type { Lang } from "@/lib/i18n";
-import { createLocalStore } from "@/lib/local-store";
+import { EMPTY_KIT, kitStore } from "@/lib/personal-stores";
 import { CallCard } from "./CallCard";
 import { Icon } from "./icons";
 import styles from "./EmergencyKit.module.css";
@@ -21,6 +21,7 @@ const texts = {
     links: {
       perceval: "Signaler la fraude à la carte (Perceval)",
       thesee: "Porter plainte en ligne (THESEE)",
+      identityTheft: "Lire la fiche officielle sur l’usurpation d’identité",
     },
     print: "Vous pouvez fermer la page et revenir : ce qui est fait reste coché.",
     clear: "Tout décocher",
@@ -36,17 +37,12 @@ const texts = {
     links: {
       perceval: "Report the card fraud (Perceval)",
       thesee: "Report it online (THESEE)",
+      identityTheft: "Read the official French page about identity theft",
     },
     print: "You can close the page and come back: what is done stays ticked.",
     clear: "Untick everything",
   },
 };
-
-type Kit = { selected: LossId[]; done: string[] };
-const EMPTY_KIT: Kit = { selected: [], done: [] };
-
-/** Kept on the device only: someone interrupted by a phone call finds their place again. */
-const kitStore = createLocalStore<Kit>("emergency-kit", EMPTY_KIT);
 
 /** The steps to follow after a scam, adapted to what was given away. */
 export function EmergencyKit({ lang }: { lang: Lang }) {

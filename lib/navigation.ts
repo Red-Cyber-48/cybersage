@@ -85,7 +85,7 @@ export const footerLinks: { title: Translated<string>; links: NavigationLink[] }
     links: [
       settingsLink,
       { href: "/installer", label: { fr: "Mettre le site sur mon écran", en: "Put the site on my screen" }, icon: "home" },
-      { href: "/a-propos", label: { fr: "À propos et sources", en: "About and sources" }, icon: "question" },
+      { href: "/a-propos", label: { fr: "À propos, sources et mentions légales", en: "About, sources and legal notice" }, icon: "question" },
       { href: "/confidentialite", label: { fr: "Vos données", en: "Your data" }, icon: "lock" },
     ],
   },

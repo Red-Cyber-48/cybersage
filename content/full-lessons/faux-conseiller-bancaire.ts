@@ -127,7 +127,7 @@ export const fakeBankAdviser: Translated<FullLesson> = {
                 caller: "{bank|Votre banque}",
                 turns: [{ speaker: "caller", text: "Votre compte est attaqué. Faites un virement vers ce compte sécurisé." }],
               },
-              text: "Ce « compte sécurisé » est celui de l’escroc.",
+              text: "Ce « compte sécurisé » est celui de l’escroc. Votre application signale que le nom ne correspond pas au compte ? Arrêtez tout.",
             },
             {
               icon: "card",
@@ -509,7 +509,7 @@ export const fakeBankAdviser: Translated<FullLesson> = {
                 caller: "{bank|Your bank}",
                 turns: [{ speaker: "caller", text: "Your account is under attack. Make a transfer to this safe account." }],
               },
-              text: "This “safe account” belongs to the scammer.",
+              text: "This “safe account” belongs to the scammer. Does your app warn you that the name does not match the account? Stop everything.",
             },
             {
               icon: "card",

@@ -174,8 +174,12 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
     stopSpeech();
     // The questions are quick: someone who stops there finds the first one again.
     // Reading an earlier part again does not lose the parts already done.
-    const furthest = steps ? Math.max(newStep, progress.positions[scam.slug] ?? 0) : newStep;
-    savePosition(scam.slug, Math.min(furthest, questionStart));
+    // "Easy reading" has only three screens: it always starts at the first one, and leaves
+    // the position of the full lesson as it is.
+    if (steps) {
+      const furthest = Math.max(newStep, progress.positions[scam.slug] ?? 0);
+      savePosition(scam.slug, Math.min(furthest, questionStart));
+    }
     if (newStep === questionStart) {
       setAsked(drawQuestions(scam.slug, questions));
       setAnswers([]);
@@ -195,7 +199,7 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
   }
 
   if (step === null) {
-    const position = progress.positions[scam.slug];
+    const position = steps ? progress.positions[scam.slug] : undefined;
     const hasPassed = getLessonState(progress, scam.slug) === "passed";
     const isReview = getLessonsToReview(progress.results, [scam.slug]).length > 0;
     return (

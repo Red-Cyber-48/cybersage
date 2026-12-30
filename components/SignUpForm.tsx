@@ -35,6 +35,7 @@ const texts = {
     sentTitle: "Regardez vos e-mails",
     sent: (email: string) => `Nous avons envoyé un message à ${email}. Touchez le lien qu’il contient pour terminer. C’est bien vous qui l’avez demandé, vous pouvez donc l’ouvrir.`,
     spam: "Rien reçu après cinq minutes ? Regardez dans les courriers indésirables.",
+    maybeExists: "Toujours rien ? Vous avez peut-être déjà un compte avec cet e-mail.",
     failed: "Le compte n’a pas été créé. Vérifiez votre connexion, puis réessayez.",
     weak: "Ce mot de passe est trop facile à deviner. Choisissez-en un plus long.",
     exists: "Un compte existe déjà avec cet e-mail.",
@@ -64,6 +65,7 @@ const texts = {
     sentTitle: "Check your e-mail",
     sent: (email: string) => `We have sent a message to ${email}. Tap the link inside to finish. You asked for it yourself, so you can open it.`,
     spam: "Nothing after five minutes? Look in your spam folder.",
+    maybeExists: "Still nothing? You may already have an account with this e-mail address.",
     failed: "The account was not created. Check your connection, then try again.",
     weak: "This password is too easy to guess. Choose a longer one.",
     exists: "An account already exists with this e-mail address.",
@@ -122,6 +124,9 @@ export function SignUpForm({ lang }: { lang: Lang }) {
         </h1>
         <p className="lead prose">{text.sent(email)}</p>
         <p className="prose">{text.spam}</p>
+        <p className="prose">
+          {text.maybeExists} <Link href={toPath(lang, "/connexion")}>{text.signIn}</Link>
+        </p>
       </>
     );
   }

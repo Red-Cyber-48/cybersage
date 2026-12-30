@@ -19,7 +19,7 @@ Le site est complet et testé en local, avec et sans comptes. Il reste la mise e
    - activer les connexions anonymes (*Anonymous sign-ins*). Elles servent aux numéros d'élève ;
    - garder l'e-mail activé, avec la confirmation de l'adresse, et exiger dix caractères pour le mot de passe ;
    - *URL Configuration* : mettre l'adresse du site dans *Site URL*, et `https://ADRESSE/**` dans *Redirect URLs* ;
-   - pour plus de quelques inscriptions par heure, brancher un service d'envoi d'e-mails (*SMTP*). Celui de Supabase est très limité.
+   - **obligatoire : brancher un service d'envoi d'e-mails** (*SMTP*). Sans lui, Supabase écrit seulement aux membres de votre équipe Supabase, et deux e-mails par heure. Personne d'autre ne pourrait confirmer son compte ni changer son mot de passe. Les numéros d'élève, eux, marchent sans e-mail.
 4. **Clés de notification.** `npx web-push generate-vapid-keys`
 5. **Vercel.** *Settings > Environment Variables* : ajouter les six variables de `.env.example`, puis relancer un déploiement. Seules celles qui commencent par `NEXT_PUBLIC_` sont visibles dans le navigateur.
 6. **GitHub.** *Settings > Secrets and variables > Actions* : ajouter `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY`.
@@ -68,6 +68,7 @@ GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans
 - **Un compte famille n'est pas vérifié.** N'importe qui peut en créer un, sous n'importe quel nom. Il est donc limité à dix élèves inscrits, et l'écran d'acceptation dit que le numéro ne vient pas d'un établissement vérifié.
 - **Un proche peut se tromper.** Si l'outil voyait un risque très élevé, un « C'est bon » s'affiche avec un avertissement.
 - **Aucun message avant l'effacement d'un compte inactif.** La règle est écrite sur « Vos données », mais la personne n'est pas prévenue : il faudrait un service d'envoi d'e-mails.
+- **Se déconnecter sans réseau** perd les résultats qui n'étaient pas encore envoyés.
 - **Pas de sauvegarde automatique** avec l'offre gratuite de Supabase.
 
 ## Transformer un doute en exercice
@@ -123,6 +124,7 @@ Pages officielles ouvertes et relues :
 | Ce que l'Assurance maladie ne demande jamais par e-mail | service-public.gouv.fr, A18847 |
 | Achat à distance : 14 jours pour changer d'avis | service-public.gouv.fr, F10485 |
 | Faux acheteur qui envoie un lien pour « recevoir » l'argent | service-public.gouv.fr, A19102 |
+| Copie de papiers donnée à un escroc : main courante, puis plainte si le nom est utilisé | justice.fr, usurpation-identite |
 | Arnaque aux sentiments : prétextes, chantage, preuves, plainte en ligne avec THESEE | service-public.gouv.fr, F34124 |
 
 Confirmés seulement par un moteur de recherche, car ces sites refusent les lectures automatiques. **À ouvrir à la main avant la mise en ligne :**
@@ -135,6 +137,8 @@ Confirmés seulement par un moteur de recherche, car ces sites refusent les lect
 - le faux enfant qui a « changé de numéro » (cybermalveillance.gouv.fr) et le mot de passe familial contre les voix imitées (economie.gouv.fr) ;
 - annuler une formation CPF, changer son mot de passe et signaler depuis son compte (economie.gouv.fr et ministère du Travail) ;
 - faire passer l'argent d'un autre est interdit, même pour rendre service (economie.gouv.fr et abe-infoservice.fr) ;
+- la vérification du nom avant un virement, obligatoire depuis le 9 octobre 2025 (abe-infoservice.fr et economie.gouv.fr) ;
+- le droit de ne pas afficher son nom sur un site non professionnel, en donnant l'hébergeur (LCEN, article 1-1, sur legifrance.gouv.fr) ;
 - le faux SMS qui se range avec les vrais messages d'une banque (orange.fr) ;
 - les gestes pour transférer un SMS (support.apple.com et support.google.com). Le mieux est de les essayer sur un iPhone et sur un téléphone Android.
 

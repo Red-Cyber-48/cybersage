@@ -400,6 +400,12 @@ describe("results", () => {
     assert.deepEqual(days, [{ seconds: 65 }]);
     await assert.rejects(call(learner, "public.add_study_time(current_date, -5)"), /Invalid/);
   });
+
+  test("a device with a wrong date does not block the others", async () => {
+    const learner = await createAccount("learner", "Alix");
+    await call(learner, "public.add_study_time(current_date + 400, 40)");
+    assert.deepEqual(await as(learner, "select seconds from public.study_days"), []);
+  });
 });
 
 describe("doubts", () => {

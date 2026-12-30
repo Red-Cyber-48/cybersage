@@ -20,6 +20,11 @@ export const isAccountEnabled = Boolean(url && publishableKey);
 export const isPasswordRecovery =
   typeof window !== "undefined" && window.location.hash.includes("type=recovery");
 
+/** True when the link of an e-mail is too old, or has already been used. */
+export const isExpiredLink =
+  typeof window !== "undefined" &&
+  `${window.location.hash}${window.location.search}`.includes("error_code=");
+
 let client: Promise<SupabaseClient> | null = null;
 
 /** The library is only downloaded when someone uses an account. */

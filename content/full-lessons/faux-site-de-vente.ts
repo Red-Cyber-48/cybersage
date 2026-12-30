@@ -70,7 +70,7 @@ export const fakeShop: Translated<FullLesson> = {
             {
               icon: "lock",
               title: "Et le petit cadenas ?",
-              text: "Il dit que personne ne peut lire ce que vous envoyez. Il ne dit pas à qui vous l’envoyez.",
+              text: "Il dit que personne d’autre ne peut lire ce que vous envoyez. Il ne dit pas à qui vous l’envoyez.",
             },
             {
               icon: "search",

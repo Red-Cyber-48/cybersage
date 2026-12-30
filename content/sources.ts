@@ -95,6 +95,16 @@ export const sources = {
     publisher: "Service-Public",
     url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1520",
   },
+  identityTheft: {
+    label: "Usurpation d’identité : la repérer et réagir",
+    publisher: "Justice.fr",
+    url: "https://www.justice.fr/fiche/usurpation-identite",
+  },
+  payeeCheck: {
+    label: "Virement : la banque vérifie que le nom correspond au compte",
+    publisher: "ABE Infoservice (Banque de France, ACPR, AMF)",
+    url: "https://www.abe-infoservice.fr/fr/actualites/la-verification-de-la-concordance-iban-nom-du-beneficiaire-devient-obligatoire-pour-les-virements",
+  },
   victimSupport: {
     label: "Le 116 006, numéro d’aide aux victimes",
     publisher: "Justice.fr",

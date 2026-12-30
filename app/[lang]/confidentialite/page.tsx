@@ -43,6 +43,7 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "Ce qui ne part jamais",
         paragraphs: [
           "Le nom de votre banque et la liste de vos services restent sur votre appareil. Vos réponses aux questions du quiz aussi : seul le score est envoyé.",
+          "Quand vous vous déconnectez, le nom de votre banque et vos services sont aussi effacés de l’appareil.",
           "Quand vous vérifiez un message, rien n’est envoyé tant que vous n’avez pas touché « Envoyer ».",
         ],
       },
@@ -58,6 +59,13 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "Tout effacer",
         paragraphs: [
           "Ouvrez votre espace, puis « Supprimer mon compte ». L’effacement est immédiat. Si un établissement vous suit, demandez-lui d’effacer votre dossier.",
+        ],
+      },
+      {
+        title: "Vos droits",
+        paragraphs: [
+          "Vos données servent à une seule chose : faire marcher votre compte. Vous pouvez demander à les voir, à les corriger, à les recevoir ou à les effacer.",
+          "Si notre réponse ne vous convient pas, vous pouvez vous adresser à la CNIL, sur cnil.fr. Elle protège les données personnelles en France.",
         ],
       },
       {
@@ -111,6 +119,7 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "What never leaves",
         paragraphs: [
           "The name of your bank and the list of your services stay on your device. So do your quiz answers: only the score is sent.",
+          "When you sign out, the name of your bank and your services are erased from the device too.",
           "When you check a message, nothing is sent until you tap “Send”.",
         ],
       },
@@ -126,6 +135,13 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "Erase everything",
         paragraphs: [
           "Open your space, then “Delete my account”. It is erased immediately. If an organisation follows you, ask them to erase your record.",
+        ],
+      },
+      {
+        title: "Your rights",
+        paragraphs: [
+          "Your data is used for one thing only: making your account work. You can ask to see it, correct it, receive it or erase it.",
+          "If our answer does not satisfy you, you can turn to the CNIL, at cnil.fr. It protects personal data in France.",
         ],
       },
       {

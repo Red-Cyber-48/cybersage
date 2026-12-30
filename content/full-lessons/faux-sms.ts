@@ -219,7 +219,7 @@ export const fakeText: Translated<FullLesson> = {
             {
               statement: "Le petit cadenas prouve qu’un site est honnête.",
               answer: false,
-              why: "Il dit seulement que personne ne peut lire ce que vous envoyez. Un faux site peut aussi avoir un cadenas.",
+              why: "Il dit seulement que personne d’autre ne peut lire ce que vous envoyez. Un faux site peut aussi avoir un cadenas.",
             },
             {
               statement: "L’État envoie un SMS quand une amende n’est pas payée.",

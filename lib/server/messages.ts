@@ -29,7 +29,7 @@ const texts = {
     },
     nextLesson: {
       title: "Votre prochaine leçon vous attend",
-      body: "Elle dure cinq minutes. Quand vous voulez.",
+      body: "Une petite partie suffit. Quand vous voulez.",
     },
     alertOne: (name: string) => ({
       title: `Un petit mot à ${name} ?`,
@@ -59,7 +59,7 @@ const texts = {
     },
     nextLesson: {
       title: "Your next lesson is waiting",
-      body: "It takes five minutes. Whenever you like.",
+      body: "One short part is enough. Whenever you like.",
     },
     alertOne: (name: string) => ({
       title: `A kind word to ${name}?`,

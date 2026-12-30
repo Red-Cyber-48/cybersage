@@ -97,6 +97,22 @@ export const emergencySteps: EmergencyStep[] = [
     },
   },
   {
+    id: "identity",
+    for: ["identity"],
+    title: { fr: "Protégez votre nom", en: "Protect your name" },
+    text: {
+      fr: [
+        "Dites au commissariat ou à la gendarmerie que quelqu’un a une copie de vos papiers. Même sans plainte, une « main courante » garde la date. Elle vous aidera si l’on utilise votre nom plus tard.",
+        "Regardez vos relevés et votre courrier. Un crédit ou un compte que vous n’avez pas demandé ? Prévenez l’organisme, et portez plainte.",
+      ],
+      en: [
+        "Tell the police that someone has a copy of your papers. In France, even without a formal complaint, a “main courante” keeps a record of the date. It will help you if your name is used later.",
+        "Check your statements and your post. A loan or an account you did not ask for? Tell the company, and report it to the police.",
+      ],
+    },
+    links: ["identityTheft"],
+  },
+  {
     id: "proof",
     for: [],
     title: { fr: "Gardez les preuves", en: "Keep the evidence" },

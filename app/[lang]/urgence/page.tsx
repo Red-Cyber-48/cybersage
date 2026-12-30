@@ -81,6 +81,7 @@ export default async function EmergencyPage({ params }: PageProps<"/[lang]/urgen
               "cyber17",
               "perceval",
               "thesee",
+              "identityTheft",
               "recoveryScam",
             ]}
           />

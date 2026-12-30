@@ -3,6 +3,7 @@ import { clearFollowUp } from "./follow-up.ts";
 import type { Lang } from "./i18n.ts";
 import { createLocalStore } from "./local-store.ts";
 import { disableNotifications } from "./notifications.ts";
+import { clearPersonalStores } from "./personal-stores.ts";
 import { clearProgress, setSyncedStudent, syncProgress } from "./progress-store.ts";
 import { getSupabase, isAccountEnabled, mayBeSignedIn, unwrap } from "./supabase.ts";
 
@@ -235,6 +236,7 @@ async function leaveDevice() {
   setSyncedStudent(null);
   clearProgress();
   clearFollowUp();
+  clearPersonalStores();
   accountStore.set({ status: "signed-out" });
 }
 

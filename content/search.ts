@@ -361,7 +361,7 @@ export const searchTexts: Record<string, Translated<SearchText>> = {
         {
           question: "Le cadenas prouve-t-il qu’un site est sûr ?",
           answer:
-            "Non. Le cadenas dit seulement que personne ne peut lire ce que vous envoyez. Il ne dit pas qui le reçoit, et un faux site peut aussi en avoir un.",
+            "Non. Le cadenas dit seulement que personne d’autre ne peut lire ce que vous envoyez. Il ne dit pas qui le reçoit, et un faux site peut aussi en avoir un.",
         },
         {
           question: "J’ai acheté sur un faux site : que faire ?",
@@ -383,7 +383,7 @@ export const searchTexts: Record<string, Translated<SearchText>> = {
         {
           question: "Does the padlock prove that a website is safe?",
           answer:
-            "No. The padlock only says that nobody can read what you send. It does not say who receives it, and a fake website can have one too.",
+            "No. The padlock only says that nobody else can read what you send. It does not say who receives it, and a fake website can have one too.",
         },
         {
           question: "I bought from a fake website: what should I do?",

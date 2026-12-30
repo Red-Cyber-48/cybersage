@@ -5,8 +5,8 @@ import Link from "next/link";
 import { scamSlugs } from "@/content/scams";
 import { accountStore } from "@/lib/account";
 import { formatDate, type Lang } from "@/lib/i18n";
-import { createLocalStore } from "@/lib/local-store";
 import { toPath } from "@/lib/navigation";
+import { diplomaNameStore } from "@/lib/personal-stores";
 import { getAttempts, isPassed } from "@/lib/progress";
 import { progressStore } from "@/lib/progress-store";
 import { SITE_NAME } from "@/lib/site";
@@ -60,8 +60,6 @@ const texts = {
 
 const FULL_DIPLOMA = "complet";
 
-const nameStore = createLocalStore("diploma-name", "");
-
 type DiplomaProps = { lang: Lang; slug: string; skill?: string };
 
 /** One certificate for each lesson, and one for the whole course. */
@@ -69,7 +67,7 @@ export function Diploma({ lang, slug, skill }: DiplomaProps) {
   const text = texts[lang];
   const account = accountStore.use();
   const { results } = progressStore.use();
-  const savedName = nameStore.use();
+  const savedName = diplomaNameStore.use();
   const [typedName, setTypedName] = useState<string | null>(null);
 
   const isFull = slug === FULL_DIPLOMA;
@@ -107,7 +105,7 @@ export function Diploma({ lang, slug, skill }: DiplomaProps) {
             value={name}
             onChange={(event) => {
               setTypedName(event.target.value);
-              nameStore.set(event.target.value);
+              diplomaNameStore.set(event.target.value);
             }}
           />
         </div>

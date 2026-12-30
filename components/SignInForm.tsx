@@ -12,6 +12,8 @@ import {
 } from "@/lib/account";
 import type { Lang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
+import { isExpiredLink } from "@/lib/supabase";
+import { useOnDevice } from "@/lib/use-on-device";
 import { AccountsDisabled } from "./AccountNotice";
 import { AlertMark } from "./marks";
 import styles from "./SignInForm.module.css";
@@ -36,6 +38,7 @@ const texts = {
     signIn: "Me connecter",
     forgotten: "J’ai oublié mon mot de passe",
     create: "Je n’ai pas encore de compte",
+    expired: "Ce lien est trop ancien, ou il a déjà servi. Essayez de vous connecter ici. Si cela ne marche pas, touchez « J’ai oublié mon mot de passe » pour recevoir un nouveau lien.",
     already: "Votre compte est déjà ouvert sur cet appareil.",
     continue: "Aller à mon espace",
     errors: {
@@ -66,6 +69,7 @@ const texts = {
     signIn: "Sign in",
     forgotten: "I forgot my password",
     create: "I do not have an account yet",
+    expired: "This link is too old, or has already been used. Try to sign in here. If it does not work, tap “I forgot my password” to get a new link.",
     already: "You are already signed in.",
     continue: "Go to my space",
     errors: {
@@ -86,6 +90,7 @@ export function SignInForm({ lang }: { lang: Lang }) {
   const text = texts[lang];
   const router = useRouter();
   const account = accountStore.use();
+  const isExpired = useOnDevice(isExpiredLink);
   const [number, setNumber] = useState("");
   const [preview, setPreview] = useState<StudentPreview | null>(null);
   const [email, setEmail] = useState("");
@@ -189,6 +194,7 @@ export function SignInForm({ lang }: { lang: Lang }) {
   return (
     <>
       <h1>{text.title}</h1>
+      {isExpired && !isSignedIn && <p className="form-message">{text.expired}</p>}
       {isSignedIn && (
         <p className="lead">
           {text.already}{" "}
