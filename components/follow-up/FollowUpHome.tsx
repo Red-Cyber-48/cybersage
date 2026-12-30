@@ -19,6 +19,7 @@ import { formatDate, formatDuration, type Lang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 import { countPassed, sumSeconds } from "@/lib/progress";
 import { useDoubts } from "@/lib/use-doubts";
+import { CardLinks } from "../CardLinks";
 import { ConfirmButton } from "../ConfirmButton";
 import { Icon } from "../icons";
 import { AlertMark } from "../marks";
@@ -56,7 +57,7 @@ const texts = {
     more: "Autres outils",
     report: "Le rapport du mois",
     label: "Le label de l’établissement",
-    settings: "Mon profil et mon téléphone",
+    settings: "Réglages et mon compte",
     failed: "Cela n’a pas marché. Réessayez dans un moment.",
   },
   en: {
@@ -85,7 +86,7 @@ const texts = {
     more: "Other tools",
     report: "The monthly report",
     label: "The label of the organisation",
-    settings: "My profile and my phone number",
+    settings: "Settings and my account",
     failed: "It did not work. Try again in a moment.",
   },
 };
@@ -150,21 +151,17 @@ function Home({ lang, profile, data }: { lang: Lang; profile: Profile; data: Fol
 
       <section>
         <h2>{text.more}</h2>
-        <ul className="link-list">
-          {isOrganisation && (
-            <>
-              <li>
-                <Link href={toPath(lang, "/suivi/rapport")}>{text.report}</Link>
-              </li>
-              <li>
-                <Link href={toPath(lang, "/suivi/label")}>{text.label}</Link>
-              </li>
-            </>
-          )}
-          <li>
-            <Link href={toPath(lang, "/suivi/reglages")}>{text.settings}</Link>
-          </li>
-        </ul>
+        <CardLinks
+          links={[
+            ...(isOrganisation
+              ? ([
+                  { href: toPath(lang, "/suivi/rapport"), icon: "chart", title: text.report },
+                  { href: toPath(lang, "/suivi/label"), icon: "print", title: text.label },
+                ] as const)
+              : []),
+            { href: toPath(lang, "/reglages"), icon: "settings", title: text.settings },
+          ]}
+        />
         <NotificationToggle lang={lang} reason={text.notify} />
       </section>
     </>

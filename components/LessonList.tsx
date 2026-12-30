@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { scamSlugs } from "@/content/scams";
+import { scamIcons, scamSlugs } from "@/content/scams";
 import { skillStates } from "@/content/skills";
 import type { Lang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
@@ -10,6 +10,7 @@ import { progressStore } from "@/lib/progress-store";
 import { sortLessons } from "@/lib/services";
 import { servicesStore } from "@/lib/services-store";
 import { Icon, type IconName } from "./icons";
+import { DoMark, IconMark } from "./marks";
 import styles from "./LessonList.module.css";
 
 export const stateIcons: Record<SkillState, IconName | null> = {
@@ -35,11 +36,19 @@ export function LessonList({ lang, titles }: { lang: Lang; titles: Record<string
         return (
           <li key={slug}>
             <Link href={toPath(lang, `/cours/${slug}`)}>
-              <span className={styles.title}>{titles[slug]}</span>
-              <span className={`${styles.state} ${styles[shownState]}`}>
-                {icon && <Icon name={icon} className={styles.icon} />}
-                {skillStates[lang][shownState]}
+              {state === "acquired" ? (
+                <DoMark className={styles.mark} />
+              ) : (
+                <IconMark icon={scamIcons[slug]} className={styles.mark} />
+              )}
+              <span className={styles.text}>
+                <span className={styles.title}>{titles[slug]}</span>
+                <span className={`${styles.state} ${styles[shownState]}`}>
+                  {icon && <Icon name={icon} className={styles.icon} />}
+                  {skillStates[lang][shownState]}
+                </span>
               </span>
+              <Icon name="arrow" className={styles.arrow} />
             </Link>
           </li>
         );

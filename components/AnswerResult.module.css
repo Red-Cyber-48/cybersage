@@ -1,0 +1,98 @@
+.panel {
+  display: grid;
+  gap: 0.6rem 1.2rem;
+  max-width: 33rem;
+  margin: 1.8rem 0;
+  padding: 1.3rem;
+  border: 2px solid var(--button-border);
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.right {
+  background: var(--green);
+  color: #fff;
+}
+
+/* A mistake is not a danger: yellow, never red. */
+.wrong {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.text h2 {
+  margin: 0 0 0.3rem;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.text p {
+  margin: 0 0 0.6rem;
+}
+
+.text p:last-child {
+  margin-bottom: 0;
+}
+
+.mark {
+  width: 6rem;
+  height: 6rem;
+  margin: -0.4rem;
+  overflow: visible;
+}
+
+.rays {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-origin: 48px 48px;
+  animation: spread 0.5s 0.15s ease-out backwards;
+}
+
+.bubble {
+  transform-origin: 48px 48px;
+  animation: pop 0.35s ease-out;
+}
+
+.right .shape {
+  fill: #fff;
+}
+
+.right .drawing {
+  color: #0b6540;
+}
+
+.wrong .shape {
+  fill: var(--ink);
+}
+
+.wrong .drawing {
+  color: var(--yellow);
+}
+
+/* Played once. globals.css removes it for people who asked for less movement. */
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+  }
+
+  70% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes spread {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@container (min-width: 30rem) {
+  .panel {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+}

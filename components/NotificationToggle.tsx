@@ -33,8 +33,10 @@ const texts = {
   },
 };
 
+type NotificationToggleProps = { lang: Lang; title?: string; reason: string };
+
 /** One button to turn notifications on or off. Shows nothing if the device cannot do it. */
-export function NotificationToggle({ lang, reason }: { lang: Lang; reason: string }) {
+export function NotificationToggle({ lang, title, reason }: NotificationToggleProps) {
   const text = texts[lang];
   const [status, setStatus] = useState<NotificationStatus>("unsupported");
   const [hasFailed, setHasFailed] = useState(false);
@@ -60,7 +62,8 @@ export function NotificationToggle({ lang, reason }: { lang: Lang; reason: strin
   if (status === "unsupported") return null;
 
   return (
-    <div className="prose">
+    <section className="prose">
+      {title && <h2>{title}</h2>}
       {status === "needs-install" && (
         <p>
           {text.install} <Link href={toPath(lang, "/installer")}>{text.installLink}</Link>
@@ -77,6 +80,6 @@ export function NotificationToggle({ lang, reason }: { lang: Lang; reason: strin
         </>
       )}
       <p role="alert">{hasFailed && text.failed}</p>
-    </div>
+    </section>
   );
 }

@@ -11,8 +11,8 @@ import { getSeen, rememberSeen, saveResult } from "@/lib/progress-store";
 import { personalise } from "@/lib/services";
 import { servicesStore } from "@/lib/services-store";
 import { useStudyTime } from "@/lib/use-study-time";
+import { AnswerResult } from "./AnswerResult";
 import { Icon, type IconName } from "./icons";
-import { AlertMark, DoMark } from "./marks";
 import styles from "./PhoneSimulator.module.css";
 import { StepBar } from "./StepBar";
 
@@ -105,7 +105,7 @@ export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEven
 
   useEffect(() => {
     if (position !== null) headingRef.current?.focus();
-  }, [position, isOpen, chosen]);
+  }, [position, isOpen]);
 
   function showEvent(newPosition: number) {
     if (newPosition === allEvents.length) saveResult("simulator", score, allEvents.length);
@@ -252,14 +252,15 @@ export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEven
 
           {choice && (
             <>
-              <h2 ref={headingRef} tabIndex={-1} className={styles.outcome}>
-                {choice.isSafe ? <DoMark className={styles.mark} /> : <AlertMark className={styles.mark} />}
-                {choice.isSafe ? text.safe : text.unsafe}
-              </h2>
               <p className="prose">
                 <strong>{choice.text}</strong>
               </p>
-              <p className="prose">{choice.result}</p>
+              <AnswerResult
+                isRight={choice.isSafe}
+                title={choice.isSafe ? text.safe : text.unsafe}
+              >
+                <p>{choice.result}</p>
+              </AnswerResult>
               <button
                 type="button"
                 className="button button-large"

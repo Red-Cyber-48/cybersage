@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { EasyLesson, EasyLine } from "@/content/easy-lessons";
+import { scamIcons } from "@/content/scams";
 import type { LessonQuestion, Scam } from "@/content/types";
 import { draw } from "@/lib/draw";
 import type { Lang } from "@/lib/i18n";
@@ -17,7 +18,8 @@ import { stopSpeech } from "@/lib/speech";
 import { useStudyTime } from "@/lib/use-study-time";
 import { AddressLesson } from "./AddressLesson";
 import { AdviceList, AdvicePair } from "./AdviceList";
-import { Icon } from "./icons";
+import { AnswerResult } from "./AnswerResult";
+import { Icon, type IconName } from "./icons";
 import { DoMark, IconMark, NeverMark } from "./marks";
 import { MessageMock } from "./MessageMock";
 import { NextLesson } from "./NextLesson";
@@ -27,7 +29,9 @@ import styles from "./Lesson.module.css";
 
 const texts = {
   fr: {
-    duration: "Environ cinq minutes. Vous pouvez vous arrêter quand vous voulez.",
+    duration: "Environ cinq minutes. Vous pouvez faire une pause à tout moment.",
+    plan: "Au programme",
+    questions: "Trois questions",
     start: "Commencer",
     resume: "Reprendre où j’en étais",
     restart: "Recommencer au début",
@@ -46,7 +50,7 @@ const texts = {
     never: "Ne faites jamais cela",
     do: "Les bons réflexes",
     question: (step: number, total: number) => `Question ${step} sur ${total}`,
-    right: "Bonne réponse",
+    right: "Bravo !",
     wrong: "Pas tout à fait",
     seeResult: "Voir mon résultat",
     score: (score: number, total: number) =>
@@ -61,7 +65,9 @@ const texts = {
     sheet: "Lire la fiche complète",
   },
   en: {
-    duration: "About five minutes. You can stop whenever you like.",
+    duration: "About five minutes. You can take a break at any time.",
+    plan: "In this lesson",
+    questions: "Three questions",
     start: "Start",
     resume: "Continue where I stopped",
     restart: "Start again from the beginning",
@@ -80,7 +86,7 @@ const texts = {
     never: "Never do this",
     do: "Good habits",
     question: (step: number, total: number) => `Question ${step} of ${total}`,
-    right: "Right answer",
+    right: "Well done!",
     wrong: "Not quite",
     seeResult: "See my result",
     score: (score: number, total: number) =>
@@ -95,6 +101,9 @@ const texts = {
     sheet: "Read the full sheet",
   },
 };
+
+/** The drawings of the four parts, on the first screen. */
+const planIcons: IconName[] = ["people", "search", "hand", "question"];
 
 /** Every try has three questions, so all the grades are out of 3. */
 const QUESTION_COUNT = 3;
@@ -177,21 +186,11 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
     const isReview = getLessonsToReview(progress.results, [scam.slug]).length > 0;
     return (
       <div className={styles.lesson}>
-        <h1>{scam.title}</h1>
+        <div className={styles.cover}>
+          <IconMark icon={scamIcons[scam.slug]} className={styles.coverMark} />
+          <h1>{scam.title}</h1>
+        </div>
         <p className="lead">{isReview ? text.reviewIntro : scam.summary}</p>
-
-        <label className="choice">
-          <input
-            type="checkbox"
-            checked={isEasy}
-            onChange={(event) => easyReadingStore.set(event.target.checked)}
-          />
-          <span>
-            <strong>{text.easy}</strong>
-            <br />
-            {text.easyDetail}
-          </span>
-        </label>
 
         <div className="button-row">
           <button
@@ -208,6 +207,33 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
           )}
         </div>
         <p>{text.duration}</p>
+
+        {!isReview && (
+          <>
+            <h2>{text.plan}</h2>
+            <ol className={styles.plan}>
+              {[text.story, text.look, text.advice, text.questions].map((part, index) => (
+                <li key={part}>
+                  <Icon name={planIcons[index]} className={styles.planIcon} />
+                  {part}
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+
+        <label className="choice">
+          <input
+            type="checkbox"
+            checked={isEasy}
+            onChange={(event) => easyReadingStore.set(event.target.checked)}
+          />
+          <span>
+            <strong>{text.easy}</strong>
+            <br />
+            {text.easyDetail}
+          </span>
+        </label>
       </div>
     );
   }
@@ -303,7 +329,7 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
           {isEasy ? (
             <EasyLines lines={easy.story} />
           ) : (
-            scam.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+            <Story paragraphs={scam.story} />
           )}
         </>
       )}
@@ -362,6 +388,25 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
   );
 }
 
+/** The story, one moment at a time. The first sentence of each moment stands out. */
+function Story({ paragraphs }: { paragraphs: string[] }) {
+  return (
+    <ol className={styles.story}>
+      {paragraphs.map((paragraph) => {
+        const end = paragraph.search(/[.!?] [A-ZÀÉÊ]/) + 1 || paragraph.length;
+        return (
+          <li key={paragraph}>
+            <p>
+              <strong>{paragraph.slice(0, end)}</strong>
+              {paragraph.slice(end)}
+            </p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 function EasyLines({ lines }: { lines: EasyLine[] }) {
   return (
     <ul className={styles.easy}>
@@ -397,11 +442,6 @@ type QuestionProps = {
 function Question({ lang, question, bank, isLast, headingRef, onAnswer, onNext }: QuestionProps) {
   const text = texts[lang];
   const [chosen, setChosen] = useState<number | null>(null);
-  const resultRef = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    if (chosen !== null) resultRef.current?.focus();
-  }, [chosen]);
 
   function choose(index: number) {
     stopSpeech();
@@ -430,6 +470,12 @@ function Question({ lang, question, bank, isLast, headingRef, onAnswer, onNext }
         </div>
       ) : (
         <>
+          <AnswerResult
+            isRight={question.choices[chosen].isCorrect}
+            title={question.choices[chosen].isCorrect ? text.right : text.wrong}
+          >
+            <p>{question.explanation}</p>
+          </AnswerResult>
           <ul className={styles.answers}>
             {question.choices.map((choice, index) => {
               if (!choice.isCorrect && index !== chosen) return null;
@@ -442,13 +488,6 @@ function Question({ lang, question, bank, isLast, headingRef, onAnswer, onNext }
               );
             })}
           </ul>
-          <p ref={resultRef} tabIndex={-1} role="status">
-            <strong>
-              {question.choices[chosen].isCorrect ? text.right : text.wrong}
-              {lang === "fr" ? "\u00a0: " : ": "}
-            </strong>
-            {question.explanation}
-          </p>
           <button type="button" className="button button-large" onClick={onNext}>
             {isLast ? text.seeResult : text.next}
           </button>

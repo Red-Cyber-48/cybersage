@@ -2,7 +2,7 @@
 
 ## Fait
 
-- [x] Site en français et en anglais, thèmes clair, sombre et contraste fort, trois tailles de texte
+- [x] Site en français et en anglais, thèmes clair, sombre et contraste fort, trois tailles de texte, dans les réglages
 - [x] 11 leçons de six questions, dont trois tirées à chaque essai, avec reprise, lecture facile, révisions espacées, badges et diplômes
 - [x] Quiz (21 situations, 10 par partie), jeu à deux, téléphone d'essai personnalisé (12 messages, 6 par partie)
 - [x] « J'ai un doute » : vérification, photo, avis d'un proche et réponse
@@ -12,22 +12,24 @@
 - [x] Effacement automatique des comptes inactifs depuis deux ans
 - [x] Espace de suivi : groupes, carnet de notes, graphique, alertes, rapport du mois, label
 - [x] Notifications, tâche quotidienne, tâche de maintien de la base
+- [x] Navigation comme dans une application : barre en bas du téléphone, cartes illustrées, réglages, compte et proches au même endroit
 - [x] Mode hors ligne et installation sur l'écran d'accueil
 
 ## Vérifié en local
 
 - [x] `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`, `npm audit --omit=dev`
-- [x] 129 pages : aucune erreur axe dans les trois thèmes, aucun lien interne cassé, aucun débordement de 320 à 1280 px
+- [x] 137 pages : aucune erreur axe dans les trois thèmes, aucun lien interne cassé, aucun débordement de 320 à 1280 px
 - [x] Parcours complet avec une vraie base Supabase locale : inscription, carte, leçon, doute avec photo, réponse, invitation, retrait d'un proche
 - [x] Clavier, impression, hors ligne, stockage bloqué, appareil sans voix
 
 ## Reste à faire
 
+- [ ] Enrichir le contenu des cours
 - [ ] Ouvrir à la main les pages Banque de France, economie.gouv.fr et moncompteformation.gouv.fr (voir `HANDOFF.md`)
 - [ ] Essayer la voix et les notifications sur de vrais téléphones (testées seulement avec une voix et un service simulés)
 - [ ] Faire relire l'anglais par une personne dont c'est la langue
 - [ ] Faire essayer le site par quelques personnes du public visé
-- [ ] Rendre le dépôt public
+- [ ] Rendre le dépôt public (licence « tous droits réservés » dans `LICENSE`)
 - [ ] Importer le dépôt dans Vercel, puis ouvrir les comptes (voir `HANDOFF.md`)
 - [ ] Remplacer l'adresse de contact inventée avant d'ouvrir les comptes (voir `HANDOFF.md`)
 - [ ] Ajouter l'adresse du site dans le README et dans « About »

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackLink } from "@/components/BackLink";
 import { FollowUpSettings } from "@/components/follow-up/FollowUpSettings";
 import { toLang } from "@/lib/i18n";
 
@@ -12,9 +13,11 @@ export async function generateMetadata({
 }
 
 export default async function SettingsPage({ params }: PageProps<"/[lang]/suivi/reglages">) {
+  const lang = toLang((await params).lang);
   return (
     <div className="container page-main">
-      <FollowUpSettings lang={toLang((await params).lang)} />
+      <BackLink lang={lang} />
+      <FollowUpSettings lang={lang} />
     </div>
   );
 }

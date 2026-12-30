@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { accountStore } from "@/lib/account";
 import type { Lang } from "@/lib/i18n";
-import { mainLinks, toPath, type NavigationLink } from "@/lib/navigation";
+import { allPagesLink, mainLinks, settingsLink, toPath, type NavigationLink } from "@/lib/navigation";
 import { SITE_NAME } from "@/lib/site";
-import { LanguageLink, ThemeSelect } from "./DisplayControls";
 import { Icon } from "./icons";
+import { LanguageLink } from "./LanguageLink";
 import { Logo } from "./Logo";
 import styles from "./SiteHeader.module.css";
 
@@ -21,6 +21,7 @@ const texts = {
 const followUpLink: NavigationLink = {
   href: "/suivi",
   label: { fr: "Mon suivi", en: "My follow-up" },
+  icon: "people",
 };
 
 export function SiteHeader({ lang }: { lang: Lang }) {
@@ -77,6 +78,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                     aria-current={isCurrent ? "page" : undefined}
                     onClick={() => setIsMenuOpen(false)}
                   >
+                    <Icon name={link.icon} className={styles.linkIcon} />
                     {link.label[lang]}
                   </Link>
                 </li>
@@ -84,8 +86,19 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             })}
           </ul>
           <div className={styles.settings}>
-            <ThemeSelect lang={lang} />
-            <LanguageLink lang={lang} />
+            {[settingsLink, allPagesLink].map((link) => (
+              <Link
+                key={link.href}
+                href={toPath(lang, link.href)}
+                className={styles.link}
+                aria-current={pathname === toPath(lang, link.href) ? "page" : undefined}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <Icon name={link.icon} className={styles.linkIcon} />
+                {link.label[lang]}
+              </Link>
+            ))}
+            <LanguageLink lang={lang} className={styles.link} />
           </div>
         </nav>
       </div>

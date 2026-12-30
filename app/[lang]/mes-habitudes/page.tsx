@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackLink } from "@/components/BackLink";
 import { HabitsForm } from "@/components/HabitsForm";
 import { toLang } from "@/lib/i18n";
 
@@ -24,6 +25,7 @@ export default async function HabitsPage({ params }: PageProps<"/[lang]/mes-habi
   const lang = toLang((await params).lang);
   return (
     <div className="container page-main">
+      <BackLink lang={lang} />
       <h1>{texts[lang].title}</h1>
       <p className="lead prose">{texts[lang].lead}</p>
       <HabitsForm lang={lang} />

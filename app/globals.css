@@ -87,12 +87,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Keeps focused elements visible below the sticky menu. */
+  /* Keeps focused elements visible between the menu and the bar at the bottom. */
   scroll-padding-top: 6rem;
-  scroll-padding-bottom: 1rem;
+  scroll-padding-bottom: 7rem;
 }
 
 body {
+  /* On a short page, the bar of a phone still sits at the bottom of the screen. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--page);
   color: var(--text);
@@ -326,6 +331,13 @@ a:hover {
   font-size: 1.25rem;
 }
 
+/* On a phone, the main action takes the whole width: easy to see, easy to reach. */
+@container (max-width: 30rem) {
+  .button-large {
+    width: 100%;
+  }
+}
+
 .button-row {
   display: flex;
   flex-wrap: wrap;
@@ -448,6 +460,11 @@ a:hover {
 @media print {
   @page {
     margin: 14mm;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
   }
 
   :root,

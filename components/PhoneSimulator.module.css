@@ -109,17 +109,6 @@
   font-weight: 700;
 }
 
-.outcome {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.mark {
-  flex: none;
-  width: 3rem;
-}
-
 @container (min-width: 46rem) {
   .layout {
     grid-template-columns: 22rem minmax(0, 1fr);

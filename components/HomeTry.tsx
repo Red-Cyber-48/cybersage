@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { QuizSituation } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
+import { AnswerResult } from "./AnswerResult";
 import { MessageMock } from "./MessageMock";
 import styles from "./Quiz.module.css";
 
@@ -11,15 +12,21 @@ const texts = {
     question: "Ce SMS vient d’arriver. Qu’en pensez-vous ?",
     scam: "C’est une arnaque",
     normal: "C’est normal",
-    right: "Exact, c’est une arnaque.",
-    wrong: "C’était une arnaque. Tout le monde peut se faire avoir.",
+    right: "Bravo !",
+    rightDetail: "C’est bien une arnaque. Vous avez eu le bon réflexe.",
+    wrong: "C’était un piège",
+    wrongDetail: "Ce SMS est une arnaque. Il est fait pour tromper tout le monde.",
+    clues: "Les indices",
   },
   en: {
     question: "This text has just arrived. What do you think?",
     scam: "It is a scam",
     normal: "It is normal",
-    right: "Right, it is a scam.",
-    wrong: "It was a scam. Anyone can be fooled.",
+    right: "Well done!",
+    rightDetail: "It is a scam. You had the right reflex.",
+    wrong: "It was a trap",
+    wrongDetail: "This text is a scam. It is made to fool everyone.",
+    clues: "The clues",
   },
 };
 
@@ -27,17 +34,10 @@ const texts = {
 export function HomeTry({ lang, situation }: { lang: Lang; situation: QuizSituation }) {
   const text = texts[lang];
   const [answer, setAnswer] = useState<"scam" | "normal" | null>(null);
-  const resultRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    if (answer) resultRef.current?.focus();
-  }, [answer]);
 
   return (
     <div className={styles.quiz}>
-      <h2 ref={resultRef} tabIndex={-1} aria-live="polite" style={{ marginTop: 0 }}>
-        {answer === null ? text.question : answer === "scam" ? text.right : text.wrong}
-      </h2>
+      <h2 style={{ marginTop: 0 }}>{text.question}</h2>
       <MessageMock lang={lang} message={situation.message} showClues={answer !== null} />
       {answer === null ? (
         <div className={styles.choices}>
@@ -49,11 +49,20 @@ export function HomeTry({ lang, situation }: { lang: Lang; situation: QuizSituat
           </button>
         </div>
       ) : (
-        <ol className={styles.clues}>
-          {situation.clues.map((clue) => (
-            <li key={clue}>{clue}</li>
-          ))}
-        </ol>
+        <>
+          <AnswerResult
+            isRight={answer === "scam"}
+            title={answer === "scam" ? text.right : text.wrong}
+          >
+            <p>{answer === "scam" ? text.rightDetail : text.wrongDetail}</p>
+          </AnswerResult>
+          <h3>{text.clues}</h3>
+          <ol className={styles.clues}>
+            {situation.clues.map((clue) => (
+              <li key={clue}>{clue}</li>
+            ))}
+          </ol>
+        </>
       )}
     </div>
   );

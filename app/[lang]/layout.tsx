@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import { AppStart } from "@/components/AppStart";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { TabBar } from "@/components/TabBar";
 import { Toolbar } from "@/components/Toolbar";
 import { displayScript } from "@/lib/display";
 import { languages, toLang } from "@/lib/i18n";
@@ -69,6 +70,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           </main>
         </div>
         <SiteFooter lang={lang} />
+        <TabBar lang={lang} />
         <AppStart lang={lang} />
       </body>
     </html>

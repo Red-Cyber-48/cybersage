@@ -4,11 +4,12 @@ import { useSyncExternalStore } from "react";
 import { sources } from "@/content/sources";
 import type { DailyMessage } from "@/content/types";
 import { formatDate, type Lang } from "@/lib/i18n";
+import { AlertMark } from "./marks";
 import styles from "./DailyMessageCard.module.css";
 
 const texts = {
-  fr: { title: "L’arnaque du jour", advice: "À retenir :", source: "Source :", date: "page du" },
-  en: { title: "Today’s scam", advice: "Remember:", source: "Source:", date: "page dated" },
+  fr: { title: "L’arnaque du jour", advice: "Le bon réflexe", source: "Source :", date: "page du" },
+  en: { title: "Today’s scam", advice: "What to do", source: "Source:", date: "page dated" },
 };
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -28,17 +29,25 @@ export function DailyMessageCard({ lang, messages }: { lang: Lang; messages: Dai
   return (
     <section className={styles.card}>
       <h2>{text.title}</h2>
-      <div>
-        <h3>{message.title}</h3>
-        <p>{message.text}</p>
-        <p>
-          <strong>{text.advice}</strong> {message.advice}
-        </p>
-        <p data-speech-skip>
-          {text.source} <a href={source.url}>{source.publisher}</a>, {text.date}{" "}
-          {formatDate(message.date, lang)}
+      <div className={styles.chat}>
+        <h3>
+          <AlertMark className={styles.mark} />
+          {message.title}
+        </h3>
+        {message.story.map((sentence) => (
+          <p key={sentence} className={styles.bubble}>
+            {sentence}
+          </p>
+        ))}
+        <p className={styles.answer}>
+          <strong>{text.advice}</strong>
+          {message.advice}
         </p>
       </div>
+      <p className={styles.source} data-speech-skip>
+        {text.source} <a href={source.url}>{source.publisher}</a>, {text.date}{" "}
+        {formatDate(message.date, lang)}
+      </p>
     </section>
   );
 }

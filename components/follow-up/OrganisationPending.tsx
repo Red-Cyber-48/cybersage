@@ -15,7 +15,7 @@ const texts = {
     checking: "Un instant…",
     notYet: "Pas encore. Revenez un peu plus tard.",
     lessons: "Découvrir les leçons en attendant",
-    settings: "Mon profil et mon compte",
+    settings: "Réglages et mon compte",
   },
   en: {
     lead: "Your request has arrived. One step is left: the check.",
@@ -25,7 +25,7 @@ const texts = {
     checking: "One moment…",
     notYet: "Not yet. Come back a little later.",
     lessons: "Look at the lessons in the meantime",
-    settings: "My profile and my account",
+    settings: "Settings and my account",
   },
 };
 
@@ -66,7 +66,7 @@ export function OrganisationPending({ lang, name }: { lang: Lang; name: string }
           <Link href={toPath(lang, "/cours")}>{text.lessons}</Link>
         </li>
         <li>
-          <Link href={toPath(lang, "/suivi/reglages")}>{text.settings}</Link>
+          <Link href={toPath(lang, "/reglages")}>{text.settings}</Link>
         </li>
       </ul>
     </>

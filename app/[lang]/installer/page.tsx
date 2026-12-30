@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackLink } from "@/components/BackLink";
 import { InstallButton } from "@/components/InstallButton";
 import { toLang } from "@/lib/i18n";
 import styles from "./page.module.css";
@@ -84,10 +85,12 @@ export async function generateMetadata({
 }
 
 export default async function InstallPage({ params }: PageProps<"/[lang]/installer">) {
-  const text = texts[toLang((await params).lang)];
+  const lang = toLang((await params).lang);
+  const text = texts[lang];
 
   return (
     <div className="container page-main">
+      <BackLink lang={lang} />
       <h1>{text.title}</h1>
       <p className="lead prose">{text.lead}</p>
       <InstallButton label={text.button} />

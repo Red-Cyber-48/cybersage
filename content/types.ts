@@ -108,7 +108,8 @@ export type DictionaryEntry = { term: string; definition: string; example?: stri
 /** A real scam seen recently, with the official page that describes it. */
 export type DailyMessage = {
   title: string;
-  text: string;
+  /** What happens, one short bubble at a time. */
+  story: string[];
   advice: string;
   /** Date of the official page. */
   date: string;

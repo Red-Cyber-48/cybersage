@@ -1,4 +1,5 @@
 .footer {
+  container-type: inline-size;
   margin-top: 4rem;
   border-top: 1px solid var(--line);
   background: var(--strong);
@@ -13,8 +14,9 @@
   margin: 0.4rem 0 0;
 }
 
+/* On a phone, one link to /plan replaces the columns. */
 .columns {
-  display: grid;
+  display: none;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1.5rem 2rem;
   margin-bottom: 2rem;
@@ -31,6 +33,14 @@
   font-weight: 700;
 }
 
+.footer .allPages {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  color: #fff;
+  font-weight: 700;
+}
+
 .columns a {
   display: inline-flex;
   align-items: center;
@@ -41,4 +51,14 @@
 .footer :focus-visible {
   outline-color: var(--yellow);
   box-shadow: none;
+}
+
+@container (min-width: 58rem) {
+  .columns {
+    display: grid;
+  }
+
+  .footer .allPages {
+    display: none;
+  }
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BackLink } from "@/components/BackLink";
 import { PeopleList } from "@/components/PeopleList";
 import { toLang } from "@/lib/i18n";
 
@@ -14,9 +15,11 @@ export async function generateMetadata({
 }
 
 export default async function PeoplePage({ params }: PageProps<"/[lang]/mes-proches">) {
+  const lang = toLang((await params).lang);
   return (
     <div className="container page-main">
-      <PeopleList lang={toLang((await params).lang)} />
+      <BackLink lang={lang} />
+      <PeopleList lang={lang} />
     </div>
   );
 }

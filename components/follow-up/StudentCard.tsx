@@ -18,8 +18,8 @@ const texts = {
     shareText: (name: string, code: string) => `Bonjour ${name}, voici ton numéro pour apprendre à éviter les arnaques avec Cyber-Sage : ${code}`,
     number: "Mon numéro d’élève",
     step1: "J’ouvre le site :",
-    step2: "Je touche « Se connecter », en bas de la page.",
-    step3: "J’écris mon numéro.",
+    step2: "Je touche « Menu », « Réglages », puis « Mon compte ».",
+    step3: "Je touche « J’ai un numéro d’élève » et j’écris mon numéro.",
     keep: "Ce numéro ouvre seulement mes leçons. Il ne donne accès ni à une banque, ni à de l’argent.",
   },
   en: {
@@ -30,8 +30,8 @@ const texts = {
     shareText: (name: string, code: string) => `Hello ${name}, here is your number to learn how to avoid scams with Cyber-Sage: ${code}`,
     number: "My student number",
     step1: "I open the website:",
-    step2: "I tap “Sign in”, at the bottom of the page.",
-    step3: "I write my number.",
+    step2: "I tap “Menu”, “Settings”, then “My account”.",
+    step3: "I tap “I have a student number” and write my number.",
     keep: "This number only opens my lessons. It gives no access to a bank or to any money.",
   },
 };

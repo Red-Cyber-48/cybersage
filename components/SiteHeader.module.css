@@ -60,7 +60,8 @@
 .link {
   display: flex;
   align-items: center;
-  min-height: 56px;
+  gap: 0.9rem;
+  min-height: 64px;
   padding: 0.4rem 0.75rem;
   border-top: 1px solid var(--line);
   color: var(--text);
@@ -91,13 +92,19 @@
   color: #fff;
 }
 
-/* Colors and language, at the end of the folded menu. */
+/* Settings, other pages and language: on a wide screen, they are elsewhere on the page. */
 .settings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.8rem;
-  padding: 0.8rem 0.75rem 0.3rem;
+  display: grid;
+}
+
+.linkIcon {
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--link);
+}
+
+.urgent .linkIcon {
+  color: inherit;
 }
 
 @container (max-width: 19rem) {
@@ -137,7 +144,8 @@
     border-top: 0;
   }
 
-  .settings {
+  .settings,
+  .linkIcon {
     display: none;
   }
 

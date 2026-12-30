@@ -1,0 +1,56 @@
+.bar {
+  container-type: inline-size;
+  position: sticky;
+  z-index: 11;
+  bottom: 0;
+  margin-top: auto;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0.3rem 0.2rem;
+  border-top: 2px solid var(--line);
+  background: var(--page);
+  list-style: none;
+}
+
+.tab {
+  display: grid;
+  gap: 0.1rem;
+  justify-items: center;
+  padding-block: 0.2rem;
+  color: var(--text);
+  /* Follows the text size, but the four words always fit on one line. */
+  font-size: min(1rem, 5.1cqi);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.icon {
+  box-sizing: content-box;
+  width: 1.6em;
+  height: 1.6em;
+  padding: 0.15em 0.8em;
+  border-radius: 1.2em;
+}
+
+.tab[aria-current="page"] {
+  color: var(--link);
+  font-weight: 800;
+}
+
+.tab[aria-current="page"] .icon {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* On a wide screen, the menu is always visible. Same width as in SiteHeader.module.css. */
+@container (min-width: 58rem) {
+  .tabs {
+    display: none;
+  }
+}

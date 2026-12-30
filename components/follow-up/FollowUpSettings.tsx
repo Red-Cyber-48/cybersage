@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { deleteAccount, signOut, updateProfile, type Profile } from "@/lib/account";
+import { updateProfile, type Profile } from "@/lib/account";
 import type { Lang } from "@/lib/i18n";
 import { cleanPhone, formatPhone } from "@/lib/phone";
-import { ConfirmButton } from "../ConfirmButton";
-import { NotificationToggle } from "../NotificationToggle";
 import { FollowUpGate } from "./FollowUpGate";
 
 const texts = {
@@ -19,12 +17,6 @@ const texts = {
     saved: "C’est enregistré.",
     badPhone: "Ce numéro n’est pas complet. Écrivez seulement des chiffres.",
     failed: "Cela n’a pas marché. Réessayez dans un moment.",
-    notify: "Recevoir une alerte quand quelqu’un a un doute, bloque sur une leçon ou ne vient plus.",
-    account: "Mon compte",
-    signOut: "Me déconnecter",
-    signOutQuestion: "Vous devrez écrire votre mot de passe pour revenir. Vous déconnecter ?",
-    delete: "Supprimer mon compte",
-    deleteQuestion: "Votre compte et vos groupes seront effacés. Les élèves que personne d’autre ne suit et qui n’utilisent pas le site seront effacés aussi. Tout supprimer ?",
   },
   en: {
     title: "My profile",
@@ -36,12 +28,6 @@ const texts = {
     saved: "Saved.",
     badPhone: "This number is not complete. Write digits only.",
     failed: "It did not work. Try again in a moment.",
-    notify: "Be notified when someone has a doubt, is stuck on a lesson or stops coming.",
-    account: "My account",
-    signOut: "Sign out",
-    signOutQuestion: "You will need your password to come back. Sign out?",
-    delete: "Delete my account",
-    deleteQuestion: "Your account and your groups will be erased. Students that nobody else follows and who do not use the site will be erased too. Delete everything?",
   },
 };
 
@@ -115,24 +101,6 @@ function Settings({ lang, profile }: { lang: Lang; profile: Profile }) {
         </button>
       </form>
 
-      <section>
-        <h2>{text.account}</h2>
-        <NotificationToggle lang={lang} reason={text.notify} />
-        <div className="button-row">
-          <ConfirmButton
-            lang={lang}
-            label={text.signOut}
-            question={text.signOutQuestion}
-            onConfirm={signOut}
-          />
-          <ConfirmButton
-            lang={lang}
-            label={text.delete}
-            question={text.deleteQuestion}
-            onConfirm={deleteAccount}
-          />
-        </div>
-      </section>
     </>
   );
 }

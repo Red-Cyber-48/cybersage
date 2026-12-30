@@ -20,7 +20,7 @@ const texts = {
     marks: ["Méfiance : un signe d’arnaque", "Stop : à ne jamais faire", "Bon réflexe : à faire"],
     readTitle: "Un site lisible par tous",
     read: [
-      "Le texte est grand, et vous pouvez encore l’agrandir en haut de chaque page.",
+      "Le texte est grand, et vous pouvez encore l’agrandir dans les réglages.",
       "Les couleurs se choisissent : clair, sombre, ou contraste fort.",
       "Chaque leçon existe en « lecture facile », avec des phrases très courtes et des dessins.",
       "La police, Atkinson Hyperlegible Next, a été dessinée pour les personnes malvoyantes.",
@@ -49,7 +49,7 @@ const texts = {
     marks: ["Be careful: a sign of a scam", "Stop: never do this", "Good habit: do this"],
     readTitle: "A site everyone can read",
     read: [
-      "The text is large, and you can make it larger at the top of each page.",
+      "The text is large, and you can make it larger in the settings.",
       "You choose the colours: light, dark, or high contrast.",
       "Each lesson has an “easy reading” version, with very short sentences and drawings.",
       "The typeface, Atkinson Hyperlegible Next, was designed for people with low vision.",

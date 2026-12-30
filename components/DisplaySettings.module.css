@@ -1,0 +1,48 @@
+/* Each choice ends with a letter that shows what it does. */
+.sample {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 48px;
+  margin-left: auto;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Fixed sizes on purpose: these letters show the three possible sizes. */
+.normal {
+  font-size: 20px;
+}
+
+.large {
+  font-size: 30px;
+}
+
+.extra-large {
+  font-size: 42px;
+}
+
+/* Fixed colors on purpose: the same as the three themes in globals.css. */
+.light,
+.dark,
+.contrast {
+  border: 2px solid var(--control-line);
+  border-radius: 0.6rem;
+}
+
+.light {
+  background: #fff;
+  color: #17181c;
+}
+
+.dark {
+  background: #131418;
+  color: #f0f1f4;
+}
+
+.contrast {
+  background: #000;
+  color: #fff;
+}

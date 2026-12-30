@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
-import { footerLinks, toPath } from "@/lib/navigation";
+import { allPagesLink, footerLinks, toPath } from "@/lib/navigation";
 import styles from "./SiteFooter.module.css";
 
 const texts = {
@@ -35,6 +35,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             </div>
           ))}
         </nav>
+        <Link href={toPath(lang, allPagesLink.href)} className={styles.allPages}>
+          {allPagesLink.label[lang]}
+        </Link>
         <p>{text.student}</p>
         <p>{text.data}</p>
       </div>

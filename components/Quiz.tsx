@@ -13,8 +13,8 @@ import { servicesStore } from "@/lib/services-store";
 import { shuffle } from "@/lib/shuffle";
 import { stopSpeech, type SpeechPart } from "@/lib/speech";
 import { useStudyTime } from "@/lib/use-study-time";
+import { AnswerResult } from "./AnswerResult";
 import { ListenButton } from "./ListenButton";
-import { AlertMark, DoMark } from "./marks";
 import { MessageMock } from "./MessageMock";
 import { StepBar } from "./StepBar";
 import styles from "./Quiz.module.css";
@@ -36,10 +36,10 @@ const texts = {
     start: "Commencer",
     step: (step: number, total: number) => `Situation ${step} sur ${total}`,
     turn: (name: string) => `À ${name} de répondre`,
-    right: "Bonne réponse :",
-    wrong: "Pas tout à fait :",
-    isScam: "c’est une arnaque.",
-    isNormal: "c’est normal.",
+    right: "Bravo !",
+    wrong: "Pas tout à fait",
+    isScam: "C’est une arnaque.",
+    isNormal: "C’est normal.",
     listen: "Écouter la scène",
     clues: "Les indices",
     reassuring: "Ce qui rassure",
@@ -78,10 +78,10 @@ const texts = {
     start: "Start",
     step: (step: number, total: number) => `Situation ${step} of ${total}`,
     turn: (name: string) => `${name}, your turn`,
-    right: "Right answer:",
-    wrong: "Not quite:",
-    isScam: "it is a scam.",
-    isNormal: "it is normal.",
+    right: "Well done!",
+    wrong: "Not quite",
+    isScam: "It is a scam.",
+    isNormal: "It is normal.",
     listen: "Listen to the scene",
     clues: "The clues",
     reassuring: "What is reassuring",
@@ -160,10 +160,10 @@ export function Quiz({ lang, situations, titles, isDuo = false }: QuizProps) {
 
   useStudyTime(order.length > 0 && !isFinished);
 
-  // After each click, move the keyboard focus to the new title.
+  // Each new situation starts with the keyboard focus on its title.
   useEffect(() => {
     if (order.length > 0) headingRef.current?.focus();
-  }, [order, position, currentAnswer]);
+  }, [order, position]);
 
   function start() {
     setOrder(drawSituations(situations));
@@ -239,27 +239,9 @@ export function Quiz({ lang, situations, titles, isDuo = false }: QuizProps) {
         total={order.length}
       />
 
-      <div aria-live="polite">
-        {currentAnswer && (
-          <div className={styles.result}>
-            {situation.isScam ? (
-              <AlertMark className={styles.resultMark} />
-            ) : (
-              <DoMark className={styles.resultMark} />
-            )}
-            <h2 ref={headingRef} tabIndex={-1}>
-              {currentAnswer.isCorrect ? text.right : text.wrong}{" "}
-              {situation.isScam ? text.isScam : text.isNormal}
-            </h2>
-          </div>
-        )}
-      </div>
-
-      {!currentAnswer && (
-        <h2 ref={headingRef} tabIndex={-1}>
-          {text.questions[message.kind]}
-        </h2>
-      )}
+      <h2 ref={headingRef} tabIndex={-1}>
+        {text.questions[message.kind]}
+      </h2>
 
       {situation.context && <p>{situation.context}</p>}
 
@@ -275,7 +257,13 @@ export function Quiz({ lang, situations, titles, isDuo = false }: QuizProps) {
       )}
 
       {currentAnswer ? (
-        <div className={styles.explanation}>
+        <div>
+          <AnswerResult
+            isRight={currentAnswer.isCorrect}
+            title={currentAnswer.isCorrect ? text.right : text.wrong}
+          >
+            <p>{situation.isScam ? text.isScam : text.isNormal}</p>
+          </AnswerResult>
           <h3>{situation.isScam ? text.clues : text.reassuring}</h3>
           <ol className={styles.clues}>
             {situation.clues.map((clue) => (

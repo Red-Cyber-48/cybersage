@@ -5,119 +5,42 @@
 
 .inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1rem;
+  gap: 1rem;
   padding-block: 0.5rem;
 }
 
-.sizes {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.sizesLabel {
-  display: none;
-  margin-right: 0.4rem;
-}
-
-.size {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  padding: 0;
-  border: 2px solid var(--control-line);
-  border-radius: 0.7rem;
-  background: var(--page);
-  color: var(--text);
-  font: inherit;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-}
-
-/* Fixed sizes on purpose: these letters show the three possible sizes. */
-.normal {
-  font-size: 20px;
-}
-
-.large {
-  font-size: 28px;
-}
-
-.extra-large {
-  font-size: 38px;
-}
-
-.size:hover {
-  border-color: var(--link);
-}
-
-/* The selected size has a thick underline, not only another color. */
-.size[aria-pressed="true"] {
-  border-color: var(--link);
-  background: var(--blue);
-  color: #fff;
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 4px;
-}
-
-.theme {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.theme select {
-  min-height: 56px;
-  padding: 0 0.6rem;
-  border: 2px solid var(--control-line);
-  border-radius: 0.7rem;
-  background: var(--page);
-  color: var(--text);
-  font: inherit;
-  font-weight: 700;
-}
-
-.language {
-  display: inline-flex;
-  align-items: center;
-  min-height: 56px;
-  font-weight: 700;
+.listen {
+  min-width: 0;
+  padding: 0.3rem 1.1rem;
+  line-height: 1.15;
+  text-align: left;
 }
 
 .wideOnly {
   display: none;
 }
 
-.listen {
-  flex: 0 1 auto;
-  min-width: 0;
-  padding: 0.3rem 0.7rem;
-  line-height: 1.15;
-  text-align: left;
-}
-
-@container (min-width: 34rem) {
-  .sizesLabel {
-    display: inline;
-  }
-
-  .listen {
-    margin-left: auto;
-    padding-inline: 1.1rem;
-  }
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  font-weight: 700;
 }
 
 /* Same width as the menu bar in SiteHeader.module.css. */
+@container (max-width: 57.99rem) {
+  /* Without a voice on the device, there is no button: the empty bar disappears. */
+  .toolbar:not(:has(button)) {
+    display: none;
+  }
+}
+
 @container (min-width: 58rem) {
   .wideOnly {
     display: flex;
-    align-items: center;
-    gap: 0.6rem 1.6rem;
-    margin-left: 1rem;
+    gap: 1.8rem;
+    margin-left: auto;
   }
 }

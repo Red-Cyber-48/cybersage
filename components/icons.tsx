@@ -32,7 +32,11 @@ export type IconName =
   | "heart"
   | "camera"
   | "home"
-  | "bell";
+  | "bell"
+  | "settings"
+  | "cart"
+  | "chart"
+  | "car";
 
 const drawings: Record<IconName, ReactNode> = {
   phone: (
@@ -170,6 +174,31 @@ const drawings: Record<IconName, ReactNode> = {
     </>
   ),
   home: <path d="M3.5 11.5 12 4l8.5 7.5M6 10v10h12V10M10.5 20v-5.5h3V20" />,
+  cart: (
+    <>
+      <path d="M2.5 4h3l2.6 11h10l2.4-8H6.3" />
+      <path d="M9.5 19.5h.01M17 19.5h.01" strokeWidth="3.4" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M3.5 3.5v17h17" />
+      <path d="m7 15 4-4.5 3 2.5 5.5-7" />
+    </>
+  ),
+  car: (
+    <>
+      <path d="M3 16.5v-4l2-6h14l2 6v4zM3.5 12h17" />
+      <path d="M6.5 17v2.5M17.5 17v2.5" strokeWidth="2.6" />
+    </>
+  ),
+  settings: (
+    <>
+      <path d="M3 7h8M17 7h4M3 17h4M13 17h8" />
+      <circle cx="14" cy="7" r="3" />
+      <circle cx="10" cy="17" r="3" />
+    </>
+  ),
   bell: (
     <>
       <path d="M5 17.5c1.5-1.8 2-3.5 2-7a5 5 0 0 1 10 0c0 3.5.5 5.2 2 7z" />

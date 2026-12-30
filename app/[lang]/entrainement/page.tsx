@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Icon, type IconName } from "@/components/icons";
+import { CardLinks, type CardLink } from "@/components/CardLinks";
 import { toLang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
-import styles from "./page.module.css";
 
 const texts = {
   fr: {
-    title: "M’entraîner",
+    title: "Exercices",
     description: "Trois exercices sans limite de temps : dix situations, un téléphone d’essai, et une partie à deux.",
-    lead: "Choisissez un exercice. Aucun n’a de limite de temps.",
+    lead: "Choisissez un exercice. Prenez tout votre temps.",
     exercises: [
       { href: "/entrainement/situations", icon: "checklist", title: "Arnaque ou normal ?", detail: "Dix situations, et une explication après chaque réponse." },
       { href: "/entrainement/telephone", icon: "phone", title: "Le téléphone d’essai", detail: "Il sonne, il reçoit des messages. Vous décidez." },
@@ -17,16 +15,16 @@ const texts = {
     ],
   },
   en: {
-    title: "Practise",
+    title: "Exercises",
     description: "Three exercises without a time limit: ten situations, a practice phone, and a game for two.",
-    lead: "Choose an exercise. None of them has a time limit.",
+    lead: "Choose an exercise. Take all the time you need.",
     exercises: [
       { href: "/entrainement/situations", icon: "checklist", title: "Scam or normal?", detail: "Ten situations, with an explanation after each answer." },
       { href: "/entrainement/telephone", icon: "phone", title: "The practice phone", detail: "It rings, it receives messages. You decide." },
       { href: "/entrainement/a-deux", icon: "people", title: "Play together", detail: "With a child, a friend, a neighbour. Take turns." },
     ],
   },
-} satisfies Record<string, { exercises: { href: string; icon: IconName; title: string; detail: string }[] } & Record<string, unknown>>;
+} satisfies Record<string, { exercises: CardLink[] } & Record<string, unknown>>;
 
 export async function generateMetadata({
   params,
@@ -43,17 +41,9 @@ export default async function TrainingPage({ params }: PageProps<"/[lang]/entrai
     <div className="container page-main">
       <h1>{text.title}</h1>
       <p className="lead prose">{text.lead}</p>
-      <ul className={styles.exercises}>
-        {text.exercises.map((exercise) => (
-          <li key={exercise.href}>
-            <Link href={toPath(lang, exercise.href)}>
-              <Icon name={exercise.icon} className={styles.icon} />
-              <span className={styles.name}>{exercise.title}</span>
-              <span className={styles.detail}>{exercise.detail}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <CardLinks
+        links={text.exercises.map((exercise) => ({ ...exercise, href: toPath(lang, exercise.href) }))}
+      />
     </div>
   );
 }
