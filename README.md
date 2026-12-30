@@ -113,4 +113,8 @@ Texte à 20 px minimum, contraste d'au moins 7 pour 1, boutons d'au moins 56 px,
 
 Les faits et les numéros viennent de sites officiels (Banque de France, Service-Public, ministère de l'Économie, Cybermalveillance.gouv.fr, AMF, Arcep...). La liste est dans `content/sources.ts` et sur la page « À propos ». Les messages, les histoires et les exemples sont inventés, et signalés comme tels.
 
+## Licence
+
+© 2026 Red-Cyber-48. Tous droits réservés. Ce projet n'est pas libre : le lire sur GitHub est permis, mais le copier, l'exécuter, le modifier ou le réutiliser demande un accord écrit. Voir [LICENSE](LICENSE).
+
 Projet étudiant, réalisé avec l'aide de l'IA. Ce site n'est pas un service officiel.
