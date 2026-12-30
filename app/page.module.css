@@ -1,0 +1,92 @@
+.hero {
+  background: var(--sky);
+}
+
+.heroInner {
+  padding-top: 2rem;
+}
+
+.intro {
+  max-width: 34rem;
+}
+
+.intro h1 {
+  max-width: none;
+}
+
+/* A plain road closes the scene: the post stands on it. */
+.road {
+  height: 4rem;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 3rem, transparent 3rem 6rem) 0 50% / 100% 0.4rem
+      no-repeat,
+    #3b444c;
+  border-top: 0.6rem solid var(--pole-light);
+}
+
+.reflexes {
+  padding-top: 1rem;
+}
+
+.reflexes ol {
+  display: grid;
+  gap: 2rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reflexes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.3rem;
+}
+
+.reflexes h3 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.4rem;
+}
+
+.reflexes p {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.sign {
+  flex: none;
+  width: 5rem;
+}
+
+.figure strong {
+  white-space: nowrap;
+}
+
+@container (max-width: 16rem) {
+  .reflexes li {
+    flex-direction: column;
+  }
+}
+
+@container (min-width: 56rem) {
+  .heroInner {
+    display: grid;
+    padding-top: 0.6rem;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 14fr);
+    gap: 3rem;
+  }
+
+  .intro {
+    align-self: center;
+    padding-bottom: 3rem;
+  }
+
+  .reflexes ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .reflexes li {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+}
