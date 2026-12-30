@@ -118,7 +118,6 @@ export default function EmergencyPage() {
           ids={[
             "cardBlocking",
             "cardLost",
-            "romanceScam",
             "victimSupport",
             "cyber17",
             "perceval",

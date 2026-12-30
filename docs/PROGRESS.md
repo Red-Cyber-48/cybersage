@@ -12,10 +12,11 @@
 - [x] `/doute` : les trois résultats, « rien de tout cela », aucune case cochée
 - [x] Parcours au clavier, menu mobile, stockage bloqué, navigateur sans voix française
 - [x] Impression de `/fiche` sur une page A4, lisible en niveaux de gris
+- [x] Numéros et horaires relus sur Service-Public, Justice.fr, Arcep et ANTAI
 
 ## Reste à faire
 
-- [ ] Relire chaque numéro sur sa page officielle (voir `HANDOFF.md`)
+- [ ] Ouvrir à la main les pages Banque de France et economie.gouv.fr (voir `HANDOFF.md`)
 - [ ] Essayer la lecture à voix haute sur un vrai téléphone (testée seulement avec une voix simulée)
 - [ ] Fusionner la branche dans `main` et rendre le dépôt public
 - [ ] Importer le dépôt dans Vercel et ouvrir l'adresse en fenêtre privée

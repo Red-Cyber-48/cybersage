@@ -21,7 +21,7 @@ export const sources = {
     url: "https://www.economie.gouv.fr/node/3241653",
   },
   romanceScam: {
-    label: "L’arnaque sentimentale en ligne, et le numéro Info Escroqueries",
+    label: "L’arnaque sentimentale en ligne : la repérer et s’en protéger",
     publisher: "Ministère de l’Économie",
     url: "https://www.economie.gouv.fr/particuliers/mes-droits-conso/eviter-les-arnaques/arnaque-sentimentale-en-ligne-brouteur-comment-les-reperer-et-sen-proteger",
   },
@@ -53,7 +53,7 @@ export const sources = {
   fines: {
     label: "Attention aux SMS, courriels et sites frauduleux",
     publisher: "ANTAI, l’agence qui traite les amendes",
-    url: "https://www.antai.gouv.fr/en/node/203/",
+    url: "https://www.antai.gouv.fr/actualites/attention-aux-sms-courriels-et-sites-frauduleux",
   },
   healthInsurance: {
     label: "SMS frauduleux au nom de l’Assurance Maladie",
@@ -63,7 +63,7 @@ export const sources = {
   reporting33700: {
     label: "SMS et appels indésirables ou frauduleux, et le 33700",
     publisher: "Arcep",
-    url: "https://www.arcep.fr/demarches-et-services/utilisateurs/sms-appels-et-courriers-electroniques-indesirables-et-ou-frauduleux.html",
+    url: "https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/sms-appels-et-courriers-electroniques-indesirables-et-ou-frauduleux.html",
   },
   cyber17: {
     label: "17Cyber, l’aide en ligne pour les victimes",
@@ -76,9 +76,9 @@ export const sources = {
     url: "https://www.banque-france.fr/fr/a-votre-service/particuliers/mieux-connaitre-moyens-paiement/carte-paiement",
   },
   cardLost: {
-    label: "Bloquer sa carte bancaire",
+    label: "Perte ou vol de la carte bancaire : la bloquer",
     publisher: "Service-Public",
-    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F35460",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31241",
   },
   perceval: {
     label: "Signaler une fraude à la carte bancaire (Perceval)",
@@ -86,9 +86,9 @@ export const sources = {
     url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31324",
   },
   thesee: {
-    label: "Porter plainte en ligne pour une arnaque sur internet (THESEE)",
-    publisher: "Ministère de l’Économie",
-    url: "https://www.economie.gouv.fr/node/3241659",
+    label: "Escroquerie : porter plainte, aussi en ligne (THESEE), et appeler Info Escroqueries",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1520",
   },
   victimSupport: {
     label: "Le 116 006, numéro d’aide aux victimes",

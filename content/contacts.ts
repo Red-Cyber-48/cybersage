@@ -30,7 +30,7 @@ export const contacts = {
     price: "Appel gratuit",
     hours: "Du lundi au vendredi, de 9 h à 18 h 30",
     purpose: "Pour demander un conseil, même si vous avez juste un doute.",
-    source: "romanceScam",
+    source: "thesee",
   },
   victimSupport: {
     name: "Aide aux victimes",

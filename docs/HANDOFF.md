@@ -10,15 +10,28 @@ Le site est complet et testé en local. Il reste la mise en ligne et la relectur
 
 ## Vérification des faits (30 décembre 2026)
 
-Les pages officielles n'étaient pas accessibles depuis l'environnement de travail. Les faits ont été recoupés par une recherche limitée aux domaines officiels, sans ouvrir les pages elles-mêmes. **Il faut donc encore ouvrir chaque page avant la mise en ligne.**
+Pages officielles ouvertes et relues :
 
-| À relire | Valeur sur le site | Page |
-|---|---|---|
-| Info Escroqueries | 0 805 805 817, gratuit, lundi au vendredi, 9 h à 18 h 30 | economie.gouv.fr |
-| Bloquer sa carte | 0 892 705 705, 24 h/24, 0,35 € la minute plus l'appel | banque-france.fr, service-public.gouv.fr F35460 |
-| Aide aux victimes | 116 006, gratuit, 7 j/7, 9 h à 20 h (d'anciennes pages disent 19 h) | justice.fr |
-| Spams | 33700, « spam vocal » suivi du numéro pour un appel | arcep.fr |
-| Numéros de fiction | 06 39 98 xx xx et 01 99 00 xx xx | plan de numérotation, arcep.fr (non retrouvé par la recherche) |
+| Fait | Page |
+|---|---|
+| Info Escroqueries : 0 805 805 817, gratuit, lundi au vendredi, 9 h à 18 h 30 | service-public.gouv.fr, F1520 |
+| Bloquer sa carte : 0 892 705 705, 24 h/24 et 7 j/7, certaines banques non reliées | service-public.gouv.fr, F31241 |
+| Aide aux victimes : 116 006, gratuit et confidentiel, 7 j/7, 9 h à 20 h | justice.fr |
+| 33700, par SMS ou en ligne, pour les SMS et les appels | arcep.fr |
+| 17Cyber : diagnostic, conseils, tchat avec un policier ou un gendarme | service-public.gouv.fr, A18024 |
+| Perceval : carte toujours en votre possession, numéro d'opposition à préparer | service-public.gouv.fr, F31324 |
+| Un conseiller bancaire ne demande jamais un code ni de valider une opération | service-public.gouv.fr, A17437 |
+| L'ANTAI n'envoie jamais de SMS | antai.gouv.fr |
+
+Confirmés seulement par un moteur de recherche, car ces sites refusent les lectures automatiques. **À ouvrir à la main avant la mise en ligne :**
+
+- le prix de 0,35 € la minute (banque-france.fr) ;
+- les 516 millions d'euros et les 34 % (banque-france.fr) ;
+- le coursier et la voix imitée (economie.gouv.fr).
+
+Non retrouvé en ligne : les plages 06 39 98 et 01 99 00 réservées à la fiction. Elles viennent du brief.
+
+Le lien Service-Public F35460 du brief ne mène plus à la bonne page. Il a été remplacé par F31241.
 
 Points appris pendant la vérification :
 
