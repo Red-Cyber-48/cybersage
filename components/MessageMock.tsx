@@ -24,6 +24,7 @@ const texts = {
   fr: {
     kinds: {
       sms: "SMS reçu",
+      chat: "Message WhatsApp",
       email: "E-mail reçu",
       call: "Appel téléphonique",
       alarm: "Message à l’écran",
@@ -42,6 +43,7 @@ const texts = {
   en: {
     kinds: {
       sms: "Text received",
+      chat: "WhatsApp message",
       email: "E-mail received",
       call: "Phone call",
       alarm: "Message on the screen",
@@ -63,6 +65,7 @@ export type MessageKind = keyof typeof texts.fr.kinds;
 
 const kindIcons: Record<MessageKind, IconName> = {
   sms: "sms",
+  chat: "sms",
   email: "email",
   call: "phone",
   alarm: "internet",
@@ -251,10 +254,16 @@ export function MessageFrame({ lang, kind, children }: MessageFrameProps) {
   );
 }
 
+function getKind(message: Message): MessageKind {
+  if (message.kind === "screen") return message.look;
+  if (message.kind === "sms" && message.app) return "chat";
+  return message.kind;
+}
+
 /** A staged message. Nothing inside can be clicked. */
 export function MessageMock({ lang, message, showClues = false }: MessageMockProps) {
   return (
-    <MessageFrame lang={lang} kind={message.kind === "screen" ? message.look : message.kind}>
+    <MessageFrame lang={lang} kind={getKind(message)}>
       {message.kind === "sms" && <Sms lang={lang} message={message} showClues={showClues} />}
       {message.kind === "email" && <Email lang={lang} message={message} showClues={showClues} />}
       {message.kind === "call" && <Call lang={lang} message={message} showClues={showClues} />}

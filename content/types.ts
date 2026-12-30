@@ -16,6 +16,8 @@ export type MarkedText = string;
 
 export type SmsMessage = {
   kind: "sms";
+  /** Received in this app. Left out: an ordinary text message. */
+  app?: "whatsapp";
   sender: string;
   lines: MarkedText[];
 };
@@ -158,7 +160,7 @@ export type CardsScreen = { kind: "cards"; cards: LessonCard[] };
 /** A message cut into pieces. The person touches what looks suspicious. */
 export type TrapsScreen = {
   kind: "traps";
-  frame: "sms" | "email" | "call" | "alarm" | "page" | "letter";
+  frame: "sms" | "chat" | "email" | "call" | "alarm" | "page" | "letter";
   pieces: { text: string; isTrap: boolean; why: string }[];
 };
 

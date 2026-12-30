@@ -3,7 +3,7 @@ import type { ContactId } from "./contacts.ts";
 import type { SourceId } from "./sources.ts";
 
 /** What the person has given to the scammer. It decides which steps are shown. */
-export type LossId = "card" | "transfer" | "password" | "remote" | "handed" | "identity";
+export type LossId = "card" | "transfer" | "password" | "remote" | "handed" | "identity" | "account";
 
 export const losses: { id: LossId; label: Translated<string> }[] = [
   {
@@ -19,6 +19,10 @@ export const losses: { id: LossId; label: Translated<string> }[] = [
   {
     id: "remote",
     label: { fr: "Quelqu’un a pris la main sur mon ordinateur", en: "Someone took control of my computer" },
+  },
+  {
+    id: "account",
+    label: { fr: "Un code WhatsApp, ou mon compte WhatsApp", en: "A WhatsApp code, or my WhatsApp account" },
   },
   {
     id: "identity",
@@ -95,6 +99,24 @@ export const emergencySteps: EmergencyStep[] = [
       fr: ["Commencez par votre boîte e-mail, puis votre banque, puis le compte concerné. Utilisez un autre appareil si quelqu’un a pris la main sur votre ordinateur."],
       en: ["Start with your e-mail account, then your bank, then the account concerned. Use another device if someone took control of your computer."],
     },
+  },
+  {
+    id: "account",
+    for: ["account"],
+    title: { fr: "Reprenez votre compte WhatsApp", en: "Take your WhatsApp account back" },
+    text: {
+      fr: [
+        "WhatsApp s’ouvre encore ? Dans ses réglages, touchez « Appareils connectés », et déconnectez ceux que vous ne connaissez pas.",
+        "Il ne s’ouvre plus ? Écrivez votre numéro, puis le code reçu par SMS. Les autres appareils sont alors déconnectés.",
+        "Prévenez vos contacts par téléphone : l’escroc peut leur demander de l’argent sous votre nom.",
+      ],
+      en: [
+        "Does WhatsApp still open? In its settings, tap “Linked devices”, and log out those you do not know.",
+        "Does it no longer open? Type your number, then the code received by text. The other devices are then logged out.",
+        "Warn your contacts by phone: the scammer may ask them for money in your name.",
+      ],
+    },
+    links: ["whatsappRecovery"],
   },
   {
     id: "identity",

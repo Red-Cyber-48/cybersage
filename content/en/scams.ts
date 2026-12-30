@@ -165,6 +165,43 @@ export const scams: Scam[] = [
     ],
   },
   {
+    slug: "vol-de-compte-whatsapp",
+    title: "The stolen WhatsApp account",
+    channel: "sms",
+    summary: "A friend asks you to vote, or to give back a code. This code opens your account to a scammer.",
+    story: [
+      "You get a message from someone you know. They ask you to vote for a child in a contest, or to give back a code sent “by mistake”.",
+      "In fact, their account was stolen, and a scammer is writing. The code opens your WhatsApp on another device: theirs.",
+      "Then they write to your contacts in your name, to ask for money. Your WhatsApp may keep working: you see nothing.",
+    ],
+    example: {
+      kind: "sms",
+      app: "whatsapp",
+      sender: "Françoise",
+      lines: [
+        "Hello! Can you vote for a friend’s daughter? It is a dance contest: vote-dance-contest…",
+        "I just need your number and a code. Quick, it ends tonight!",
+      ],
+    },
+    warningSigns: [
+      "Someone asks you for a code, even for a good reason.",
+      "A friend sends you a link you were not expecting.",
+      "They rush you: the vote is ending, the account will close.",
+      "A WhatsApp code arrives when you have not asked for anything.",
+    ],
+    neverDo: [
+      "Give a code received by text or in WhatsApp, even to someone close.",
+      "Copy into WhatsApp a code shown by a website.",
+      "Send money to a friend after a simple message.",
+    ],
+    doInstead: [
+      "Call your friend and speak to them. If they sent nothing, their account is stolen.",
+      "In the WhatsApp settings, look at “Linked devices”. Log out those you do not know.",
+      "Turn on “Two-step verification”: one more password, chosen by you.",
+    ],
+    sources: ["fakeVote", "stolenAccount", "whatsappRecovery"],
+  },
+  {
     slug: "fausse-amende",
     title: "The fake fine",
     channel: "sms",

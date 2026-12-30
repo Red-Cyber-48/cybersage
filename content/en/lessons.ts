@@ -241,6 +241,67 @@ export const lessonQuestions: Record<string, LessonQuestion[]> = {
       explanation: "The phone sorts messages by the name displayed. A scammer can copy that name.",
     },
   ],
+  "vol-de-compte-whatsapp": [
+    {
+      question: "A friend asks you to vote for a child. You have to type a code. What do you do?",
+      choices: [
+        { text: "I vote, it is a kind thing to do", isCorrect: false },
+        { text: "I call my friend", isCorrect: true },
+        { text: "I send the link to other friends", isCorrect: false },
+      ],
+      explanation: "No contest needs a WhatsApp code. Her account is probably stolen: your call will help her.",
+    },
+    {
+      question: "Which detail shows that this is a trap?",
+      message: {
+        kind: "sms",
+        app: "whatsapp",
+        sender: "Monique",
+        lines: ["Hello, how are you?", "I sent you a six-digit code by mistake. Can you give it back to me?"],
+      },
+      choices: [
+        { text: "She asks for a code", isCorrect: true },
+        { text: "She says hello", isCorrect: false },
+        { text: "She writes on WhatsApp", isCorrect: false },
+      ],
+      explanation: "This code opens your own account. It never arrives on your phone by mistake.",
+    },
+    {
+      question: "You receive a WhatsApp code that you did not ask for. What do you do?",
+      choices: [
+        { text: "I reply to the message", isCorrect: false },
+        { text: "I keep it to myself, and do nothing", isCorrect: true },
+        { text: "I give it to the person who asks for it", isCorrect: false },
+      ],
+      explanation: "Someone is trying to open your account. Without this code, they stay out.",
+    },
+    {
+      question: "How can you know if someone else is reading your messages?",
+      choices: [
+        { text: "WhatsApp becomes slower", isCorrect: false },
+        { text: "I look at “Linked devices” in the settings", isCorrect: true },
+        { text: "It is impossible to know", isCorrect: false },
+      ],
+      explanation: "The list shows every device open on your account. Log out those you do not know.",
+    },
+    {
+      question: "Your account was stolen. Who should you warn?",
+      choices: [
+        { text: "My contacts, quickly", isCorrect: true },
+        { text: "Nobody, it is embarrassing", isCorrect: false },
+      ],
+      explanation: "The scammer will ask them for money in your name. A call or a text is enough to protect them.",
+    },
+    {
+      question: "What is two-step verification for?",
+      choices: [
+        { text: "To receive messages twice", isCorrect: false },
+        { text: "To pay faster", isCorrect: false },
+        { text: "To add a password that only you know", isCorrect: true },
+      ],
+      explanation: "Even with the code received by text, the scammer then cannot take your account on their phone.",
+    },
+  ],
   "fausse-amende": [
     {
       question: "What do you do with this text?",

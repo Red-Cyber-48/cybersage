@@ -3,10 +3,10 @@
 ## Fait
 
 - [x] Site en français et en anglais, thèmes clair, sombre et contraste fort, trois tailles de texte, dans les réglages
-- [x] 11 leçons de six questions, dont trois tirées à chaque essai, avec reprise, lecture facile, révisions espacées, badges et diplômes
+- [x] 12 leçons de six questions, dont trois tirées à chaque essai, avec reprise, lecture facile, révisions espacées, badges et diplômes
 - [x] Quiz (21 situations, 10 par partie), jeu à deux, téléphone d'essai personnalisé (12 messages, 6 par partie)
 - [x] « J'ai un doute » : vérification, photo, avis d'un proche et réponse
-- [x] Les 11 leçons complètes, en quatre parties (comprendre, repérer, réagir, vérifier), avec une pause entre chaque
+- [x] Les 12 leçons complètes, en quatre parties (comprendre, repérer, réagir, vérifier), avec une pause entre chaque
 - [x] Trousse de secours, numéros utiles, dictionnaire, fiches à imprimer, histoires inventées, arnaque du jour
 - [x] Comptes famille, établissement et élève, numéro d'élève, invitations
 - [x] Établissements validés à la main avant de pouvoir inscrire quelqu'un

@@ -15,6 +15,7 @@ export const scamIcons: Record<string, IconName> = {
   "appel-allo": "phone",
   "faux-proche": "people",
   "faux-sms": "sms",
+  "vol-de-compte-whatsapp": "lock",
   "fausse-amende": "car",
   "faux-mail": "email",
   "faux-depannage": "internet",

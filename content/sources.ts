@@ -65,6 +65,21 @@ export const sources = {
     publisher: "Arcep",
     url: "https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/sms-appels-et-courriers-electroniques-indesirables-et-ou-frauduleux.html",
   },
+  fakeVote: {
+    label: "Les faux votes pour des concours sur WhatsApp",
+    publisher: "Cybermalveillance.gouv.fr",
+    url: "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/vigilance-faux-vote-whatsapp",
+  },
+  stolenAccount: {
+    label: "Piratage de compte : que faire ?",
+    publisher: "Cybermalveillance.gouv.fr",
+    url: "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/piratage-de-compte",
+  },
+  whatsappRecovery: {
+    label: "Récupérer un compte WhatsApp volé",
+    publisher: "Centre d’aide WhatsApp",
+    url: "https://faq.whatsapp.com/1131652977717250/?locale=fr_FR",
+  },
   suspiciousTexts: {
     label: "SMS suspect : ne pas toucher le lien, le transférer au 33700",
     publisher: "Service-Public",

@@ -170,7 +170,7 @@ export const fakeRelative: Translated<FullLesson> = {
               isTrap: true,
               why: "Le secret sert à vous isoler. Parlez-en justement à quelqu’un.",
             },
-            { text: "Bisous", isTrap: false, why: "Rien de louche. Mais tout le monde peut écrire « bisous »." },
+            { text: "Bisous", isTrap: false, why: "Mais tout le monde peut écrire « bisous »." },
           ],
         },
         {
@@ -537,7 +537,7 @@ export const fakeRelative: Translated<FullLesson> = {
             { text: "I hope you are well.", isTrap: false, why: "A kind and ordinary sentence. It proves nothing." },
             { text: "I need €750 before noon.", isTrap: true, why: "Money, and right now: the two most important signs." },
             { text: "Do not tell mum, she will worry.", isTrap: true, why: "Secrecy is there to keep you alone. So do talk to someone." },
-            { text: "Lots of love", isTrap: false, why: "Nothing suspicious. But anyone can write “lots of love”." },
+            { text: "Lots of love", isTrap: false, why: "But anyone can write “lots of love”." },
           ],
         },
         {

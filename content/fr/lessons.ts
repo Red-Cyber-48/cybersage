@@ -241,6 +241,67 @@ export const lessonQuestions: Record<string, LessonQuestion[]> = {
       explanation: "Le téléphone range les messages selon le nom affiché. Un escroc peut copier ce nom.",
     },
   ],
+  "vol-de-compte-whatsapp": [
+    {
+      question: "Une amie vous demande de voter pour un enfant. Il faut écrire un code. Que faites-vous ?",
+      choices: [
+        { text: "Je vote, c’est gentil", isCorrect: false },
+        { text: "J’appelle mon amie", isCorrect: true },
+        { text: "J’envoie le lien à d’autres amis", isCorrect: false },
+      ],
+      explanation: "Aucun concours n’a besoin d’un code WhatsApp. Son compte est sans doute volé : votre appel va l’aider.",
+    },
+    {
+      question: "Quel détail montre que c’est un piège ?",
+      message: {
+        kind: "sms",
+        app: "whatsapp",
+        sender: "Monique",
+        lines: ["Bonjour, comment vas-tu ?", "Je t’ai envoyé un code à six chiffres par erreur. Tu peux me le redonner ?"],
+      },
+      choices: [
+        { text: "Elle demande un code", isCorrect: true },
+        { text: "Elle dit bonjour", isCorrect: false },
+        { text: "Elle écrit sur WhatsApp", isCorrect: false },
+      ],
+      explanation: "Ce code ouvre votre compte à vous. Il n’arrive jamais chez vous par erreur.",
+    },
+    {
+      question: "Vous recevez un code WhatsApp que vous n’avez pas demandé. Que faites-vous ?",
+      choices: [
+        { text: "Je réponds au message", isCorrect: false },
+        { text: "Je le garde pour moi, sans rien faire", isCorrect: true },
+        { text: "Je le donne à la personne qui le réclame", isCorrect: false },
+      ],
+      explanation: "Quelqu’un essaie d’ouvrir votre compte. Sans ce code, il reste dehors.",
+    },
+    {
+      question: "Comment savoir si quelqu’un d’autre lit vos messages ?",
+      choices: [
+        { text: "WhatsApp devient plus lent", isCorrect: false },
+        { text: "Je regarde les « Appareils connectés » dans les réglages", isCorrect: true },
+        { text: "C’est impossible à savoir", isCorrect: false },
+      ],
+      explanation: "La liste montre chaque appareil ouvert sur votre compte. Déconnectez ceux que vous ne connaissez pas.",
+    },
+    {
+      question: "On vous a volé votre compte. Qui faut-il prévenir ?",
+      choices: [
+        { text: "Mes contacts, vite", isCorrect: true },
+        { text: "Personne, c’est gênant", isCorrect: false },
+      ],
+      explanation: "L’escroc va leur demander de l’argent sous votre nom. Un appel ou un SMS suffit à les protéger.",
+    },
+    {
+      question: "À quoi sert la vérification en deux étapes ?",
+      choices: [
+        { text: "À recevoir les messages deux fois", isCorrect: false },
+        { text: "À payer plus vite", isCorrect: false },
+        { text: "À ajouter un mot de passe, que vous seul connaissez", isCorrect: true },
+      ],
+      explanation: "Même avec le code reçu par SMS, l’escroc ne peut alors pas prendre votre compte sur son téléphone.",
+    },
+  ],
   "fausse-amende": [
     {
       question: "Que faites-vous de ce SMS ?",

@@ -377,4 +377,21 @@ export const quizSituations: QuizSituation[] = [
     ],
     explanation: "Vous connaissez le numéro et le sujet. Il n’y a ni argent, ni lien, ni secret.",
   },
+  {
+    id: 22,
+    context: "Le message vient du compte d’une amie.",
+    message: {
+      kind: "sms",
+      app: "whatsapp",
+      sender: "Françoise",
+      lines: ["Coucou ! [[1:Vote pour ma petite-nièce]], c’est fini ce soir : vote-concours-chant…", "[[2:Recopie le code]] affiché, et c’est tout !"],
+    },
+    isScam: true,
+    clues: [
+      "Un lien et un vote que vous n’attendiez pas, à faire très vite.",
+      "Un code à recopier. Aucun concours n’en a besoin.",
+    ],
+    explanation: "Ce code ouvrirait votre WhatsApp à un escroc. Le compte de Françoise est sans doute déjà volé : appelez-la.",
+    scamSlug: "vol-de-compte-whatsapp",
+  },
 ];

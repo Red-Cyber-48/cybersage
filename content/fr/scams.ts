@@ -165,6 +165,43 @@ export const scams: Scam[] = [
     ],
   },
   {
+    slug: "vol-de-compte-whatsapp",
+    title: "Le vol de compte WhatsApp",
+    channel: "sms",
+    summary: "Une amie vous demande de voter, ou de lui redonner un code. Ce code ouvre votre compte à un escroc.",
+    story: [
+      "Vous recevez un message d’une personne que vous connaissez. Elle vous demande de voter pour un enfant à un concours, ou de lui redonner un code envoyé « par erreur ».",
+      "En réalité, son compte a été volé, et c’est un escroc qui écrit. Le code ouvre votre WhatsApp sur un autre appareil : le sien.",
+      "Ensuite, il écrit à vos contacts sous votre nom, pour leur demander de l’argent. Votre WhatsApp peut continuer à marcher : vous ne voyez rien.",
+    ],
+    example: {
+      kind: "sms",
+      app: "whatsapp",
+      sender: "Françoise",
+      lines: [
+        "Coucou ! Tu peux voter pour la fille d’une amie ? C’est un concours de danse : vote-concours-danse…",
+        "Il faut juste ton numéro et un code. Vite, c’est fini ce soir !",
+      ],
+    },
+    warningSigns: [
+      "On vous demande un code, même pour une bonne raison.",
+      "Un ami vous envoie un lien que vous n’attendiez pas.",
+      "On vous presse : le vote se termine, le compte va fermer.",
+      "Un code WhatsApp arrive alors que vous n’avez rien demandé.",
+    ],
+    neverDo: [
+      "Donner un code reçu par SMS ou dans WhatsApp, même à un proche.",
+      "Recopier dans WhatsApp un code affiché par un site.",
+      "Envoyer de l’argent à un ami après un simple message.",
+    ],
+    doInstead: [
+      "Appelez votre ami de vive voix. S’il n’a rien envoyé, son compte est volé.",
+      "Dans les réglages de WhatsApp, regardez les « Appareils connectés ». Déconnectez ceux que vous ne connaissez pas.",
+      "Activez la « Vérification en deux étapes » : un mot de passe en plus, choisi par vous.",
+    ],
+    sources: ["fakeVote", "stolenAccount", "whatsappRecovery"],
+  },
+  {
     slug: "fausse-amende",
     title: "La fausse amende",
     channel: "sms",

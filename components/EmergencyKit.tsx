@@ -21,6 +21,7 @@ const texts = {
     links: {
       perceval: "Signaler la fraude à la carte (Perceval)",
       thesee: "Porter plainte en ligne (THESEE)",
+      whatsappRecovery: "Lire l’aide officielle de WhatsApp",
       identityTheft: "Lire la fiche officielle sur l’usurpation d’identité",
     },
     print: "Vous pouvez fermer la page et revenir : ce qui est fait reste coché.",
@@ -37,6 +38,7 @@ const texts = {
     links: {
       perceval: "Report the card fraud (Perceval)",
       thesee: "Report it online (THESEE)",
+      whatsappRecovery: "Read the official WhatsApp help page",
       identityTheft: "Read the official French page about identity theft",
     },
     print: "You can close the page and come back: what is done stays ticked.",

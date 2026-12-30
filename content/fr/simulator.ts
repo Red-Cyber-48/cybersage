@@ -203,4 +203,21 @@ export const phoneEvents: PhoneEvent[] = [
       { text: "Quitter le groupe et le bloquer", isSafe: true, result: "Très bien. Un gain garanti, cela n’existe pas." },
     ],
   },
+  {
+    id: "code",
+    time: "17 h 20",
+    isScam: true,
+    context: "Il y a une minute, vous avez reçu un code WhatsApp par SMS, sans l’avoir demandé.",
+    message: {
+      kind: "sms",
+      app: "whatsapp",
+      sender: "Jean-Paul",
+      lines: ["Salut ! Je me suis trompé de numéro, un code WhatsApp est arrivé chez toi. Tu me le donnes ?"],
+    },
+    choices: [
+      { text: "Lui donner le code, il en a besoin", isSafe: false, result: "Ce code ouvre votre compte à vous. L’escroc écrirait ensuite à tous vos contacts." },
+      { text: "Appeler Jean-Paul", isSafe: true, result: "Bien vu. Il n’a rien écrit : son compte est volé. Votre appel vous protège tous les deux." },
+      { text: "Répondre « C’est vraiment toi ? »", isSafe: false, result: "L’escroc dira toujours oui. Seule sa voix peut vous répondre." },
+    ],
+  },
 ];

@@ -124,6 +124,8 @@ Pages officielles ouvertes et relues :
 | Ce que l'Assurance maladie ne demande jamais par e-mail | service-public.gouv.fr, A18847 |
 | Achat à distance : 14 jours pour changer d'avis | service-public.gouv.fr, F10485 |
 | Faux acheteur qui envoie un lien pour « recevoir » l'argent | service-public.gouv.fr, A19102 |
+| Vol de compte WhatsApp : faux vote, appareils connectés, contacts à prévenir | cybermalveillance.gouv.fr, faux votes sur WhatsApp et piratage de compte |
+| Reprendre un compte WhatsApp : code par SMS, attente de sept jours, vérification en deux étapes | faq.whatsapp.com, compte compromis |
 | Copie de papiers donnée à un escroc : main courante, puis plainte si le nom est utilisé | justice.fr, usurpation-identite |
 | Arnaque aux sentiments : prétextes, chantage, preuves, plainte en ligne avec THESEE | service-public.gouv.fr, F34124 |
 
@@ -137,6 +139,7 @@ Confirmés seulement par un moteur de recherche, car ces sites refusent les lect
 - le faux enfant qui a « changé de numéro » (cybermalveillance.gouv.fr) et le mot de passe familial contre les voix imitées (economie.gouv.fr) ;
 - annuler une formation CPF, changer son mot de passe et signaler depuis son compte (economie.gouv.fr et ministère du Travail) ;
 - faire passer l'argent d'un autre est interdit, même pour rendre service (economie.gouv.fr et abe-infoservice.fr) ;
+- la page « faux votes » de cybermalveillance.gouv.fr et celle du centre d'aide WhatsApp. Vérifier aussi, sur un vrai téléphone Android et un iPhone, les mots « Appareils connectés » et « Vérification en deux étapes » ;
 - la vérification du nom avant un virement, obligatoire depuis le 9 octobre 2025 (abe-infoservice.fr et economie.gouv.fr) ;
 - le droit de ne pas afficher son nom sur un site non professionnel, en donnant l'hébergeur (LCEN, article 1-1, sur legifrance.gouv.fr) ;
 - le faux SMS qui se range avec les vrais messages d'une banque (orange.fr) ;

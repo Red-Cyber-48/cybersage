@@ -80,6 +80,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "close", text: "Effacez le SMS." },
       ],
     },
+    "vol-de-compte-whatsapp": {
+      story: [
+        { icon: "sms", text: "Une amie vous écrit sur WhatsApp." },
+        { icon: "lock", text: "Elle veut un code." },
+        { icon: "close", text: "Ce n’est pas elle. C’est un voleur." },
+      ],
+      signs: [
+        { icon: "lock", text: "On demande un code." },
+        { icon: "internet", text: "Il y a un lien pour voter." },
+        { icon: "clock", text: "On dit : « Vite ! »" },
+      ],
+      actions: [
+        { icon: "hand", text: "Ne donnez pas le code." },
+        { icon: "phone", text: "Appelez votre amie." },
+        { icon: "people", text: "Regardez vos réglages avec un proche." },
+      ],
+    },
     "fausse-amende": {
       story: [
         { icon: "sms", text: "Vous recevez un message." },
@@ -264,6 +281,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "hand", text: "Do not touch the link." },
         { icon: "sms", text: "In France, send the text to 33700." },
         { icon: "close", text: "Delete the text." },
+      ],
+    },
+    "vol-de-compte-whatsapp": {
+      story: [
+        { icon: "sms", text: "A friend writes to you on WhatsApp." },
+        { icon: "lock", text: "She wants a code." },
+        { icon: "close", text: "It is not her. It is a thief." },
+      ],
+      signs: [
+        { icon: "lock", text: "They ask for a code." },
+        { icon: "internet", text: "There is a link to vote." },
+        { icon: "clock", text: "They say: “Quick!”" },
+      ],
+      actions: [
+        { icon: "hand", text: "Do not give the code." },
+        { icon: "phone", text: "Call your friend." },
+        { icon: "people", text: "Check your settings with someone close." },
       ],
     },
     "fausse-amende": {

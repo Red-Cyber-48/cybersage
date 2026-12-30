@@ -209,6 +209,52 @@ export const searchTexts: Record<string, Translated<SearchText>> = {
       ],
     },
   },
+  "vol-de-compte-whatsapp": {
+    fr: {
+      title: "Vol de compte WhatsApp : faux vote et code",
+      description:
+        "Un ami vous demande de voter ou de lui redonner un code sur WhatsApp ? Comment reconnaître le piège, protéger votre compte et le récupérer.",
+      questions: [
+        {
+          question: "Un ami me demande un code reçu sur WhatsApp : que faire ?",
+          answer:
+            "Ne le donnez pas. Ce code ouvre votre propre compte sur un autre téléphone. Appelez votre ami de vive voix : son compte a sans doute été volé.",
+        },
+        {
+          question: "Comment savoir si mon compte WhatsApp est piraté ?",
+          answer:
+            "Ouvrez les réglages de WhatsApp, puis « Appareils connectés ». Si vous voyez un appareil que vous ne connaissez pas, déconnectez-le et prévenez vos contacts.",
+        },
+        {
+          question: "Comment récupérer un compte WhatsApp volé ?",
+          answer:
+            "Ouvrez WhatsApp sur votre téléphone, écrivez votre numéro, puis le code reçu par SMS : les autres appareils sont déconnectés. Si l’on demande aussi un mot de passe ou un code que vous ne connaissez pas, attendez sept jours et recommencez.",
+        },
+      ],
+    },
+    en: {
+      title: "Stolen WhatsApp account: fake vote and code",
+      description:
+        "A friend asks you to vote or to give back a code on WhatsApp? How to spot the trap, protect your account and get it back.",
+      questions: [
+        {
+          question: "A friend asks me for a code I received on WhatsApp: what should I do?",
+          answer:
+            "Do not give it. This code opens your own account on another phone. Call your friend and speak to them: their account was probably stolen.",
+        },
+        {
+          question: "How do I know if my WhatsApp account is hacked?",
+          answer:
+            "Open the WhatsApp settings, then “Linked devices”. If you see a device you do not know, log it out and warn your contacts.",
+        },
+        {
+          question: "How do I get a stolen WhatsApp account back?",
+          answer:
+            "Open WhatsApp on your phone, type your number, then the code received by text: the other devices are logged out. If you are also asked for a password or a code that you do not know, wait seven days and try again.",
+        },
+      ],
+    },
+  },
   "fausse-amende": {
     fr: {
       title: "SMS d’amende impayée : vrai ou faux ?",

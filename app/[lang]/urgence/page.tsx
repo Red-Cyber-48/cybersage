@@ -82,6 +82,7 @@ export default async function EmergencyPage({ params }: PageProps<"/[lang]/urgen
               "perceval",
               "thesee",
               "identityTheft",
+              "whatsappRecovery",
               "recoveryScam",
             ]}
           />

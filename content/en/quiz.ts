@@ -377,4 +377,21 @@ export const quizSituations: QuizSituation[] = [
     ],
     explanation: "You know the number and the subject. There is no money, no link and no secret.",
   },
+  {
+    id: 22,
+    context: "The message comes from a friend’s account.",
+    message: {
+      kind: "sms",
+      app: "whatsapp",
+      sender: "Françoise",
+      lines: ["Hello! [[1:Vote for my great-niece]], it ends tonight: vote-singing-contest…", "[[2:Copy the code]] on the page, and that is all!"],
+    },
+    isScam: true,
+    clues: [
+      "A link and a vote you were not expecting, to do very quickly.",
+      "A code to copy. No contest needs one.",
+    ],
+    explanation: "This code would open your WhatsApp to a scammer. Françoise’s account is probably stolen already: call her.",
+    scamSlug: "vol-de-compte-whatsapp",
+  },
 ];

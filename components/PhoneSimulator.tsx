@@ -24,8 +24,8 @@ const texts = {
     start: "Allumer le téléphone",
     invented: "Exemple inventé",
     step: (step: number, total: number) => `Message ${step} sur ${total}`,
-    newItem: { sms: "Nouveau SMS", email: "Nouvel e-mail", call: "Appel entrant" },
-    open: { sms: "Lire le SMS", email: "Lire l’e-mail", call: "Décrocher" },
+    newItem: { sms: "Nouveau SMS", chat: "Nouveau message WhatsApp", email: "Nouvel e-mail", call: "Appel entrant" },
+    open: { sms: "Lire le SMS", chat: "Lire le message", email: "Lire l’e-mail", call: "Décrocher" },
     question: "Que faites-vous ?",
     you: "Vous",
     safe: "Bonne décision",
@@ -45,8 +45,8 @@ const texts = {
     start: "Turn on the phone",
     invented: "Invented example",
     step: (step: number, total: number) => `Message ${step} of ${total}`,
-    newItem: { sms: "New text", email: "New e-mail", call: "Incoming call" },
-    open: { sms: "Read the text", email: "Read the e-mail", call: "Pick up" },
+    newItem: { sms: "New text", chat: "New WhatsApp message", email: "New e-mail", call: "Incoming call" },
+    open: { sms: "Read the text", chat: "Read the message", email: "Read the e-mail", call: "Pick up" },
     question: "What do you do?",
     you: "You",
     safe: "Good decision",
@@ -61,7 +61,7 @@ const texts = {
   },
 };
 
-const icons = { sms: "sms", email: "email", call: "phone" } satisfies Record<string, IconName>;
+const icons = { sms: "sms", chat: "sms", email: "email", call: "phone" } satisfies Record<string, IconName>;
 
 /** Each day on the practice phone has four traps and two normal events. */
 const SCAM_COUNT = 4;
@@ -159,6 +159,7 @@ export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEven
   const event = allEvents[position];
   const message = personalise(event.message, services.bank);
   const sender = message.kind === "sms" ? message.sender : message.kind === "call" ? message.caller : message.senderName;
+  const kind = message.kind === "sms" && message.app ? "chat" : message.kind;
   const choice = chosen === null ? null : event.choices[chosen];
 
   return (
@@ -205,9 +206,9 @@ export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEven
               </>
             ) : (
               <div className={styles.notification}>
-                <Icon name={icons[message.kind]} className={styles.icon} />
+                <Icon name={icons[kind]} className={styles.icon} />
                 <p>
-                  <strong>{text.newItem[message.kind]}</strong>
+                  <strong>{text.newItem[kind]}</strong>
                   <br />
                   {sender}
                 </p>
@@ -220,11 +221,11 @@ export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEven
           {!isOpen && (
             <>
               <h2 ref={headingRef} tabIndex={-1}>
-                {text.newItem[message.kind]}
+                {text.newItem[kind]}
               </h2>
               {event.context && <p className="prose">{event.context}</p>}
               <button type="button" className="button button-large" onClick={() => setIsOpen(true)}>
-                {text.open[message.kind]}
+                {text.open[kind]}
               </button>
             </>
           )}

@@ -37,6 +37,7 @@ export const dictionary: Translated<DictionaryEntry[]> = {
     { term: "QR code", definition: "Un carré de petits points à photographier avec le téléphone. Il cache un lien : même prudence que pour un lien." },
     { term: "Spam", definition: "Un message ou un appel que vous n’avez pas demandé, souvent envoyé à des milliers de gens." },
     { term: "Spam vocal", definition: "Un appel qui raccroche aussitôt, pour vous pousser à rappeler un numéro cher." },
+    { term: "WhatsApp", definition: "Une application gratuite pour écrire, envoyer des photos et appeler par internet. Son code d’ouverture ne se donne à personne." },
     { term: "Virement", definition: "De l’argent envoyé d’un compte à un autre. Une fois parti, il est très difficile à récupérer." },
   ],
   en: [
@@ -72,6 +73,7 @@ export const dictionary: Translated<DictionaryEntry[]> = {
     { term: "Verification code", definition: "A code received by text to confirm that it is really you. Never give it to anyone, even your bank." },
     { term: "Voice spam", definition: "A call that hangs up at once, to push you to call back an expensive number." },
     { term: "Website address", definition: "What you type at the top of the browser to go to a website. The end of the name is the important part.", example: "service-public.gouv.fr" },
+    { term: "WhatsApp", definition: "A free app to write, send photos and call over the internet. Its opening code is given to nobody." },
     { term: "Withheld number", definition: "A call whose number is not shown. It can be a choice, or a number that could not be verified. In French: numéro masqué." },
   ],
 };

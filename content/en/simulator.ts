@@ -203,4 +203,21 @@ export const phoneEvents: PhoneEvent[] = [
       { text: "Leave the group and block it", isSafe: true, result: "Very good. A guaranteed gain does not exist." },
     ],
   },
+  {
+    id: "code",
+    time: "17:20",
+    isScam: true,
+    context: "A minute ago, you received a WhatsApp code by text that you had not asked for.",
+    message: {
+      kind: "sms",
+      app: "whatsapp",
+      sender: "Jean-Paul",
+      lines: ["Hi! I typed the wrong number, a WhatsApp code was sent to you. Can you give it to me?"],
+    },
+    choices: [
+      { text: "Give him the code, he needs it", isSafe: false, result: "This code opens your own account. The scammer would then write to all your contacts." },
+      { text: "Call Jean-Paul", isSafe: true, result: "Well spotted. He wrote nothing: his account is stolen. Your call protects you both." },
+      { text: "Reply “Is it really you?”", isSafe: false, result: "The scammer will always say yes. Only his voice can answer you." },
+    ],
+  },
 ];
