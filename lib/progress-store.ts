@@ -1,5 +1,6 @@
 import { createLocalStore } from "./local-store.ts";
 import { addSeen } from "./draw.ts";
+import { newId } from "./new-id.ts";
 import {
   EMPTY_PROGRESS,
   mergeProgress,
@@ -48,7 +49,7 @@ export function setSyncedStudent(id: string | null) {
 
 export function saveResult(activity: string, score: number, total: number): Result {
   const result: Result = {
-    id: crypto.randomUUID(),
+    id: newId(),
     activity,
     score,
     total,

@@ -61,6 +61,8 @@ npm run lint       # vérification du code
 npm run typecheck  # vérification des types
 ```
 
+Pour l'essayer comme un visiteur : `npm run build`, puis `npm start`. L'adresse « Network » qui s'affiche s'ouvre aussi depuis un téléphone relié au même Wi-Fi. Le mode hors ligne, les notifications et l'installation demandent `https` : ils marchent sur l'ordinateur ou une fois le site en ligne.
+
 Sans réglage, le site marche entièrement, mais sans compte. Pour ouvrir les comptes, suivez [docs/HANDOFF.md](docs/HANDOFF.md) et remplissez une copie de `.env.example`.
 
 ## La structure
