@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { stories } from "@/content/stories";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 const texts = {
   fr: {
     title: "Trois histoires",
+    searchTitle: "Trois histoires d’arnaques, pour en parler",
     description: "Trois histoires inventées, mais qui ressemblent à la vraie vie, pour parler des arnaques sans honte.",
     invented: "Ces trois histoires sont inventées. Elles ressemblent à ce qui arrive tous les jours, à tout âge.",
   },
   en: {
     title: "Three stories",
+    searchTitle: "Three scam stories, to talk about them",
     description: "Three invented stories that feel like real life, to talk about scams without shame.",
     invented: "These three stories are invented. They look like what happens every day, at any age.",
   },
@@ -19,8 +22,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/histoires">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/histoires", texts[lang]);
 }
 
 export default async function StoriesPage({ params }: PageProps<"/[lang]/histoires">) {

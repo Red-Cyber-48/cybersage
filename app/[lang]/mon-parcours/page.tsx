@@ -3,6 +3,7 @@ import { MyProgress } from "@/components/MyProgress";
 import { scams } from "@/content/scams";
 import { skills } from "@/content/skills";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 
 const texts = {
   fr: { title: "Mon parcours", description: "Vos leçons, vos badges et vos diplômes." },
@@ -12,7 +13,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/mon-parcours">): Promise<Metadata> {
-  return texts[toLang((await params).lang)];
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/mon-parcours", texts[lang]);
 }
 
 export default async function ProgressPage({ params }: PageProps<"/[lang]/mon-parcours">) {

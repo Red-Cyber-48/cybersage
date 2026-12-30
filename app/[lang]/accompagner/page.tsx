@@ -3,6 +3,7 @@ import Link from "next/link";
 import { IconMark } from "@/components/marks";
 import type { IconName } from "@/components/icons";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import { toPath } from "@/lib/navigation";
 import styles from "./page.module.css";
 
@@ -12,6 +13,7 @@ const texts: Record<
   "fr" | "en",
   {
     title: string;
+    searchTitle: string;
     description: string;
     lead: string;
     start: string;
@@ -28,6 +30,7 @@ const texts: Record<
 > = {
   fr: {
     title: "Aider quelqu’un à éviter les arnaques",
+    searchTitle: "Aider un proche à éviter les arnaques",
     description: "Suivez les progrès d’un proche ou d’un groupe, répondez à ses doutes et imprimez un rapport chaque mois.",
     lead: "Un parent, un ami, un groupe : vous voyez ce qui est acquis, et vous répondez en un geste quand quelqu’un hésite.",
     start: "Créer mon espace",
@@ -56,6 +59,7 @@ const texts: Record<
   },
   en: {
     title: "Help someone avoid scams",
+    searchTitle: "Help someone close avoid scams",
     description: "Follow the progress of someone close or of a group, answer their doubts and print a report every month.",
     lead: "A parent, a friend, a group: you see what they have learned, and you answer with one tap when someone hesitates.",
     start: "Create my space",
@@ -87,8 +91,8 @@ const texts: Record<
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/accompagner">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/accompagner", texts[lang]);
 }
 
 export default async function HelpersPage({ params }: PageProps<"/[lang]/accompagner">) {

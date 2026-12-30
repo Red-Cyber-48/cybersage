@@ -6,13 +6,19 @@ import { AdviceList, AdvicePair } from "@/components/AdviceList";
 import { Icon } from "@/components/icons";
 import { PersonalMessage } from "@/components/PersonalMessage";
 import { PrintButton } from "@/components/PrintButton";
+import { Questions } from "@/components/Questions";
+import { SendToRelative } from "@/components/SendToRelative";
 import { SourceList } from "@/components/SourceList";
+import { StructuredData } from "@/components/StructuredData";
 import { UrgentHelp } from "@/components/UrgentHelp";
 import { contacts } from "@/content/contacts";
 import { getScam, scamSlugs } from "@/content/scams";
-import { toLang } from "@/lib/i18n";
+import { searchTexts } from "@/content/search";
+import { formatDate, toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import { toPath } from "@/lib/navigation";
-import { SITE_NAME } from "@/lib/site";
+import { CONTENT_DATE, SITE_NAME } from "@/lib/site";
+import { describeSheet } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
 const texts = {
@@ -23,9 +29,11 @@ const texts = {
     signs: "Ce qui doit vous alerter",
     never: "Ne faites jamais cela",
     do: "Les bons réflexes",
-    lesson: "Faire la leçon de cinq minutes",
+    lesson: "Faire la leçon",
     print: "Imprimer cette fiche",
     printFooter: "Un doute ? Info Escroqueries :",
+    questions: "Vos questions",
+    updated: "Fiche mise à jour le",
     sources: "Sources de cette fiche",
   },
   en: {
@@ -35,9 +43,11 @@ const texts = {
     signs: "What should alert you",
     never: "Never do this",
     do: "Good habits",
-    lesson: "Take the five-minute lesson",
+    lesson: "Take the lesson",
     print: "Print this sheet",
     printFooter: "A doubt? Info Escroqueries helpline:",
+    questions: "Your questions",
+    updated: "Sheet updated on",
     sources: "Sources of this sheet",
   },
 };
@@ -51,9 +61,9 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/arnaques/[slug]">): Promise<Metadata> {
-  const { lang, slug } = await params;
-  const scam = getScam(toLang(lang), slug);
-  return { title: scam?.title, description: scam?.summary };
+  const { lang: langParam, slug } = await params;
+  const lang = toLang(langParam);
+  return toMetadata(lang, `/arnaques/${slug}`, searchTexts[slug][lang]);
 }
 
 export default async function ScamPage({ params }: PageProps<"/[lang]/arnaques/[slug]">) {
@@ -63,9 +73,11 @@ export default async function ScamPage({ params }: PageProps<"/[lang]/arnaques/[
   const scam = getScam(lang, slug);
   if (!scam) notFound();
   const { infoScam } = contacts[lang];
+  const search = searchTexts[slug][lang];
 
   return (
     <div className="container page-main">
+      <StructuredData items={describeSheet(lang, scam, search)} />
       <Link href={toPath(lang, "/arnaques")} className="back-link no-print">
         <Icon name="arrow" />
         {text.back}
@@ -79,6 +91,7 @@ export default async function ScamPage({ params }: PageProps<"/[lang]/arnaques/[
             {text.lesson}
           </Link>
           <PrintButton label={text.print} isSecondary />
+          <SendToRelative lang={lang} scam={scam} />
         </div>
 
         <div className={styles.scene}>
@@ -110,10 +123,14 @@ export default async function ScamPage({ params }: PageProps<"/[lang]/arnaques/[
       </article>
 
       <div className="no-print">
+        <Questions title={text.questions} questions={search.questions} />
         <UrgentHelp lang={lang} />
         <section data-speech-skip>
           <h2>{text.sources}</h2>
           <SourceList ids={scam.sources} />
+          <p>
+            {text.updated} <time dateTime={CONTENT_DATE}>{formatDate(CONTENT_DATE, lang)}</time>.
+          </p>
         </section>
       </div>
     </div>

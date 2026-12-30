@@ -85,6 +85,15 @@ Un élève peut accepter que son cas serve d'exercice (`can_reuse`). Rien n'est 
 - **Une leçon complète, en quatre parties** : copier `content/full-lessons/faux-sms.ts`, puis l'ajouter dans `content/full-lessons/index.ts`. Chaque partie est une suite d'écrans à choisir : histoire pas à pas, cartes à ouvrir, pièges à toucher, arnaque ou normal, vrai ou faux, adresses à lire, situation à choix, gestes, phrases à dire. La quatrième partie reprend les questions habituelles. `npm test` vérifie que le français et l'anglais ont la même forme. Il vérifie aussi que chaque arnaque a sa leçon. La « lecture facile », plus courte, est dans `content/easy-lessons.ts`. Les sources de chaque leçon sont notées en haut de son fichier.
 - **Une arnaque entière** : partir de `content/fr/scams.ts`. Les types et `npm test` signalent ce qui manque ailleurs (leçon, lecture facile, compétence, quiz). Ne changez jamais l'identifiant d'une arnaque existante : les résultats enregistrés y sont liés.
 
+## Référencement (Google et assistants)
+
+- **Titres, descriptions et questions des fiches** : `content/search.ts`. La première phrase d'une réponse doit suffire seule, car elle peut être citée sans la suite.
+- **Pages visibles dans les moteurs** : `lib/public-pages.ts`. Une page absente de cette liste demande à ne pas être affichée. Le plan `sitemap.xml` se remplit tout seul.
+- **Date « mise à jour le »** : `CONTENT_DATE` dans `lib/site.ts`. À changer seulement après une vraie relecture.
+- `robots.txt` laisse entrer tous les moteurs et tous les assistants. `llms.txt` résume le site : Google dit ne pas s'en servir, et rien ne prouve encore que les autres le lisent.
+- Aucun réglage ne garantit une place dans les résultats. Les liens depuis d'autres sites comptent beaucoup.
+- Les étapes après la mise en ligne et les messages prêts à envoyer sont dans `docs/DIFFUSION.md`.
+
 ## Vérification des faits (30 décembre 2026)
 
 Pages officielles ouvertes et relues :
@@ -145,7 +154,7 @@ Non retrouvé en ligne : les plages 06 39 98 et 01 99 00 réservées à la ficti
 - En développement (`npm run dev`), le mode hors ligne et les notifications sont coupés. Pour les essayer : `npm run build`, puis `npm start`.
 - La CSP bloque la barre d'outils de Vercel sur les déploiements de préversion. C'est sans effet sur le site public.
 - Chrome peut afficher un avertissement « preloaded but not used ». Il vient du préchargement des pages par Next.js. Ce n'est pas une erreur.
-- Pour changer l'image de partage, remplacer `app/opengraph-image.png` (1200 × 630) et sa description.
+- Pour changer l'image de partage, remplacer `public/share-fr.png` et `public/share-en.png` (1200 × 630), puis leur description dans `lib/site.ts`.
 
 ## Évolutions possibles
 

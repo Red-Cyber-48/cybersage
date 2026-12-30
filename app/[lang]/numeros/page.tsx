@@ -4,11 +4,13 @@ import { SourceList } from "@/components/SourceList";
 import { contacts, cyber17Url, type ContactId } from "@/content/contacts";
 import { sources } from "@/content/sources";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 const texts = {
   fr: {
     title: "Les numéros utiles",
+    searchTitle: "Arnaque : les numéros utiles à appeler",
     description:
       "Les numéros à appeler en cas d’arnaque, avec leurs prix et leurs horaires : Info Escroqueries, blocage de carte, aide aux victimes.",
     lead: "Touchez un numéro pour appeler. Les prix et les horaires ont été vérifiés en décembre 2026.",
@@ -28,6 +30,7 @@ const texts = {
   },
   en: {
     title: "Useful numbers in France",
+    searchTitle: "Scams in France: the numbers to call",
     description:
       "Who to call about a scam in France, with prices and opening hours: scam helpline, card blocking, victim support.",
     lead: "Tap a number to call. These numbers work from France. Prices and opening hours were checked in December 2026.",
@@ -50,8 +53,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/numeros">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/numeros", texts[lang]);
 }
 
 export default async function NumbersPage({ params }: PageProps<"/[lang]/numeros">) {

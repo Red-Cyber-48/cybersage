@@ -4,6 +4,7 @@ import { AlertMark, DoMark, NeverMark } from "@/components/marks";
 import { SourceList } from "@/components/SourceList";
 import { sources, type SourceId } from "@/content/sources";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import { toPath } from "@/lib/navigation";
 import styles from "./page.module.css";
 
@@ -73,8 +74,8 @@ const allSourceIds = Object.keys(sources) as SourceId[];
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/a-propos">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/a-propos", texts[lang]);
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/a-propos">) {

@@ -33,10 +33,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     description: siteDescription[lang],
     manifest: `/${lang}/manifest.webmanifest`,
     appleWebApp: { capable: true, title: SITE_NAME },
-    openGraph: {
-      siteName: SITE_NAME,
-      locale: lang === "fr" ? "fr_FR" : "en_GB",
-      type: "website",
+    // Codes that prove to Google and Bing that the site is ours. See docs/HANDOFF.md.
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION,
+      other: process.env.BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+        : undefined,
     },
     // Phone numbers are already real links where they should be.
     // Without this, iPhones would also turn the fake numbers into links.

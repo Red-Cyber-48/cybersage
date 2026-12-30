@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SettingsMenu } from "@/components/SettingsMenu";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 
 const texts = {
   fr: { title: "Réglages", description: "L’affichage, votre compte, vos proches et ce qui vous concerne." },
@@ -10,7 +11,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/reglages">): Promise<Metadata> {
-  return texts[toLang((await params).lang)];
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/reglages", texts[lang]);
 }
 
 export default async function SettingsPage({ params }: PageProps<"/[lang]/reglages">) {

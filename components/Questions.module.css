@@ -1,0 +1,57 @@
+.question {
+  max-width: 44rem;
+  margin-bottom: 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+  /* Keeps the blue of the open question inside the rounded corners. */
+  overflow: hidden;
+}
+
+.question summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  min-height: 4rem;
+  padding: 0.8rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Safari draws its own triangle. */
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The outline is drawn inside, or the rounded corners would cut it. */
+.question summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.question summary:hover {
+  background: var(--sky);
+}
+
+.question h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.question summary:hover h3 {
+  text-decoration: underline;
+}
+
+.question p {
+  margin: 0;
+  padding: 0.3rem 1.1rem 1.2rem;
+}
+
+/* Points down when closed, up when open. */
+.chevron {
+  color: var(--link);
+  transform: rotate(90deg);
+}
+
+.question[open] .chevron {
+  transform: rotate(-90deg);
+}

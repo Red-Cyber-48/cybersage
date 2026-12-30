@@ -5,6 +5,7 @@ import { Quiz } from "@/components/Quiz";
 import { quizSituations } from "@/content/quiz";
 import { scams } from "@/content/scams";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import { toPath } from "@/lib/navigation";
 
 const texts = {
@@ -15,8 +16,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/entrainement/a-deux">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/entrainement/a-deux", texts[lang]);
 }
 
 export default async function DuoPage({ params }: PageProps<"/[lang]/entrainement/a-deux">) {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BackLink } from "@/components/BackLink";
 import { InstallButton } from "@/components/InstallButton";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 const texts = {
@@ -80,8 +81,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/installer">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/installer", texts[lang]);
 }
 
 export default async function InstallPage({ params }: PageProps<"/[lang]/installer">) {

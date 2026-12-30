@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { CardLinks } from "@/components/CardLinks";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import { footerLinks, toPath } from "@/lib/navigation";
 
 const texts = {
-  fr: { title: "Toutes les pages", description: "La liste de toutes les pages du site." },
-  en: { title: "All pages", description: "The list of all the pages of the site." },
+  fr: { title: "Toutes les pages", description: "Toutes les pages du site : fiches, numéros utiles, dictionnaire, histoires, réglages et accompagnement." },
+  en: { title: "All pages", description: "All the pages of the site: sheets, useful numbers, dictionary, stories, settings and help for families." },
 };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/plan">): Promise<Metadata> {
-  return texts[toLang((await params).lang)];
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/plan", texts[lang]);
 }
 
 export default async function AllPages({ params }: PageProps<"/[lang]/plan">) {

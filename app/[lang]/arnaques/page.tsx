@@ -5,18 +5,21 @@ import { Icon } from "@/components/icons";
 import { channels } from "@/content/channels";
 import { scams, scamSlugs } from "@/content/scams";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import { toPath } from "@/lib/navigation";
 import styles from "./page.module.css";
 
 const texts = {
   fr: {
     title: "Les fiches arnaques",
+    searchTitle: `Arnaques : ${scamSlugs.length} fiches pour les reconnaître`,
     description:
       `${scamSlugs.length} arnaques expliquées simplement, à lire ou à imprimer : faux conseiller bancaire, faux SMS, fausse amende, faux site de vente, faux placement, arnaque au CPF, et d’autres.`,
     lead: "Comment vous a-t-on contacté ? Choisissez la situation qui ressemble à la vôtre.",
   },
   en: {
     title: "The scam sheets",
+    searchTitle: `Scams: ${scamSlugs.length} sheets to recognise them`,
     description:
       `${scamSlugs.length} scams explained simply, to read or to print: fake bank adviser, fake texts, fake fine, fake online shop, fake investment, training account scam, and more.`,
     lead: "How were you contacted? Choose the situation that looks like yours.",
@@ -26,8 +29,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/arnaques">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/arnaques", texts[lang]);
 }
 
 export default async function ScamsPage({ params }: PageProps<"/[lang]/arnaques">) {

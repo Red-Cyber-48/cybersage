@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BackLink } from "@/components/BackLink";
 import { HabitsForm } from "@/components/HabitsForm";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 
 const texts = {
   fr: {
@@ -17,8 +18,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/mes-habitudes">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.lead };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/mes-habitudes", { ...texts[lang], description: texts[lang].lead });
 }
 
 export default async function HabitsPage({ params }: PageProps<"/[lang]/mes-habitudes">) {

@@ -1,0 +1,175 @@
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.5rem 2rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.figures strong {
+  display: block;
+  color: var(--link);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.content {
+  display: grid;
+  gap: 1.8rem 3rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content li {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.content h3,
+.workshop h3 {
+  margin: 0 0 0.3rem;
+}
+
+.content p,
+.workshop li p {
+  max-width: 34rem;
+  margin: 0;
+}
+
+.mark {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+
+.workshop {
+  margin-top: 3.5rem;
+  padding: clamp(1.2rem, 5vw, 2.4rem);
+  border: 2px solid var(--line);
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+}
+
+.workshop h2 {
+  margin-top: 0;
+}
+
+.workshop ol {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workshop li {
+  display: grid;
+  gap: 0.6rem 1.5rem;
+  justify-items: start;
+}
+
+/* Yellow, like the time stickers of a schedule. */
+.duration {
+  padding: 0.15rem 0.8rem;
+  border-radius: 1rem 1rem 1rem 0.2rem;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+@container (min-width: 50rem) {
+  .content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workshop li {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.printTitle {
+  display: none;
+}
+
+/* One A4 page to leave on a desk. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  .page {
+    font-size: 12pt;
+    line-height: 1.3;
+  }
+
+  .page > p:not(.printTitle) {
+    margin-bottom: 0;
+    font-size: 14pt;
+    line-height: 1.3;
+  }
+
+  .mark {
+    width: 10mm;
+    height: 10mm;
+  }
+
+  .printTitle {
+    display: block;
+    margin-bottom: 3mm;
+    font-size: 15pt;
+  }
+
+  .printTitle strong {
+    display: block;
+    font-size: 26pt;
+    line-height: 1.2;
+  }
+
+  .page h2 {
+    margin: 5mm 0 2mm;
+    font-size: 16pt;
+  }
+
+  .page h3 {
+    font-size: 13pt;
+  }
+
+  .figures {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 4mm;
+  }
+
+  .figures strong {
+    font-size: 24pt;
+  }
+
+  .content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4mm 8mm;
+    margin-top: 0;
+  }
+
+  .workshop {
+    margin-top: 5mm;
+    padding: 4mm 5mm;
+    break-inside: avoid;
+  }
+
+  .workshop h2 {
+    margin-top: 0;
+  }
+
+  .workshop ol {
+    gap: 2.5mm;
+    margin-top: 2mm;
+  }
+
+  .workshop li {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+
+}

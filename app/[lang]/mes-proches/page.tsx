@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BackLink } from "@/components/BackLink";
 import { PeopleList } from "@/components/PeopleList";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 
 const texts = {
   fr: { title: "Mes proches", description: "Voir qui suit vos progrès, appeler un proche, ou inviter quelqu’un." },
@@ -11,7 +12,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/mes-proches">): Promise<Metadata> {
-  return texts[toLang((await params).lang)];
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/mes-proches", texts[lang]);
 }
 
 export default async function PeoplePage({ params }: PageProps<"/[lang]/mes-proches">) {

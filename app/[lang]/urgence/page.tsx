@@ -4,11 +4,12 @@ import { AlertMark } from "@/components/marks";
 import { PrintButton } from "@/components/PrintButton";
 import { SourceList } from "@/components/SourceList";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 const texts = {
   fr: {
-    metaTitle: "Je me suis fait avoir : que faire ?",
+    searchTitle: "Je me suis fait arnaquer : que faire ?",
     description:
       "Les premiers secours après une arnaque : dites ce que l’escroc a obtenu, et suivez les étapes dans l’ordre, avec les numéros à appeler.",
     title: "Ce n’est pas votre faute. Voici quoi faire.",
@@ -22,7 +23,7 @@ const texts = {
     sources: "Sources de cette page",
   },
   en: {
-    metaTitle: "I’ve been scammed: what should I do?",
+    searchTitle: "I’ve been scammed: what should I do?",
     description:
       "First aid after a scam: say what the scammer got, then follow the steps in order, with the numbers to call in France.",
     title: "It is not your fault. Here is what to do.",
@@ -40,8 +41,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/urgence">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.metaTitle, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/urgence", texts[lang]);
 }
 
 export default async function EmergencyPage({ params }: PageProps<"/[lang]/urgence">) {

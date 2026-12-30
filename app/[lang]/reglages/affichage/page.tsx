@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BackLink } from "@/components/BackLink";
 import { DisplaySettings } from "@/components/DisplaySettings";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 
 const texts = {
   fr: { title: "Affichage", description: "Touchez ce qui vous convient. La page change tout de suite." },
@@ -11,7 +12,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/reglages/affichage">): Promise<Metadata> {
-  return texts[toLang((await params).lang)];
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/reglages/affichage", texts[lang]);
 }
 
 export default async function DisplayPage({ params }: PageProps<"/[lang]/reglages/affichage">) {

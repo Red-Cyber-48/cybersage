@@ -4,11 +4,13 @@ import { PrintButton } from "@/components/PrintButton";
 import { contacts } from "@/content/contacts";
 import { bankNeverAsks, reflexes } from "@/content/reflexes";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 const texts = {
   fr: {
     title: "La fiche à garder près du téléphone",
+    searchTitle: "Fiche anti-arnaque à imprimer",
     description:
       "Une feuille A4 à garder près du téléphone : les trois réflexes, ce qu’une banque ne demande jamais et les numéros utiles.",
     lead: "Une seule feuille, à imprimer. Complétez les lignes du bas à la main. Pas d’imprimante ? Demandez à un proche, ou recopiez les numéros.",
@@ -25,6 +27,7 @@ const texts = {
   },
   en: {
     title: "The sheet to keep by the phone",
+    searchTitle: "Anti-scam sheet to print",
     description:
       "One A4 page to keep by the phone: the three habits, what a bank never asks for and the useful numbers in France.",
     lead: "A single page to print. Fill in the lines at the bottom by hand. No printer? Ask someone close, or copy the numbers.",
@@ -42,8 +45,8 @@ const texts = {
 };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/fiche">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/fiche", texts[lang]);
 }
 
 export default async function PrintableSheetPage({ params }: PageProps<"/[lang]/fiche">) {

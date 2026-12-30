@@ -15,11 +15,13 @@
 - [x] Notifications, tâche quotidienne, tâche de maintien de la base
 - [x] Navigation comme dans une application : barre en bas du téléphone, cartes illustrées, réglages, compte et proches au même endroit
 - [x] Mode hors ligne et installation sur l'écran d'accueil
+- [x] Référencement : titres et descriptions, questions-réponses sur chaque fiche, plan du site, données structurées, image de partage par langue
+- [x] « Envoyer à un proche », et page « Faire connaître le site » avec un atelier d'une heure
 
 ## Vérifié en local
 
 - [x] `npm run build`, `npm run lint`, `npm run typecheck`, `npm test`, `npm audit --omit=dev`
-- [x] 137 pages : aucune erreur axe dans les trois thèmes, aucun lien interne cassé, aucun débordement de 320 à 1280 px
+- [x] 139 pages : aucune erreur axe dans les trois thèmes, aucun lien interne cassé, aucun débordement de 320 à 1280 px
 - [x] Parcours complet avec une vraie base Supabase locale : inscription, carte, leçon, doute avec photo, réponse, invitation, retrait d'un proche
 - [x] Clavier, impression, hors ligne, stockage bloqué, appareil sans voix
 
@@ -32,5 +34,6 @@
 - [ ] Rendre le dépôt public (licence « tous droits réservés » dans `LICENSE`)
 - [ ] Importer le dépôt dans Vercel, puis ouvrir les comptes (voir `HANDOFF.md`)
 - [ ] Remplacer l'adresse de contact inventée avant d'ouvrir les comptes (voir `HANDOFF.md`)
+- [ ] Déclarer le site à Google et à Bing, puis écrire à trois ou quatre lieux (voir `DIFFUSION.md`)
 - [ ] Ajouter l'adresse du site dans le README et dans « About »
 - [ ] Vérifier qu'un nouveau push redéploie le site

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { CardLinks, type CardLink } from "@/components/CardLinks";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import { toPath } from "@/lib/navigation";
 
 const texts = {
   fr: {
     title: "Exercices",
+    searchTitle: "Exercices pour repérer les arnaques",
     description: "Trois exercices sans limite de temps : dix situations, un téléphone d’essai, et une partie à deux.",
     lead: "Choisissez un exercice. Prenez tout votre temps.",
     exercises: [
@@ -16,6 +18,7 @@ const texts = {
   },
   en: {
     title: "Exercises",
+    searchTitle: "Exercises to spot scams",
     description: "Three exercises without a time limit: ten situations, a practice phone, and a game for two.",
     lead: "Choose an exercise. Take all the time you need.",
     exercises: [
@@ -29,8 +32,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/entrainement">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/entrainement", texts[lang]);
 }
 
 export default async function TrainingPage({ params }: PageProps<"/[lang]/entrainement">) {

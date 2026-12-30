@@ -75,6 +75,7 @@ export const footerLinks: { title: Translated<string>; links: NavigationLink[] }
     title: { fr: "Accompagner quelqu’un", en: "Helping someone" },
     links: [
       { href: "/accompagner", label: { fr: "Proches et établissements", en: "Families and organisations" }, icon: "heart" },
+      { href: "/presentation", label: { fr: "Faire connaître le site", en: "Tell others about it" }, icon: "share" },
       { href: "/suivi", label: { fr: "Mon espace de suivi", en: "My follow-up space" }, icon: "people" },
       { href: "/connexion", label: { fr: "Se connecter", en: "Sign in" }, icon: "lock" },
     ],

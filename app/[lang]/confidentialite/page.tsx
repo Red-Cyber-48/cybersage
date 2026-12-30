@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import { toPath } from "@/lib/navigation";
 import { CONTACT_EMAIL } from "@/lib/site";
 
@@ -148,8 +149,8 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/confidentialite">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/confidentialite", texts[lang]);
 }
 
 export default async function PrivacyPage({ params }: PageProps<"/[lang]/confidentialite">) {

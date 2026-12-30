@@ -94,9 +94,14 @@
   color: inherit;
 }
 
-.help {
-  max-width: 40rem;
+.others {
+  display: grid;
+  gap: 3rem;
   margin-top: 4rem;
+}
+
+.others h2 {
+  margin-top: 0;
 }
 
 @container (min-width: 50rem) {
@@ -104,6 +109,11 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 4rem;
     align-items: center;
+  }
+
+  .others {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
   }
 
   /* The doubt comes first and takes more room: it is the urgent need. */

@@ -4,6 +4,7 @@ import { Icon } from "@/components/icons";
 import { PhoneSimulator } from "@/components/PhoneSimulator";
 import { phoneEvents } from "@/content/simulator";
 import { toLang } from "@/lib/i18n";
+import { toMetadata } from "@/lib/metadata";
 import { toPath } from "@/lib/navigation";
 
 const texts = {
@@ -14,8 +15,8 @@ const texts = {
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/entrainement/telephone">): Promise<Metadata> {
-  const text = texts[toLang((await params).lang)];
-  return { title: text.title, description: text.description };
+  const lang = toLang((await params).lang);
+  return toMetadata(lang, "/entrainement/telephone", texts[lang]);
 }
 
 export default async function PracticePhonePage({ params }: PageProps<"/[lang]/entrainement/telephone">) {
