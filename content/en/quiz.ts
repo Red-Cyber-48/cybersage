@@ -394,4 +394,24 @@ export const quizSituations: QuizSituation[] = [
     explanation: "This code would open your WhatsApp to a scammer. Françoise’s account is probably stolen already: call her.",
     scamSlug: "vol-de-compte-whatsapp",
   },
+  {
+    id: 23,
+    message: {
+      kind: "call",
+      isVideo: true,
+      caller: "06 39 98 71 35",
+      turns: [
+        { speaker: "caller", text: "Dad, it’s Julie! [[1:I am calling from another phone.]]" },
+        { speaker: "you", text: "I can’t see you well, the picture is jumping." },
+        { speaker: "caller", text: "Never mind. [[2:Send me €700 now]], I will explain tonight." },
+      ],
+    },
+    isScam: true,
+    clues: [
+      "A number you do not know, with a ready-made excuse.",
+      "Money right now, and the explanation later.",
+    ],
+    explanation: "A face and a voice can be copied by a computer. Hang up, and call Julie on her usual number.",
+    scamSlug: "voix-et-videos-truquees",
+  },
 ];

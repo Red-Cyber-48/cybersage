@@ -302,6 +302,68 @@ export const lessonQuestions: Record<string, LessonQuestion[]> = {
       explanation: "Même avec le code reçu par SMS, l’escroc ne peut alors pas prendre votre compte sur son téléphone.",
     },
   ],
+  "voix-et-videos-truquees": [
+    {
+      question: "Votre petit-fils vous appelle en vidéo, d’un numéro inconnu. Il veut 500 €. Que faites-vous ?",
+      choices: [
+        { text: "J’envoie l’argent, je vois bien que c’est lui", isCorrect: false },
+        { text: "Je raccroche et je l’appelle sur son numéro habituel", isCorrect: true },
+        { text: "Je lui demande de bouger la tête", isCorrect: false },
+      ],
+      explanation: "Un visage peut être copié, même quand il bouge. Son numéro habituel, lui, vous mène à la vraie personne.",
+    },
+    {
+      question: "Quel détail doit vous alerter le plus ?",
+      message: {
+        kind: "screen",
+        look: "page",
+        address: "revenus-faciles…",
+        title: "Une actrice connue raconte tout",
+        lines: ["En vidéo : « J’ai placé 250 €. Aujourd’hui, je gagne 4 000 € par mois, sans risque. »"],
+      },
+      choices: [
+        { text: "Un gros gain, sans risque", isCorrect: true },
+        { text: "C’est une vidéo", isCorrect: false },
+        { text: "Elle est connue", isCorrect: false },
+      ],
+      explanation: "Un gros gain sans risque n’existe pas. L’image et la voix de cette actrice peuvent être fausses.",
+    },
+    {
+      question: "La vidéo est parfaite, sans aucun défaut. Est-elle vraie ?",
+      choices: [
+        { text: "Oui, un trucage se voit toujours", isCorrect: false },
+        { text: "Pas forcément, il faut vérifier autrement", isCorrect: true },
+      ],
+      explanation: "Les trucages sont de plus en plus réussis. Cherchez qui a publié la vidéo, et ce que l’on vous demande.",
+    },
+    {
+      question: "On menace de publier une fausse vidéo de vous si vous ne payez pas. Que faites-vous ?",
+      choices: [
+        { text: "Je paie une seule fois", isCorrect: false },
+        { text: "J’explique que la vidéo est fausse", isCorrect: false },
+        { text: "Je ne réponds pas, je garde les messages et j’en parle", isCorrect: true },
+      ],
+      explanation: "Payer ou répondre encourage l’escroc. Avec les messages, vous pouvez porter plainte.",
+    },
+    {
+      question: "Quel est le meilleur mot de passe familial ?",
+      choices: [
+        { text: "Le prénom de la petite dernière", isCorrect: false },
+        { text: "Un mot drôle, connu seulement de la famille", isCorrect: true },
+        { text: "La date de naissance de papi", isCorrect: false },
+      ],
+      explanation: "Les prénoms et les dates se trouvent sur internet. Un mot inattendu, dit de vive voix, reste entre vous.",
+    },
+    {
+      question: "Une fausse photo de vous est sur un réseau social. Par quoi commencez-vous ?",
+      choices: [
+        { text: "Je garde une preuve, puis je la signale au site", isCorrect: true },
+        { text: "Je me fâche dans les commentaires", isCorrect: false },
+        { text: "Je ferme mon compte, sans rien garder", isCorrect: false },
+      ],
+      explanation: "Prenez l’écran en photo et notez l’adresse de la page. Ensuite, le bouton « Signaler » demande son retrait.",
+    },
+  ],
   "fausse-amende": [
     {
       question: "Que faites-vous de ce SMS ?",

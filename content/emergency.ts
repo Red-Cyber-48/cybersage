@@ -3,7 +3,7 @@ import type { ContactId } from "./contacts.ts";
 import type { SourceId } from "./sources.ts";
 
 /** What the person has given to the scammer. It decides which steps are shown. */
-export type LossId = "card" | "transfer" | "password" | "remote" | "handed" | "identity" | "account";
+export type LossId = "card" | "transfer" | "password" | "remote" | "handed" | "identity" | "account" | "image";
 
 export const losses: { id: LossId; label: Translated<string> }[] = [
   {
@@ -23,6 +23,13 @@ export const losses: { id: LossId; label: Translated<string> }[] = [
   {
     id: "account",
     label: { fr: "Un code WhatsApp, ou mon compte WhatsApp", en: "A WhatsApp code, or my WhatsApp account" },
+  },
+  {
+    id: "image",
+    label: {
+      fr: "Une photo ou une vidéo de moi, vraie ou fausse, et on me menace",
+      en: "A photo or a video of me, real or fake, and I am being threatened",
+    },
   },
   {
     id: "identity",
@@ -50,6 +57,24 @@ export const emergencySteps: EmergencyStep[] = [
       fr: ["Raccrochez. Ne répondez plus, même si on insiste ou si on vous menace."],
       en: ["Hang up. Do not reply any more, even if they insist or threaten you."],
     },
+  },
+  {
+    id: "image",
+    for: ["image"],
+    title: { fr: "Ne payez pas le chantage", en: "Do not pay the blackmailer" },
+    text: {
+      fr: [
+        "Payer n’arrête pas les menaces. Vous n’avez rien à vous reprocher, que l’image soit vraie ou fausse.",
+        "Prenez l’écran en photo : les messages, le nom du compte, l’adresse de la page.",
+        "L’image est en ligne ? Demandez son retrait avec le bouton « Signaler » du site. Signalez-la aussi à la police, sur Pharos.",
+      ],
+      en: [
+        "Paying does not stop the threats. You have done nothing wrong, whether the picture is real or fake.",
+        "Take photos of the screen: the messages, the account name, the address of the page.",
+        "Is the picture online? Ask for its removal with the “Report” button of the website. In France, also report it to the police on Pharos.",
+      ],
+    },
+    links: ["pharos"],
   },
   {
     id: "unplug",

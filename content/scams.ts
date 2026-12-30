@@ -16,6 +16,7 @@ export const scamIcons: Record<string, IconName> = {
   "faux-proche": "people",
   "faux-sms": "sms",
   "vol-de-compte-whatsapp": "lock",
+  "voix-et-videos-truquees": "camera",
   "fausse-amende": "car",
   "faux-mail": "email",
   "faux-depannage": "internet",

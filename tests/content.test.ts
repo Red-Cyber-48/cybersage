@@ -93,6 +93,16 @@ test("practice phone: enough events for two different days, each with a safe cho
   }
 });
 
+test("practice phone: the events follow the clock", () => {
+  for (const lang of languages) {
+    const minutes = phoneEvents[lang].map((event) => {
+      const [hours, rest] = event.time.split(/\D+/).map(Number);
+      return hours * 60 + rest;
+    });
+    assert.deepEqual(minutes, minutes.toSorted((a, b) => a - b), lang);
+  }
+});
+
 test("quiz: enough situations for two different games, and every clue is marked", () => {
   for (const lang of languages) {
     const scamCount = quizSituations[lang].filter((situation) => situation.isScam).length;

@@ -126,6 +126,10 @@ Pages officielles ouvertes et relues :
 | Faux acheteur qui envoie un lien pour « recevoir » l'argent | service-public.gouv.fr, A19102 |
 | Vol de compte WhatsApp : faux vote, appareils connectés, contacts à prévenir | cybermalveillance.gouv.fr, faux votes sur WhatsApp et piratage de compte |
 | Reprendre un compte WhatsApp : code par SMS, attente de sept jours, vérification en deux étapes | faq.whatsapp.com, compte compromis |
+| Voix, photos et vidéos truquées : signes, limites, protection de son image, preuves, plainte, article 226-8 du code pénal | cnil.fr, hypertrucage-deepfake (3 février 2026) |
+| Chantage : ne pas payer, ne pas répondre, garder les preuves, en parler, plainte à la CNIL si le site ne répond pas en un mois | cnil.fr, chantage à la webcam |
+| Demander le retrait d'une page, signaler sur Pharos | service-public.gouv.fr, F31979 |
+| Le 3018 est réservé aux jeunes : il n'est pas cité dans la leçon | service-public.gouv.fr, F32239 |
 | Copie de papiers donnée à un escroc : main courante, puis plainte si le nom est utilisé | justice.fr, usurpation-identite |
 | Arnaque aux sentiments : prétextes, chantage, preuves, plainte en ligne avec THESEE | service-public.gouv.fr, F34124 |
 
@@ -137,6 +141,7 @@ Confirmés seulement par un moteur de recherche, car ces sites refusent les lect
 - les vérifications avant un achat : nom du site avec le mot « arnaque », mentions légales, cadenas qui ne prouve rien (economie.gouv.fr) ;
 - la marche à suivre après l'installation d'une application douteuse ou une prise en main à distance (cybermalveillance.gouv.fr) ;
 - le faux enfant qui a « changé de numéro » (cybermalveillance.gouv.fr) et le mot de passe familial contre les voix imitées (economie.gouv.fr) ;
+- la fiche « Deepfakes » et la fiche « sextorsion » (economie.gouv.fr) : elles confirment la leçon sur les voix et vidéos truquées, déjà vérifiée sur cnil.fr ;
 - annuler une formation CPF, changer son mot de passe et signaler depuis son compte (economie.gouv.fr et ministère du Travail) ;
 - faire passer l'argent d'un autre est interdit, même pour rendre service (economie.gouv.fr et abe-infoservice.fr) ;
 - la page « faux votes » de cybermalveillance.gouv.fr et celle du centre d'aide WhatsApp. Vérifier aussi, sur un vrai téléphone Android et un iPhone, les mots « Appareils connectés » et « Vérification en deux étapes » ;

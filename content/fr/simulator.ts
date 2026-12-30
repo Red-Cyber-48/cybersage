@@ -170,6 +170,23 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "code",
+    time: "17 h 45",
+    isScam: true,
+    context: "Il y a une minute, vous avez reçu un code WhatsApp par SMS, sans l’avoir demandé.",
+    message: {
+      kind: "sms",
+      app: "whatsapp",
+      sender: "Jean-Paul",
+      lines: ["Salut ! Je me suis trompé de numéro, un code WhatsApp est arrivé chez toi. Tu me le donnes ?"],
+    },
+    choices: [
+      { text: "Lui donner le code, il en a besoin", isSafe: false, result: "Ce code ouvre votre compte à vous. L’escroc écrirait ensuite à tous vos contacts." },
+      { text: "Appeler Jean-Paul", isSafe: true, result: "Bien vu. Il n’a rien écrit : son compte est volé. Votre appel vous protège tous les deux." },
+      { text: "Répondre « C’est vraiment toi ? »", isSafe: false, result: "L’escroc dira toujours oui. Seule sa voix peut vous répondre." },
+    ],
+  },
+  {
     id: "neighbour",
     time: "18 h 10",
     isScam: false,
@@ -189,6 +206,25 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "video",
+    time: "18 h 40",
+    isScam: true,
+    message: {
+      kind: "call",
+      isVideo: true,
+      caller: "06 39 98 44 02",
+      turns: [
+        { speaker: "caller", text: "Coucou, c’est Nadia, ta nièce ! Je suis coincée à la gare, sans ma carte." },
+        { speaker: "caller", text: "Tu peux m’envoyer 300 € ? Je te rembourse demain." },
+      ],
+    },
+    choices: [
+      { text: "Envoyer 300 €, je vois bien son visage", isSafe: false, result: "Un visage et une voix peuvent être copiés par ordinateur. L’argent irait chez un escroc." },
+      { text: "Lui demander si c’est vraiment elle", isSafe: false, result: "L’escroc dira oui. Une image ne se vérifie pas en lui posant la question." },
+      { text: "Raccrocher, et appeler Nadia sur son numéro", isSafe: true, result: "Parfait. Nadia est chez elle. Quelqu’un a copié son visage à partir de ses vidéos en ligne." },
+    ],
+  },
+  {
     id: "investment",
     time: "19 h 05",
     isScam: true,
@@ -201,23 +237,6 @@ export const phoneEvents: PhoneEvent[] = [
       { text: "Essayer avec 250 €, pour voir", isSafe: false, result: "L’argent serait perdu. Et si vous « gagnez » au début, c’est pour vous faire placer plus." },
       { text: "Demander comment cela marche", isSafe: false, result: "Un « conseiller » très aimable va vous écrire tous les jours. C’est ainsi que l’arnaque commence." },
       { text: "Quitter le groupe et le bloquer", isSafe: true, result: "Très bien. Un gain garanti, cela n’existe pas." },
-    ],
-  },
-  {
-    id: "code",
-    time: "17 h 20",
-    isScam: true,
-    context: "Il y a une minute, vous avez reçu un code WhatsApp par SMS, sans l’avoir demandé.",
-    message: {
-      kind: "sms",
-      app: "whatsapp",
-      sender: "Jean-Paul",
-      lines: ["Salut ! Je me suis trompé de numéro, un code WhatsApp est arrivé chez toi. Tu me le donnes ?"],
-    },
-    choices: [
-      { text: "Lui donner le code, il en a besoin", isSafe: false, result: "Ce code ouvre votre compte à vous. L’escroc écrirait ensuite à tous vos contacts." },
-      { text: "Appeler Jean-Paul", isSafe: true, result: "Bien vu. Il n’a rien écrit : son compte est volé. Votre appel vous protège tous les deux." },
-      { text: "Répondre « C’est vraiment toi ? »", isSafe: false, result: "L’escroc dira toujours oui. Seule sa voix peut vous répondre." },
     ],
   },
 ];

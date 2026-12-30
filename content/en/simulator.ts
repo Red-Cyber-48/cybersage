@@ -170,6 +170,23 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "code",
+    time: "17:45",
+    isScam: true,
+    context: "A minute ago, you received a WhatsApp code by text that you had not asked for.",
+    message: {
+      kind: "sms",
+      app: "whatsapp",
+      sender: "Jean-Paul",
+      lines: ["Hi! I typed the wrong number, a WhatsApp code was sent to you. Can you give it to me?"],
+    },
+    choices: [
+      { text: "Give him the code, he needs it", isSafe: false, result: "This code opens your own account. The scammer would then write to all your contacts." },
+      { text: "Call Jean-Paul", isSafe: true, result: "Well spotted. He wrote nothing: his account is stolen. Your call protects you both." },
+      { text: "Reply “Is it really you?”", isSafe: false, result: "The scammer will always say yes. Only his voice can answer you." },
+    ],
+  },
+  {
     id: "neighbour",
     time: "18:10",
     isScam: false,
@@ -189,6 +206,25 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "video",
+    time: "18:40",
+    isScam: true,
+    message: {
+      kind: "call",
+      isVideo: true,
+      caller: "06 39 98 44 02",
+      turns: [
+        { speaker: "caller", text: "Hello, it’s Nadia, your niece! I am stuck at the station, without my card." },
+        { speaker: "caller", text: "Can you send me €300? I will pay you back tomorrow." },
+      ],
+    },
+    choices: [
+      { text: "Send €300, I can see her face", isSafe: false, result: "A face and a voice can be copied by a computer. The money would go to a scammer." },
+      { text: "Ask her if it is really her", isSafe: false, result: "The scammer will say yes. You cannot check a picture by asking it." },
+      { text: "Hang up, and call Nadia on her number", isSafe: true, result: "Perfect. Nadia is at home. Someone copied her face from her online videos." },
+    ],
+  },
+  {
     id: "investment",
     time: "19:05",
     isScam: true,
@@ -201,23 +237,6 @@ export const phoneEvents: PhoneEvent[] = [
       { text: "Try with €250, just to see", isSafe: false, result: "The money would be lost. And if you “win” at first, it is to make you invest more." },
       { text: "Ask how it works", isSafe: false, result: "A very friendly “adviser” will write to you every day. That is how the scam begins." },
       { text: "Leave the group and block it", isSafe: true, result: "Very good. A guaranteed gain does not exist." },
-    ],
-  },
-  {
-    id: "code",
-    time: "17:20",
-    isScam: true,
-    context: "A minute ago, you received a WhatsApp code by text that you had not asked for.",
-    message: {
-      kind: "sms",
-      app: "whatsapp",
-      sender: "Jean-Paul",
-      lines: ["Hi! I typed the wrong number, a WhatsApp code was sent to you. Can you give it to me?"],
-    },
-    choices: [
-      { text: "Give him the code, he needs it", isSafe: false, result: "This code opens your own account. The scammer would then write to all your contacts." },
-      { text: "Call Jean-Paul", isSafe: true, result: "Well spotted. He wrote nothing: his account is stolen. Your call protects you both." },
-      { text: "Reply “Is it really you?”", isSafe: false, result: "The scammer will always say yes. Only his voice can answer you." },
     ],
   },
 ];

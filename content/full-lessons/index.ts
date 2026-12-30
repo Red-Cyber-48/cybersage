@@ -11,6 +11,7 @@ import { fakeInvestment } from "./faux-placement.ts";
 import { fakeRelative } from "./faux-proche.ts";
 import { fakeShop } from "./faux-site-de-vente.ts";
 import { fakeText } from "./faux-sms.ts";
+import { fakedVideos } from "./voix-et-videos-truquees.ts";
 import { stolenAccount } from "./vol-de-compte-whatsapp.ts";
 
 /** One full lesson per scam. The keys are the slugs of content/fr/scams.ts. */
@@ -20,6 +21,7 @@ export const fullLessons: Record<string, Translated<FullLesson>> = {
   "faux-proche": fakeRelative,
   "faux-sms": fakeText,
   "vol-de-compte-whatsapp": stolenAccount,
+  "voix-et-videos-truquees": fakedVideos,
   "fausse-amende": fakeFine,
   "faux-mail": fakeEmail,
   "faux-depannage": fakeRepair,

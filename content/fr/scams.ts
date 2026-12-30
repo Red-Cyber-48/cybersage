@@ -202,6 +202,45 @@ export const scams: Scam[] = [
     sources: ["fakeVote", "stolenAccount", "whatsappRecovery"],
   },
   {
+    slug: "voix-et-videos-truquees",
+    title: "Les fausses voix et fausses vidéos (IA)",
+    channel: "internet",
+    summary: "Un visage ou une voix que vous connaissez, mais fabriqués par ordinateur, pour prendre votre argent ou vous faire peur.",
+    story: [
+      "Aujourd’hui, l’intelligence artificielle (IA) sait copier une voix ou un visage. Quelques photos, une vidéo ou un court enregistrement trouvés sur internet peuvent suffire.",
+      "Un escroc peut alors vous appeler avec la voix de votre petite-fille. Il peut aussi faire parler une célébrité, pour vous vendre un placement ou un remède.",
+      "On peut aussi fabriquer une fausse photo ou une fausse vidéo de vous, puis vous menacer de la montrer à vos proches. C’est du chantage. La victime n’a rien à se reprocher.",
+    ],
+    example: {
+      kind: "call",
+      isVideo: true,
+      caller: "06 39 98 27 64",
+      turns: [
+        { speaker: "caller", text: "Mamie, on m’a volé mon sac. Il me faut 900 € pour rentrer !" },
+        { speaker: "you", text: "Emma ? L’image est bizarre..." },
+        { speaker: "caller", text: "C’est le réseau. Fais vite !" },
+      ],
+    },
+    warningSigns: [
+      "On vous demande de l’argent, un code ou un secret.",
+      "L’appel ou le message vient d’un numéro inconnu.",
+      "Une personne célèbre vous promet un gain ou une guérison.",
+      "La bouche ne suit pas les mots, l’image est floue, les yeux sont étranges. Mais un bon trucage n’a aucun défaut visible.",
+    ],
+    neverDo: [
+      "Envoyer de l’argent parce que vous avez reconnu une voix ou un visage.",
+      "Payer une personne qui menace de montrer une image de vous.",
+      "Partager une vidéo choquante sans savoir qui l’a publiée.",
+    ],
+    doInstead: [
+      "Raccrochez, puis appelez votre proche sur son numéro habituel.",
+      "Choisissez un mot de passe en famille, et demandez-le en cas de doute.",
+      "On vous fait chanter ? Ne répondez plus, gardez les preuves, parlez-en à quelqu’un et portez plainte.",
+      "Une fausse image de vous est en ligne ? Demandez son retrait au site, avec le bouton « Signaler ».",
+    ],
+    sources: ["deepfakes", "voiceCloning", "blackmail", "illegalContent", "pharos"],
+  },
+  {
     slug: "fausse-amende",
     title: "La fausse amende",
     channel: "sms",

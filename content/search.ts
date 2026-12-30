@@ -255,6 +255,52 @@ export const searchTexts: Record<string, Translated<SearchText>> = {
       ],
     },
   },
+  "voix-et-videos-truquees": {
+    fr: {
+      title: "Deepfake : fausse voix, fausse vidéo, arnaque à l’IA",
+      description:
+        "Voix copiée, faux appel vidéo d’un proche, célébrité truquée, chantage à la fausse photo : comment vérifier, réagir et faire retirer une image.",
+      questions: [
+        {
+          question: "Comment reconnaître un deepfake ?",
+          answer:
+            "Des yeux étranges, une bouche mal synchronisée ou une image floue peuvent alerter. Mais un bon trucage n’a pas de défaut visible. Le plus sûr est de vérifier autrement : appelez la personne sur son numéro habituel.",
+        },
+        {
+          question: "On me menace de publier une fausse photo ou une fausse vidéo de moi : que faire ?",
+          answer:
+            "Ne payez pas et ne répondez plus. Gardez les messages et des photos de l’écran, parlez-en à une personne de confiance, puis portez plainte à la police ou à la gendarmerie. Vous n’avez rien à vous reprocher.",
+        },
+        {
+          question: "Comment faire retirer une fausse image de moi sur internet ?",
+          answer:
+            "Prenez l’écran en photo et notez l’adresse de la page. Utilisez le bouton « Signaler » du site, puis signalez le contenu sur internet-signalement.gouv.fr. Sans réponse du site après un mois, adressez une plainte à la CNIL.",
+        },
+      ],
+    },
+    en: {
+      title: "Deepfake: faked voice, faked video, AI scam",
+      description:
+        "Copied voice, fake video call from a relative, faked celebrity, blackmail with a fake photo: how to check, react and have a picture removed.",
+      questions: [
+        {
+          question: "How can I recognise a deepfake?",
+          answer:
+            "Strange eyes, a mouth out of step or a blurred picture can be signs. But a good fake has no visible flaw. The safest way is to check differently: call the person on their usual number.",
+        },
+        {
+          question: "Someone threatens to post a fake photo or video of me: what should I do?",
+          answer:
+            "Do not pay, and stop replying. Keep the messages and photos of the screen, talk to someone you trust, then report it to the police. You have done nothing wrong.",
+        },
+        {
+          question: "How do I have a fake picture of me removed from the internet?",
+          answer:
+            "Take a photo of the screen and note the address of the page. Use the “Report” button of the website, then, in France, report it on internet-signalement.gouv.fr. If the website has not replied after a month, send a complaint to the CNIL.",
+        },
+      ],
+    },
+  },
   "fausse-amende": {
     fr: {
       title: "SMS d’amende impayée : vrai ou faux ?",

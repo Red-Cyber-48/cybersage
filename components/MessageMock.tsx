@@ -27,6 +27,7 @@ const texts = {
       chat: "Message WhatsApp",
       email: "E-mail reçu",
       call: "Appel téléphonique",
+      video: "Appel vidéo",
       alarm: "Message à l’écran",
       page: "Page internet",
       letter: "Courrier reçu",
@@ -38,6 +39,7 @@ const texts = {
     subject: "Objet",
     you: "Vous",
     caller: "Au téléphone",
+    onScreen: "À l’écran",
     invented: "Exemple inventé",
   },
   en: {
@@ -46,6 +48,7 @@ const texts = {
       chat: "WhatsApp message",
       email: "E-mail received",
       call: "Phone call",
+      video: "Video call",
       alarm: "Message on the screen",
       page: "Web page",
       letter: "Letter received",
@@ -57,6 +60,7 @@ const texts = {
     subject: "Subject",
     you: "You",
     caller: "On the phone",
+    onScreen: "On the screen",
     invented: "Invented example",
   },
 };
@@ -68,6 +72,7 @@ const kindIcons: Record<MessageKind, IconName> = {
   chat: "sms",
   email: "email",
   call: "phone",
+  video: "camera",
   alarm: "internet",
   page: "internet",
   letter: "email",
@@ -143,14 +148,26 @@ function Email({ lang, message, showClues }: PartProps<EmailMessage>) {
   );
 }
 
+/** The picture of a video call: a plain outline, never the face of a real person. */
+export function FakeVideo() {
+  return (
+    <svg viewBox="0 0 160 90" className={styles.video} aria-hidden="true" focusable="false">
+      <circle cx="80" cy="36" r="17" fill="currentColor" />
+      <path d="M44 90c0-20 16-31 36-31s36 11 36 31z" fill="currentColor" />
+    </svg>
+  );
+}
+
 function Call({ lang, message, showClues }: PartProps<CallMessage>) {
+  const callerLabel = message.isVideo ? texts[lang].onScreen : texts[lang].caller;
   return (
     <div className={styles.body}>
       <p className={styles.sender}>{message.caller}</p>
+      {message.isVideo && <FakeVideo />}
       <ol className={styles.dialogue}>
         {message.turns.map((turn) => (
           <li key={turn.text} className={styles[turn.speaker]}>
-            <span className={styles.speaker}>{turn.speaker === "you" ? texts[lang].you : texts[lang].caller}</span>
+            <span className={styles.speaker}>{turn.speaker === "you" ? texts[lang].you : callerLabel}</span>
             <span>
               <Marked lang={lang} text={turn.text} showClues={showClues} />
             </span>
@@ -257,6 +274,7 @@ export function MessageFrame({ lang, kind, children }: MessageFrameProps) {
 function getKind(message: Message): MessageKind {
   if (message.kind === "screen") return message.look;
   if (message.kind === "sms" && message.app) return "chat";
+  if (message.kind === "call" && message.isVideo) return "video";
   return message.kind;
 }
 

@@ -30,6 +30,26 @@ export const sources = {
     publisher: "Ministère de l’Économie",
     url: "https://www.economie.gouv.fr/particuliers/numerique-et-cybersecurite/deepfakes-hypertrucage-et-arnaques-lintelligence-artificielle-comment-les-reperer-et-vous-en-proteger",
   },
+  deepfakes: {
+    label: "Hypertrucage (deepfake) : se protéger et signaler",
+    publisher: "CNIL",
+    url: "https://www.cnil.fr/fr/hypertrucage-deepfake",
+  },
+  blackmail: {
+    label: "Réagir en cas de chantage à la webcam",
+    publisher: "CNIL",
+    url: "https://www.cnil.fr/fr/reagir-en-cas-de-chantage-la-webcam",
+  },
+  illegalContent: {
+    label: "Signaler un contenu illégal sur internet",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31979",
+  },
+  pharos: {
+    label: "Pharos, pour signaler un contenu illégal à la police",
+    publisher: "Ministère de l’Intérieur",
+    url: "https://www.internet-signalement.gouv.fr",
+  },
   fakeChild: {
     label: "Le faux message « Coucou maman, coucou papa »",
     publisher: "Cybermalveillance.gouv.fr",

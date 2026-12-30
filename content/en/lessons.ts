@@ -302,6 +302,68 @@ export const lessonQuestions: Record<string, LessonQuestion[]> = {
       explanation: "Even with the code received by text, the scammer then cannot take your account on their phone.",
     },
   ],
+  "voix-et-videos-truquees": [
+    {
+      question: "Your grandson video calls you from an unknown number. He wants €500. What do you do?",
+      choices: [
+        { text: "I send the money, I can see that it is him", isCorrect: false },
+        { text: "I hang up and I call him on his usual number", isCorrect: true },
+        { text: "I ask him to move his head", isCorrect: false },
+      ],
+      explanation: "A face can be copied, even when it moves. His usual number leads you to the real person.",
+    },
+    {
+      question: "Which detail should worry you the most?",
+      message: {
+        kind: "screen",
+        look: "page",
+        address: "easy-income…",
+        title: "A famous actress tells all",
+        lines: ["On video: “I invested €250. Today I earn €4,000 a month, with no risk.”"],
+      },
+      choices: [
+        { text: "A large gain, with no risk", isCorrect: true },
+        { text: "It is a video", isCorrect: false },
+        { text: "She is famous", isCorrect: false },
+      ],
+      explanation: "A large gain with no risk does not exist. The face and the voice of this actress may be fake.",
+    },
+    {
+      question: "The video is perfect, without any flaw. Is it real?",
+      choices: [
+        { text: "Yes, you can always see a fake", isCorrect: false },
+        { text: "Not necessarily, I must check another way", isCorrect: true },
+      ],
+      explanation: "Fakes are getting better and better. Look for who posted the video, and what they want from you.",
+    },
+    {
+      question: "Someone threatens to post a fake video of you if you do not pay. What do you do?",
+      choices: [
+        { text: "I pay just once", isCorrect: false },
+        { text: "I explain that the video is fake", isCorrect: false },
+        { text: "I do not reply, I keep the messages and I talk about it", isCorrect: true },
+      ],
+      explanation: "Paying or replying encourages the scammer. With the messages, you can report it to the police.",
+    },
+    {
+      question: "Which is the best family password?",
+      choices: [
+        { text: "The first name of the youngest child", isCorrect: false },
+        { text: "A funny word that only the family knows", isCorrect: true },
+        { text: "Grandpa’s date of birth", isCorrect: false },
+      ],
+      explanation: "Names and dates can be found on the internet. An unexpected word, said face to face, stays between you.",
+    },
+    {
+      question: "A fake photo of you is on a social network. Where do you start?",
+      choices: [
+        { text: "I keep evidence, then I report it to the website", isCorrect: true },
+        { text: "I get angry in the comments", isCorrect: false },
+        { text: "I close my account, without keeping anything", isCorrect: false },
+      ],
+      explanation: "Take a photo of the screen and note the address of the page. Then the “Report” button asks for its removal.",
+    },
+  ],
   "fausse-amende": [
     {
       question: "What do you do with this text?",

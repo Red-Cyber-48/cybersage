@@ -97,6 +97,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "people", text: "Regardez vos réglages avec un proche." },
       ],
     },
+    "voix-et-videos-truquees": {
+      story: [
+        { icon: "camera", text: "Votre petite-fille vous appelle en vidéo." },
+        { icon: "card", text: "Elle veut de l’argent." },
+        { icon: "close", text: "Ce n’est pas elle. Un ordinateur a copié son visage." },
+      ],
+      signs: [
+        { icon: "phone", text: "Le numéro est inconnu." },
+        { icon: "card", text: "On demande de l’argent." },
+        { icon: "clock", text: "On dit : « Vite ! »" },
+      ],
+      actions: [
+        { icon: "hand", text: "Raccrochez." },
+        { icon: "phone", text: "Appelez-la sur son vrai numéro." },
+        { icon: "people", text: "On vous menace ? Ne payez pas. Parlez-en." },
+      ],
+    },
     "fausse-amende": {
       story: [
         { icon: "sms", text: "Vous recevez un message." },
@@ -298,6 +315,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "hand", text: "Do not give the code." },
         { icon: "phone", text: "Call your friend." },
         { icon: "people", text: "Check your settings with someone close." },
+      ],
+    },
+    "voix-et-videos-truquees": {
+      story: [
+        { icon: "camera", text: "Your granddaughter video calls you." },
+        { icon: "card", text: "She wants money." },
+        { icon: "close", text: "It is not her. A computer copied her face." },
+      ],
+      signs: [
+        { icon: "phone", text: "The number is unknown." },
+        { icon: "card", text: "They ask for money." },
+        { icon: "clock", text: "They say: “Quick!”" },
+      ],
+      actions: [
+        { icon: "hand", text: "Hang up." },
+        { icon: "phone", text: "Call her on her real number." },
+        { icon: "people", text: "Someone threatens you? Do not pay. Talk about it." },
       ],
     },
     "fausse-amende": {

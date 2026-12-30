@@ -27,12 +27,12 @@ export const NO_SERVICES: Services = { habits: [], bank: "", others: [] };
 
 /** Which lessons matter most for each habit. */
 export const lessonsByHabit: Record<HabitId, string[]> = {
-  calls: ["faux-conseiller-bancaire", "appel-allo", "faux-proche"],
+  calls: ["faux-conseiller-bancaire", "appel-allo", "faux-proche", "voix-et-videos-truquees"],
   texts: ["faux-sms", "vol-de-compte-whatsapp", "faux-proche"],
   email: ["faux-mail"],
   bank: ["faux-conseiller-bancaire", "faux-mail"],
   shopping: ["faux-site-de-vente", "faux-sms", "faux-mail"],
-  dating: ["arnaque-sentimentale", "faux-placement"],
+  dating: ["arnaque-sentimentale", "voix-et-videos-truquees", "faux-placement"],
   computer: ["faux-depannage", "faux-site-de-vente"],
   driving: ["fausse-amende"],
   savings: ["faux-placement", "faux-conseiller-bancaire"],

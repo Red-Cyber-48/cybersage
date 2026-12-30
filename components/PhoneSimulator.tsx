@@ -13,6 +13,7 @@ import { servicesStore } from "@/lib/services-store";
 import { useStudyTime } from "@/lib/use-study-time";
 import { AnswerResult } from "./AnswerResult";
 import { Icon, type IconName } from "./icons";
+import { FakeVideo } from "./MessageMock";
 import styles from "./PhoneSimulator.module.css";
 import { StepBar } from "./StepBar";
 
@@ -24,8 +25,8 @@ const texts = {
     start: "Allumer le téléphone",
     invented: "Exemple inventé",
     step: (step: number, total: number) => `Message ${step} sur ${total}`,
-    newItem: { sms: "Nouveau SMS", chat: "Nouveau message WhatsApp", email: "Nouvel e-mail", call: "Appel entrant" },
-    open: { sms: "Lire le SMS", chat: "Lire le message", email: "Lire l’e-mail", call: "Décrocher" },
+    newItem: { sms: "Nouveau SMS", chat: "Nouveau message WhatsApp", email: "Nouvel e-mail", call: "Appel entrant", video: "Appel vidéo entrant" },
+    open: { sms: "Lire le SMS", chat: "Lire le message", email: "Lire l’e-mail", call: "Décrocher", video: "Décrocher" },
     question: "Que faites-vous ?",
     you: "Vous",
     safe: "Bonne décision",
@@ -45,8 +46,8 @@ const texts = {
     start: "Turn on the phone",
     invented: "Invented example",
     step: (step: number, total: number) => `Message ${step} of ${total}`,
-    newItem: { sms: "New text", chat: "New WhatsApp message", email: "New e-mail", call: "Incoming call" },
-    open: { sms: "Read the text", chat: "Read the message", email: "Read the e-mail", call: "Pick up" },
+    newItem: { sms: "New text", chat: "New WhatsApp message", email: "New e-mail", call: "Incoming call", video: "Incoming video call" },
+    open: { sms: "Read the text", chat: "Read the message", email: "Read the e-mail", call: "Pick up", video: "Pick up" },
     question: "What do you do?",
     you: "You",
     safe: "Good decision",
@@ -61,7 +62,7 @@ const texts = {
   },
 };
 
-const icons = { sms: "sms", chat: "sms", email: "email", call: "phone" } satisfies Record<string, IconName>;
+const icons = { sms: "sms", chat: "sms", email: "email", call: "phone", video: "camera" } satisfies Record<string, IconName>;
 
 /** Each day on the practice phone has four traps and two normal events. */
 const SCAM_COUNT = 4;
@@ -159,7 +160,8 @@ export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEven
   const event = allEvents[position];
   const message = personalise(event.message, services.bank);
   const sender = message.kind === "sms" ? message.sender : message.kind === "call" ? message.caller : message.senderName;
-  const kind = message.kind === "sms" && message.app ? "chat" : message.kind;
+  const isVideo = message.kind === "call" && Boolean(message.isVideo);
+  const kind = message.kind === "sms" && message.app ? "chat" : isVideo ? "video" : message.kind;
   const choice = chosen === null ? null : event.choices[chosen];
 
   return (
@@ -185,6 +187,7 @@ export function PhoneSimulator({ lang, events }: { lang: Lang; events: PhoneEven
                     </>
                   )}
                 </p>
+                {isVideo && <FakeVideo />}
                 {message.kind === "call"
                   ? message.turns.map((turn) => (
                       <p key={turn.text} className={turn.speaker === "you" ? styles.you : styles.them}>

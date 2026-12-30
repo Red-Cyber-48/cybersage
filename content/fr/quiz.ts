@@ -394,4 +394,24 @@ export const quizSituations: QuizSituation[] = [
     explanation: "Ce code ouvrirait votre WhatsApp à un escroc. Le compte de Françoise est sans doute déjà volé : appelez-la.",
     scamSlug: "vol-de-compte-whatsapp",
   },
+  {
+    id: 23,
+    message: {
+      kind: "call",
+      isVideo: true,
+      caller: "06 39 98 71 35",
+      turns: [
+        { speaker: "caller", text: "Papa, c’est Julie ! [[1:J’appelle d’un autre téléphone.]]" },
+        { speaker: "you", text: "Je te vois mal, l’image saute." },
+        { speaker: "caller", text: "Pas grave. [[2:Envoie-moi 700 € maintenant]], je t’expliquerai ce soir." },
+      ],
+    },
+    isScam: true,
+    clues: [
+      "Un numéro que vous ne connaissez pas, avec une excuse toute prête.",
+      "De l’argent tout de suite, et l’explication plus tard.",
+    ],
+    explanation: "Un visage et une voix peuvent être copiés par ordinateur. Raccrochez, et appelez Julie sur son numéro habituel.",
+    scamSlug: "voix-et-videos-truquees",
+  },
 ];

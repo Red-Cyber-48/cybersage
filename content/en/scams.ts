@@ -202,6 +202,45 @@ export const scams: Scam[] = [
     sources: ["fakeVote", "stolenAccount", "whatsappRecovery"],
   },
   {
+    slug: "voix-et-videos-truquees",
+    title: "Faked voices and videos (AI)",
+    channel: "internet",
+    summary: "A face or a voice you know, but made by a computer, to take your money or to frighten you.",
+    story: [
+      "Today, artificial intelligence (AI) can copy a voice or a face. A few photos, a video or a short recording found on the internet can be enough.",
+      "A scammer can then call you with your granddaughter’s voice. They can also make a celebrity speak, to sell you an investment or a remedy.",
+      "Someone can also make a fake photo or a fake video of you, then threaten to show it to your family. This is blackmail. The victim has done nothing wrong.",
+    ],
+    example: {
+      kind: "call",
+      isVideo: true,
+      caller: "06 39 98 27 64",
+      turns: [
+        { speaker: "caller", text: "Grandma, my bag was stolen. I need €900 to come home!" },
+        { speaker: "you", text: "Emma? The picture looks strange..." },
+        { speaker: "caller", text: "It is the network. Be quick!" },
+      ],
+    },
+    warningSigns: [
+      "You are asked for money, a code or a secret.",
+      "The call or the message comes from an unknown number.",
+      "A famous person promises you a gain or a cure.",
+      "The mouth does not follow the words, the picture is blurred, the eyes look strange. But a good fake has no visible flaw.",
+    ],
+    neverDo: [
+      "Send money because you recognised a voice or a face.",
+      "Pay someone who threatens to show a picture of you.",
+      "Share a shocking video without knowing who posted it.",
+    ],
+    doInstead: [
+      "Hang up, then call your relative on their usual number.",
+      "Choose a family password, and ask for it when in doubt.",
+      "Someone blackmails you? Stop replying, keep the evidence, talk to someone and report it to the police.",
+      "A fake picture of you is online? Ask the website to remove it, with the “Report” button.",
+    ],
+    sources: ["deepfakes", "voiceCloning", "blackmail", "illegalContent", "pharos"],
+  },
+  {
     slug: "fausse-amende",
     title: "The fake fine",
     channel: "sms",
