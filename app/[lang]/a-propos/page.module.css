@@ -1,0 +1,23 @@
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marks li {
+  display: flex;
+  flex: 1 1 15rem;
+  align-items: center;
+  gap: 1rem;
+  max-width: 22rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.marks svg {
+  flex: none;
+  width: 3rem;
+}

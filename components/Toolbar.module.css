@@ -1,5 +1,5 @@
 .toolbar {
-  background: #fff;
+  background: var(--page);
   border-bottom: 1px solid var(--line);
 }
 
@@ -29,8 +29,8 @@
   height: 56px;
   padding: 0;
   border: 2px solid var(--control-line);
-  border-radius: 0.4rem;
-  background: #fff;
+  border-radius: 0.7rem;
+  background: var(--page);
   color: var(--text);
   font: inherit;
   font-weight: 700;
@@ -52,17 +52,45 @@
 }
 
 .size:hover {
-  border-color: var(--blue);
+  border-color: var(--link);
 }
 
 /* The selected size has a thick underline, not only another color. */
 .size[aria-pressed="true"] {
-  border-color: var(--blue);
+  border-color: var(--link);
   background: var(--blue);
   color: #fff;
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 4px;
+}
+
+.theme {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme select {
+  min-height: 56px;
+  padding: 0 0.6rem;
+  border: 2px solid var(--control-line);
+  border-radius: 0.7rem;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  font-weight: 700;
+}
+
+.wideOnly {
+  display: none;
 }
 
 .listen {
@@ -81,5 +109,15 @@
   .listen {
     margin-left: auto;
     padding-inline: 1.1rem;
+  }
+}
+
+/* Same width as the menu bar in SiteHeader.module.css. */
+@container (min-width: 58rem) {
+  .wideOnly {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem 1.6rem;
+    margin-left: 1rem;
   }
 }

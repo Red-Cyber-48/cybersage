@@ -7,6 +7,9 @@ export type Channel = "phone" | "sms" | "email" | "internet";
  * In message texts, a clue is written [[1:some words]].
  * The number points to the matching line in the list of clues.
  * See lib/marked-text.ts.
+ *
+ * {bank|your bank} shows the name of the person's own bank if they gave it,
+ * otherwise the words after the bar. See lib/services.ts.
  */
 export type MarkedText = string;
 
@@ -75,4 +78,36 @@ export type QuizSituation = {
   explanation: string;
   /** Page to read again after a wrong answer. */
   scamSlug?: string;
+};
+
+export type Choice = { text: string; isCorrect: boolean };
+
+/** One question at the end of a lesson. */
+export type LessonQuestion = {
+  question: string;
+  choices: Choice[];
+  explanation: string;
+};
+
+export type DictionaryEntry = { term: string; definition: string; example?: string };
+
+/** A real scam seen recently, with the official page that describes it. */
+export type DailyMessage = {
+  title: string;
+  text: string;
+  advice: string;
+  /** Date of the official page. */
+  date: string;
+  source: SourceId;
+};
+
+export type Story = { title: string; paragraphs: string[]; lesson: string };
+
+/** Something that happens on the practice phone. */
+export type PhoneEvent = {
+  id: string;
+  time: string;
+  message: SmsMessage | EmailMessage | CallMessage;
+  context?: string;
+  choices: { text: string; isSafe: boolean; result: string }[];
 };

@@ -20,7 +20,7 @@
   max-width: 100%;
   min-height: 72px;
   padding: 0.6rem min(1.2rem, 5vw);
-  border-radius: 0.5rem;
+  border-radius: 0.8rem;
   background: var(--blue);
   color: #fff;
   /* Limited on small phones, so the number always fits on one line. */

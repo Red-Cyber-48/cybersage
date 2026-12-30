@@ -100,6 +100,36 @@ export const sources = {
     publisher: "Banque de France, ACPR",
     url: "https://acpr.banque-france.fr/system/files/2026-01/Fraude%20et%20arnaques%20prot%C3%A9gez%20voous.pdf",
   },
+  maskedNumbers: {
+    label: "Appels depuis l'étranger : pourquoi « numéro masqué » s'affiche",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/actualites/A18719",
+  },
+  healthEmails: {
+    label: "Reconnaître un vrai e-mail de l'Assurance maladie",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/actualites/A18847",
+  },
+  dataLeaks: {
+    label: "Se protéger des conséquences d'une fuite de données",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/actualites/A19052",
+  },
+  fakeBuyer: {
+    label: "Faux acheteur en ligne : la banque doit-elle rembourser ?",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/actualites/A19102",
+  },
+  unwantedCalls: {
+    label: "Démarchage téléphonique, spam vocal ou par SMS : que faire ?",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33267",
+  },
+  phishingGuide: {
+    label: "Hameçonnage : le reconnaître et réagir",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34800",
+  },
 } satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

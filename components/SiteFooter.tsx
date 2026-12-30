@@ -1,28 +1,42 @@
 import Link from "next/link";
-import { mainLinks } from "@/lib/navigation";
+import type { Lang } from "@/lib/i18n";
+import { footerLinks, toPath } from "@/lib/navigation";
 import styles from "./SiteFooter.module.css";
 
-export function SiteFooter() {
+const texts = {
+  fr: {
+    label: "Toutes les pages",
+    student: "Projet étudiant. Ce site n'est pas un service officiel.",
+    data: "Aucune publicité, aucun suivi publicitaire. Sans compte, rien ne quitte votre appareil.",
+  },
+  en: {
+    label: "All pages",
+    student: "Student project. This website is not an official service.",
+    data: "No advertising, no ad tracking. Without an account, nothing leaves your device.",
+  },
+};
+
+export function SiteFooter({ lang }: { lang: Lang }) {
+  const text = texts[lang];
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <nav aria-label="Toutes les pages">
-          <ul className={styles.links}>
-            <li>
-              <Link href="/">Accueil</Link>
-            </li>
-            {mainLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/a-propos">À propos et sources</Link>
-            </li>
-          </ul>
+        <nav aria-label={text.label} className={styles.columns}>
+          {footerLinks.map((group) => (
+            <div key={group.title.en}>
+              <p className={styles.title}>{group.title[lang]}</p>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={toPath(lang, link.href)}>{link.label[lang]}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
-        <p>Projet étudiant. Ce site n’est pas un service officiel.</p>
-        <p>Aucun compte, aucun cookie, aucune donnée envoyée.</p>
+        <p>{text.student}</p>
+        <p>{text.data}</p>
       </div>
     </footer>
   );

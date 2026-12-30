@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { HabitsForm } from "@/components/HabitsForm";
+import { toLang } from "@/lib/i18n";
+
+const texts = {
+  fr: {
+    title: "Ce qui me concerne",
+    lead: "Cochez ce que vous utilisez vraiment. Les leçons les plus utiles pour vous passeront en premier, et les autres resteront à découvrir ensuite.",
+  },
+  en: {
+    title: "What concerns me",
+    lead: "Tick what you really use. The most useful lessons for you will come first, and the others will still be there afterwards.",
+  },
+};
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/mes-habitudes">): Promise<Metadata> {
+  const text = texts[toLang((await params).lang)];
+  return { title: text.title, description: text.lead };
+}
+
+export default async function HabitsPage({ params }: PageProps<"/[lang]/mes-habitudes">) {
+  const lang = toLang((await params).lang);
+  return (
+    <div className="container page-main">
+      <h1>{texts[lang].title}</h1>
+      <p className="lead prose">{texts[lang].lead}</p>
+      <HabitsForm lang={lang} />
+    </div>
+  );
+}

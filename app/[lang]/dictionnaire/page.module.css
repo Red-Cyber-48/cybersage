@@ -1,0 +1,28 @@
+.entries {
+  max-width: 52rem;
+  margin: 2rem 0 0;
+}
+
+.entries > div {
+  display: grid;
+  gap: 0.2rem 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.entries dt {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.entries dd {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+@container (min-width: 44rem) {
+  .entries > div {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}

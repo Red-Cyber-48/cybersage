@@ -1,0 +1,60 @@
+.latest {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  border: 3px solid var(--link);
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+}
+
+.latest h2 {
+  margin-top: 0.8rem;
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.1rem);
+}
+
+.latest p {
+  max-width: var(--measure);
+}
+
+.mark {
+  width: 3.6rem;
+}
+
+.ok {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.stop {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+.past {
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
+
+.past summary {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.past ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}

@@ -4,29 +4,31 @@
 }
 
 .progress {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
   font-weight: 700;
 }
 
-/* The progress bar looks like the dashed line in the middle of a road. */
-.road {
+/* One block for each step. The sentence above says the same thing. */
+.bar {
   display: flex;
-  gap: 0.4rem;
+  gap: 5px;
   max-width: 33rem;
-  margin-bottom: 1.5rem;
-  padding: 0.6rem;
-  border-radius: 0.3rem;
-  background: var(--text);
+  margin-bottom: 1.8rem;
 }
 
-.road span {
+.bar span {
   flex: 1;
-  height: 0.4rem;
-  background: #6d7880;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--line);
 }
 
-.road .done {
-  background: #fff;
+.bar .done {
+  background: var(--link);
+}
+
+:global([data-theme="contrast"]) .bar span:not(.done) {
+  background: #555;
 }
 
 .result {
@@ -41,22 +43,22 @@
   margin: 0;
 }
 
-.resultSign {
+.resultMark {
   flex: none;
-  width: 4.5rem;
+  width: 3.6rem;
 }
 
 .choices {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.2rem;
+  gap: 1rem;
   max-width: 33rem;
-  margin-top: 2rem;
+  margin-top: 1.8rem;
 }
 
 .choices button {
-  flex: 1 1 14rem;
-  min-height: 80px;
+  flex: 1 1 13rem;
+  min-height: 76px;
   font-size: 1.25rem;
 }
 
@@ -79,7 +81,7 @@
   counter-increment: clue;
 }
 
-/* Same black disc as in the message, so the numbers match. */
+/* Same disc as in the message, so the numbers match. */
 .clues li::before {
   content: counter(clue);
   display: grid;
@@ -88,12 +90,24 @@
   width: 1.7rem;
   height: 1.7rem;
   border-radius: 50%;
-  background: var(--text);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--ink);
   font-weight: 700;
   line-height: 1;
 }
 
 .score {
   font-size: 2.1rem;
+}
+
+.players {
+  display: grid;
+  gap: 0 1.5rem;
+  max-width: 34rem;
+}
+
+@container (min-width: 36rem) {
+  .players {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

@@ -2,7 +2,7 @@
   container-type: inline-size;
   position: relative;
   z-index: 10;
-  background: #fff;
+  background: var(--page);
   border-bottom: 1px solid var(--line);
 }
 
@@ -70,13 +70,13 @@
 }
 
 .link:hover {
-  color: var(--blue);
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 .link[aria-current="page"] {
-  color: var(--blue);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 0.2em;
   text-underline-offset: 0.35em;
@@ -86,9 +86,18 @@
 .urgent:hover,
 .urgent[aria-current="page"] {
   border-top: 0;
-  border-radius: 0.4rem;
+  border-radius: 0.8rem;
   background: var(--red);
   color: #fff;
+}
+
+/* Colors and language, at the end of the folded menu. */
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.8rem;
+  padding: 0.8rem 0.75rem 0.3rem;
 }
 
 @container (max-width: 19rem) {
@@ -126,6 +135,10 @@
 
   .link {
     border-top: 0;
+  }
+
+  .settings {
+    display: none;
   }
 
   .urgent {

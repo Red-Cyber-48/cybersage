@@ -1,6 +1,7 @@
-import { doubtOptions, NONE_OPTION_ID } from "../content/doubt.ts";
+import { doubtOptions, NONE_OPTION_ID, type ContextId } from "../content/doubt.ts";
 
-export type DoubtResult = "stop" | "caution" | "no-sign";
+/** The tool never says that a message is safe: at best, that no sign was reported. */
+export type DoubtLevel = "stop" | "caution" | "no-sign";
 
 /** Checks or unchecks an option. "None of these" and the other options exclude each other. */
 export function toggleOption(selected: string[], id: string): string[] {
@@ -13,13 +14,16 @@ export function toggleOption(selected: string[], id: string): string[] {
   return [...selected.filter((item) => item !== NONE_OPTION_ID), id];
 }
 
-/** Returns null when nothing is checked yet. */
-export function getDoubtResult(selected: string[]): DoubtResult | null {
-  if (selected.length === 0) return null;
-  if (selected.includes(NONE_OPTION_ID)) return "no-sign";
-
+/**
+ * One serious request is enough to say stop.
+ * A link, a hurry or an unexpected message asks for caution.
+ */
+export function getDoubtLevel(requests: string[], context: ContextId): DoubtLevel {
   const hasSeriousSign = doubtOptions.some(
-    (option) => option.isSerious && selected.includes(option.id),
+    (option) => option.isSerious && requests.includes(option.id),
   );
-  return hasSeriousSign ? "stop" : "caution";
+  if (hasSeriousSign) return "stop";
+
+  const hasSmallSign = doubtOptions.some((option) => requests.includes(option.id));
+  return hasSmallSign || context !== "expected" ? "caution" : "no-sign";
 }

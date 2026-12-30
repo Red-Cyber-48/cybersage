@@ -1,0 +1,68 @@
+.steps {
+  max-width: 44rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  padding: 1.6rem 0 1.6rem 4rem;
+  border-top: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 1.35rem;
+  left: 0;
+  color: var(--link);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.steps h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+}
+
+.steps p {
+  max-width: var(--measure);
+}
+
+/* A finished step stays readable, only quieter. */
+.done h3 {
+  text-decoration: line-through;
+  text-decoration-thickness: 0.1em;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 56px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+@container (max-width: 26rem) {
+  .steps > li {
+    padding-left: 0;
+  }
+
+  .steps > li::before {
+    position: static;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+}

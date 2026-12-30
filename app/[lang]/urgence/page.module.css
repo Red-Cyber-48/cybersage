@@ -1,0 +1,52 @@
+.danger {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.danger a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 56px;
+  min-height: 56px;
+  margin-left: 0.3rem;
+  border: 2px solid var(--button-border);
+  border-radius: 0.8rem;
+  background: var(--red);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.secondScam {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  max-width: 44rem;
+  margin: 3rem 0 2rem;
+  padding: 1.6rem;
+  border: 2px solid transparent;
+  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+  background: var(--yellow-soft);
+}
+
+:global([data-theme="contrast"]) .secondScam {
+  border-color: var(--yellow);
+}
+
+.secondScam > div {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.secondScam h2 {
+  margin-top: 0;
+}
+
+.secondScam p:last-child {
+  margin-bottom: 0;
+}
+
+.mark {
+  flex: none;
+  width: 3.4rem;
+}

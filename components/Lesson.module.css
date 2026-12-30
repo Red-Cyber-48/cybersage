@@ -1,0 +1,81 @@
+.lesson {
+  max-width: 56rem;
+}
+
+.lesson > p {
+  max-width: var(--measure);
+}
+
+.lesson > h2 {
+  max-width: 24em;
+  margin-top: 0;
+}
+
+.address:focus {
+  outline: none;
+}
+
+.address h2 {
+  margin-top: 0;
+}
+
+.easy {
+  display: grid;
+  gap: 1.3rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.easy li {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  max-width: 34rem;
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.easyMark {
+  flex: none;
+  width: 4rem;
+}
+
+.answers {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.answers li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 34rem;
+  font-weight: 700;
+}
+
+.answerMark {
+  flex: none;
+  width: 2.4rem;
+}
+
+.lesson > h2.score {
+  font-size: 2.1rem;
+}
+
+.lesson > .skill {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  max-width: 38rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.mark {
+  flex: none;
+  width: 4.2rem;
+}

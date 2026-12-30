@@ -1,0 +1,157 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { channels } from "../content/channels.ts";
+import { dailyMessages } from "../content/daily-messages.ts";
+import { dictionary } from "../content/dictionary.ts";
+import { easyLessons } from "../content/easy-lessons.ts";
+import { lessonQuestions } from "../content/lessons.ts";
+import { quizSituations } from "../content/quiz.ts";
+import { scams, scamSlugs } from "../content/scams.ts";
+import { createServiceEvent, phoneEvents } from "../content/simulator.ts";
+import { shortTitles, skills } from "../content/skills.ts";
+import { sources } from "../content/sources.ts";
+import { stories } from "../content/stories.ts";
+import type { Message } from "../content/types.ts";
+import { languages } from "../lib/i18n.ts";
+import { parseMarkedText } from "../lib/marked-text.ts";
+import { lessonsByHabit } from "../lib/services.ts";
+
+function getTexts(message: Message): string[] {
+  if (message.kind === "sms") return message.lines;
+  if (message.kind === "call") return message.turns.map((turn) => turn.text);
+  if (message.kind === "screen") return [message.title, ...message.lines];
+  return [message.senderAddress, message.subject, ...message.lines, message.button ?? ""];
+}
+
+test("both languages have the same scams, lessons, situations and events", () => {
+  const { fr, en } = scams;
+  assert.deepEqual(en.map((scam) => scam.slug), fr.map((scam) => scam.slug));
+  for (const [index, scam] of fr.entries()) {
+    assert.equal(en[index].channel, scam.channel);
+    assert.equal(en[index].example.kind, scam.example.kind);
+    assert.deepEqual(en[index].sources, scam.sources);
+  }
+  for (const lang of languages) {
+    assert.deepEqual(Object.keys(lessonQuestions[lang]).sort(), [...scamSlugs].sort());
+    assert.deepEqual(Object.keys(easyLessons[lang]).sort(), [...scamSlugs].sort());
+    assert.deepEqual(Object.keys(skills[lang]).sort(), [...scamSlugs].sort());
+    assert.deepEqual(Object.keys(shortTitles[lang]).sort(), [...scamSlugs].sort());
+  }
+  const summary = (lang: "fr" | "en") =>
+    quizSituations[lang].map(({ id, isScam, scamSlug, message }) => [
+      id,
+      isScam,
+      scamSlug,
+      message.kind,
+    ]);
+  assert.deepEqual(summary("en"), summary("fr"));
+  assert.deepEqual(
+    phoneEvents.en.map((event) => [event.id, event.choices.map((choice) => choice.isSafe)]),
+    phoneEvents.fr.map((event) => [event.id, event.choices.map((choice) => choice.isSafe)]),
+  );
+  assert.equal(stories.en.length, stories.fr.length);
+  assert.equal(dailyMessages.en.length, dailyMessages.fr.length);
+});
+
+test("lessons: three questions, each with one good answer and an explanation", () => {
+  for (const lang of languages) {
+    for (const [slug, questions] of Object.entries(lessonQuestions[lang])) {
+      assert.equal(questions.length, 3, `${lang} ${slug}`);
+      for (const question of questions) {
+        const correct = question.choices.filter((choice) => choice.isCorrect);
+        assert.equal(correct.length, 1, question.question);
+        assert.ok(question.explanation);
+      }
+    }
+  }
+});
+
+test("practice phone: every event has a safe choice and an unsafe one", () => {
+  for (const lang of languages) {
+    for (const event of [...phoneEvents[lang], createServiceEvent(lang, "Service")]) {
+      assert.ok(event.choices.some((choice) => choice.isSafe), event.id);
+      assert.ok(event.choices.some((choice) => !choice.isSafe), event.id);
+    }
+  }
+});
+
+test("quiz: ten situations, and every clue is marked in its message", () => {
+  for (const lang of languages) {
+    assert.equal(quizSituations[lang].length, 10);
+    for (const situation of quizSituations[lang]) {
+      const marked = getTexts(situation.message)
+        .flatMap(parseMarkedText)
+        .flatMap((part) => part.clue ?? []);
+      const expected = situation.clues.map((_, index) => index + 1);
+      assert.deepEqual([...marked].sort(), expected, `${lang} situation ${situation.id}`);
+    }
+  }
+});
+
+test("quiz: every scam leads to an existing lesson", () => {
+  for (const situation of quizSituations.fr.filter((situation) => situation.isScam)) {
+    assert.ok(scamSlugs.includes(situation.scamSlug ?? ""), `situation ${situation.id}`);
+  }
+});
+
+test("examples: phone numbers are reserved for fiction, addresses are cut", () => {
+  for (const lang of languages) {
+    const messages = [
+      ...scams[lang].map((scam) => scam.example),
+      ...quizSituations[lang].map((situation) => situation.message),
+      ...phoneEvents[lang].map((event) => event.message),
+      createServiceEvent(lang, "Service").message,
+    ];
+    const text = JSON.stringify(messages).replace(/\u00a0/g, " ");
+    const numbers = text.match(/0\d(?: \d\d){4}/g) ?? [];
+
+    assert.ok(numbers.length > 0);
+    for (const number of numbers) {
+      assert.match(number, /^(06 39 98|01 99 00) \d\d \d\d$/);
+    }
+    assert.doesNotMatch(text, /https?:|www\./);
+  }
+});
+
+test("each habit points to existing lessons", () => {
+  for (const slug of Object.values(lessonsByHabit).flat()) {
+    assert.ok(scamSlugs.includes(slug), slug);
+  }
+});
+
+test("sources are official and secure addresses", () => {
+  for (const source of Object.values(sources)) assert.match(source.url, /^https:\/\//);
+});
+
+test("dictionary: no word appears twice, each channel has a title", () => {
+  for (const lang of languages) {
+    const terms = dictionary[lang].map((entry) => entry.term);
+    assert.equal(new Set(terms).size, terms.length);
+    assert.equal(channels[lang].length, 4);
+  }
+});
+
+/** Every text file written for this project. */
+function listFiles(folder: string): string[] {
+  const ignored = [
+    ...["node_modules", ".next", ".git", "package-lock.json"],
+    // Written by Next.js.
+    ...["next-env.d.ts", "AGENTS.md"],
+  ];
+  return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+    if (ignored.includes(entry.name)) return [];
+    const path = join(folder, entry.name);
+    if (entry.isDirectory()) return listFiles(path);
+    return /\.(tsx?|css|md|sql|js|ya?ml|json)$/.test(entry.name) ? [path] : [];
+  });
+}
+
+test("writing rules: no em dash, no word that puts the readers in a box", () => {
+  // Written in two parts, so this file does not break its own rule.
+  const forbidden = new RegExp(["\u2014", "sen" + "ior", "personnes " + "âgées"].join("|"), "i");
+  const root = join(import.meta.dirname, "..");
+  const found = listFiles(root).filter((path) => forbidden.test(readFileSync(path, "utf8")));
+  assert.deepEqual(found, []);
+});

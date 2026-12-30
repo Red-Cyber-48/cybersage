@@ -1,0 +1,422 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import type { EasyLesson, EasyLine } from "@/content/easy-lessons";
+import type { LessonQuestion, Scam } from "@/content/types";
+import type { Lang } from "@/lib/i18n";
+import { createLocalStore } from "@/lib/local-store";
+import { toPath } from "@/lib/navigation";
+import { getLessonsToReview, isPassed } from "@/lib/progress";
+import { progressStore, savePosition, saveResult } from "@/lib/progress-store";
+import { personalise } from "@/lib/services";
+import { servicesStore } from "@/lib/services-store";
+import { stopSpeech } from "@/lib/speech";
+import { useStudyTime } from "@/lib/use-study-time";
+import { AddressLesson } from "./AddressLesson";
+import { AdviceList, AdvicePair } from "./AdviceList";
+import { Icon } from "./icons";
+import { DoMark, IconMark, NeverMark } from "./marks";
+import { MessageMock } from "./MessageMock";
+import { NextLesson } from "./NextLesson";
+import { ShareButton } from "./ShareButton";
+import { StepBar } from "./StepBar";
+import styles from "./Lesson.module.css";
+
+const texts = {
+  fr: {
+    duration: "Environ cinq minutes. Vous pouvez vous arrêter quand vous voulez.",
+    start: "Commencer",
+    resume: "Reprendre où j'en étais",
+    restart: "Recommencer au début",
+    review: "Répondre aux trois questions",
+    reviewIntro: "Vous avez déjà validé cette leçon. Trois questions suffisent pour ne pas oublier.",
+    easy: "Lecture facile",
+    easyDetail: "Des phrases très courtes, avec des dessins.",
+    step: (step: number, total: number) => `Étape ${step} sur ${total}`,
+    next: "Continuer",
+    toQuestions: "Passer aux questions",
+    back: "Revenir en arrière",
+    story: "Ce qui se passe",
+    look: "À quoi cela ressemble",
+    signs: "Ce qui doit vous alerter",
+    advice: "Ce qu'il faut faire",
+    never: "Ne faites jamais cela",
+    do: "Les bons réflexes",
+    question: (step: number, total: number) => `Question ${step} sur ${total}`,
+    right: "Bonne réponse",
+    wrong: "Pas tout à fait",
+    seeResult: "Voir mon résultat",
+    score: (score: number, total: number) =>
+      `${score} ${score > 1 ? "bonnes réponses" : "bonne réponse"} sur ${total}`,
+    passed: "Leçon validée. Vous savez maintenant :",
+    failed: "Ce n'est pas grave, ces pièges sont faits pour tromper. Relisez la leçon, puis réessayez.",
+    readAgain: "Relire la leçon",
+    tryAgain: "Refaire les questions",
+    diploma: "Voir mon diplôme",
+    share: "Partager",
+    shareText: (skill: string) => `J'ai appris à ${skill} avec Cyber-Sage. Et vous ?`,
+    sheet: "Lire la fiche complète",
+  },
+  en: {
+    duration: "About five minutes. You can stop whenever you like.",
+    start: "Start",
+    resume: "Continue where I stopped",
+    restart: "Start again from the beginning",
+    review: "Answer the three questions",
+    reviewIntro: "You have already passed this lesson. Three questions are enough to remember it.",
+    easy: "Easy reading",
+    easyDetail: "Very short sentences, with drawings.",
+    step: (step: number, total: number) => `Step ${step} of ${total}`,
+    next: "Continue",
+    toQuestions: "Go to the questions",
+    back: "Go back",
+    story: "What happens",
+    look: "What it looks like",
+    signs: "What should alert you",
+    advice: "What to do",
+    never: "Never do this",
+    do: "Good habits",
+    question: (step: number, total: number) => `Question ${step} of ${total}`,
+    right: "Right answer",
+    wrong: "Not quite",
+    seeResult: "See my result",
+    score: (score: number, total: number) =>
+      `${score} right ${score === 1 ? "answer" : "answers"} out of ${total}`,
+    passed: "Lesson passed. You now know how to:",
+    failed: "Never mind, these traps are made to fool people. Read the lesson again, then have another try.",
+    readAgain: "Read the lesson again",
+    tryAgain: "Answer the questions again",
+    diploma: "See my certificate",
+    share: "Share",
+    shareText: (skill: string) => `I have learned how to ${skill} with Cyber-Sage. How about you?`,
+    sheet: "Read the full sheet",
+  },
+};
+
+/** Kept for all the lessons once chosen. */
+const easyReadingStore = createLocalStore("easy-reading", false);
+
+type LessonProps = {
+  lang: Lang;
+  scam: Scam;
+  easy: EasyLesson;
+  questions: LessonQuestion[];
+  skill: string;
+  titles: Record<string, string>;
+};
+
+/** A lesson: a few reading screens, three questions, then the result. */
+export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonProps) {
+  const text = texts[lang];
+  const progress = progressStore.use();
+  const isEasy = easyReadingStore.use();
+  const { bank } = servicesStore.use();
+
+  // Null: the start screen. Then reading screens, questions, and the result.
+  const [step, setStep] = useState<number | null>(null);
+  const [answers, setAnswers] = useState<boolean[]>([]);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  const screens = scam.addressLesson && !isEasy
+    ? (["story", "signs", "address", "advice"] as const)
+    : (["story", "signs", "advice"] as const);
+  const total = screens.length + questions.length;
+  const isFinished = step === total;
+
+  useStudyTime(step !== null && !isFinished);
+
+  // Each new screen starts at the top, with the keyboard focus on its title.
+  useEffect(() => {
+    if (step === null) return;
+    window.scrollTo(0, 0);
+    headingRef.current?.focus({ preventScroll: true });
+  }, [step]);
+
+  function goTo(newStep: number) {
+    stopSpeech();
+    // The questions are quick: someone who stops there finds the first one again.
+    savePosition(scam.slug, Math.min(newStep, screens.length));
+    if (newStep === screens.length) setAnswers([]);
+    setStep(newStep);
+  }
+
+  function goToNextQuestion() {
+    if (step === null) return;
+    stopSpeech();
+    if (answers.length === questions.length) {
+      const score = answers.filter(Boolean).length;
+      savePosition(scam.slug, null);
+      saveResult(scam.slug, score, questions.length);
+    }
+    setStep(step + 1);
+  }
+
+  if (step === null) {
+    const position = progress.positions[scam.slug];
+    const isReview = getLessonsToReview(progress.results, [scam.slug]).length > 0;
+    return (
+      <div className={styles.lesson}>
+        <h1>{scam.title}</h1>
+        <p className="lead">{isReview ? text.reviewIntro : scam.summary}</p>
+
+        <label className="choice">
+          <input
+            type="checkbox"
+            checked={isEasy}
+            onChange={(event) => easyReadingStore.set(event.target.checked)}
+          />
+          <span>
+            <strong>{text.easy}</strong>
+            <br />
+            {text.easyDetail}
+          </span>
+        </label>
+
+        <div className="button-row">
+          <button
+            type="button"
+            className="button button-large"
+            onClick={() => goTo(isReview ? screens.length : Math.min(position ?? 0, screens.length))}
+          >
+            {isReview ? text.review : position ? text.resume : text.start}
+          </button>
+          {(isReview || Boolean(position)) && (
+            <button type="button" className="button button-secondary" onClick={() => goTo(0)}>
+              {isReview ? text.readAgain : text.restart}
+            </button>
+          )}
+        </div>
+        <p>{text.duration}</p>
+      </div>
+    );
+  }
+
+  if (isFinished) {
+    const score = answers.filter(Boolean).length;
+    const hasPassed = isPassed({ score, total: questions.length });
+    return (
+      <div className={styles.lesson}>
+        <h2 ref={headingRef} tabIndex={-1} className={styles.score}>
+          {text.score(score, questions.length)}
+        </h2>
+        {hasPassed ? (
+          <>
+            <p className={styles.skill}>
+              <DoMark className={styles.mark} />
+              <span>
+                {text.passed} <strong>{skill}</strong>.
+              </span>
+            </p>
+            <NextLesson lang={lang} titles={titles} />
+            <div className="button-row">
+              <Link href={toPath(lang, `/diplome/${scam.slug}`)} className="button button-secondary">
+                {text.diploma}
+              </Link>
+              <ShareButton
+                lang={lang}
+                label={text.share}
+                text={text.shareText(skill)}
+                path={toPath(lang, `/cours/${scam.slug}`)}
+              />
+            </div>
+          </>
+        ) : (
+          <>
+            <p>{text.failed}</p>
+            <div className="button-row">
+              <button type="button" className="button" onClick={() => goTo(0)}>
+                {text.readAgain}
+              </button>
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={() => goTo(screens.length)}
+              >
+                {text.tryAgain}
+              </button>
+            </div>
+          </>
+        )}
+        <p>
+          <Link href={toPath(lang, `/arnaques/${scam.slug}`)}>{text.sheet}</Link>
+        </p>
+      </div>
+    );
+  }
+
+  const questionIndex = step - screens.length;
+  if (questionIndex >= 0) {
+    return (
+      <div className={styles.lesson}>
+        <StepBar label={text.question(questionIndex + 1, questions.length)} step={step + 1} total={total} />
+        <Question
+          key={questionIndex}
+          lang={lang}
+          question={questions[questionIndex]}
+          isLast={questionIndex === questions.length - 1}
+          headingRef={headingRef}
+          onAnswer={(isCorrect) => setAnswers([...answers, isCorrect])}
+          onNext={goToNextQuestion}
+        />
+      </div>
+    );
+  }
+
+  const screen = screens[step];
+  return (
+    <div className={styles.lesson}>
+      <StepBar label={text.step(step + 1, total)} step={step + 1} total={total} />
+
+      {screen === "story" && (
+        <>
+          <h2 ref={headingRef} tabIndex={-1}>
+            {text.story}
+          </h2>
+          {isEasy ? (
+            <EasyLines lines={easy.story} />
+          ) : (
+            scam.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+          )}
+        </>
+      )}
+
+      {screen === "signs" && (
+        <>
+          <h2 ref={headingRef} tabIndex={-1}>
+            {text.look}
+          </h2>
+          <MessageMock lang={lang} message={personalise(scam.example, bank)} />
+          {isEasy ? (
+            <>
+              <h3>{text.signs}</h3>
+              <EasyLines lines={easy.signs} />
+            </>
+          ) : (
+            <AdviceList kind="warning" title={text.signs} items={scam.warningSigns} />
+          )}
+        </>
+      )}
+
+      {screen === "address" && scam.addressLesson && (
+        <div ref={headingRef} tabIndex={-1} className={styles.address}>
+          <AddressLesson lang={lang} lesson={scam.addressLesson} />
+        </div>
+      )}
+
+      {screen === "advice" && (
+        <>
+          <h2 ref={headingRef} tabIndex={-1}>
+            {text.advice}
+          </h2>
+          {isEasy ? (
+            <EasyLines lines={easy.actions} />
+          ) : (
+            <AdvicePair>
+              <AdviceList kind="never" title={text.never} items={scam.neverDo} />
+              <AdviceList kind="do" title={text.do} items={scam.doInstead} />
+            </AdvicePair>
+          )}
+        </>
+      )}
+
+      <div className="button-row">
+        <button type="button" className="button button-large" onClick={() => goTo(step + 1)}>
+          {step === screens.length - 1 ? text.toQuestions : text.next}
+          <Icon name="arrow" />
+        </button>
+        {step > 0 && (
+          <button type="button" className="button button-secondary" onClick={() => goTo(step - 1)}>
+            {text.back}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function EasyLines({ lines }: { lines: EasyLine[] }) {
+  return (
+    <ul className={styles.easy}>
+      {lines.map((line) => (
+        <li key={line.text}>
+          <IconMark icon={line.icon} className={styles.easyMark} />
+          {line.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+type QuestionProps = {
+  lang: Lang;
+  question: LessonQuestion;
+  isLast: boolean;
+  headingRef: React.RefObject<HTMLHeadingElement | null>;
+  onAnswer: (isCorrect: boolean) => void;
+  onNext: () => void;
+};
+
+/** One question. The answer is explained right after the choice, right or wrong. */
+function Question({ lang, question, isLast, headingRef, onAnswer, onNext }: QuestionProps) {
+  const text = texts[lang];
+  const [chosen, setChosen] = useState<number | null>(null);
+  const resultRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (chosen !== null) resultRef.current?.focus();
+  }, [chosen]);
+
+  function choose(index: number) {
+    stopSpeech();
+    setChosen(index);
+    onAnswer(question.choices[index].isCorrect);
+  }
+
+  return (
+    <>
+      <h2 ref={headingRef} tabIndex={-1}>
+        {question.question}
+      </h2>
+      {chosen === null ? (
+        <div>
+          {question.choices.map((choice, index) => (
+            <button
+              key={choice.text}
+              type="button"
+              className="choice"
+              onClick={() => choose(index)}
+            >
+              {choice.text}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <>
+          <ul className={styles.answers}>
+            {question.choices.map((choice, index) => {
+              if (!choice.isCorrect && index !== chosen) return null;
+              const AnswerMark = choice.isCorrect ? DoMark : NeverMark;
+              return (
+                <li key={choice.text}>
+                  <AnswerMark className={styles.answerMark} />
+                  {choice.text}
+                </li>
+              );
+            })}
+          </ul>
+          <p ref={resultRef} tabIndex={-1} role="status">
+            <strong>
+              {question.choices[chosen].isCorrect ? text.right : text.wrong}
+              {lang === "fr" ? "\u00a0: " : ": "}
+            </strong>
+            {question.explanation}
+          </p>
+          <button type="button" className="button button-large" onClick={onNext}>
+            {isLast ? text.seeResult : text.next}
+          </button>
+        </>
+      )}
+    </>
+  );
+}

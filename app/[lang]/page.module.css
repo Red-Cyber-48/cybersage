@@ -1,0 +1,112 @@
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.intro h1 {
+  max-width: none;
+  font-size: clamp(1.9rem, 1.2rem + 4vw, 3.4rem);
+  line-height: 1.08;
+}
+
+.intro .lead {
+  max-width: 30rem;
+}
+
+.try {
+  padding: clamp(1rem, 4vw, 1.8rem);
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+  background: var(--sky);
+}
+
+:global([data-theme="contrast"]) .try {
+  border: 2px solid #fff;
+}
+
+.actions {
+  display: grid;
+  gap: 1rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actions a {
+  display: grid;
+  gap: 0.3rem;
+  align-content: end;
+  height: 100%;
+  min-height: 9rem;
+  padding: 1.3rem 1.5rem;
+  border: 2px solid var(--button-border);
+  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+  color: inherit;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.actions a:hover .name {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.15em;
+}
+
+.icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.doubt a {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.practise a {
+  background: var(--blue);
+  color: #fff;
+}
+
+.urgent a {
+  border-color: var(--red);
+  color: var(--text);
+}
+
+.urgent .icon {
+  color: var(--red);
+}
+
+:global([data-theme="dark"]) .urgent a,
+:global([data-theme="contrast"]) .urgent a {
+  border-color: #ff8b97;
+}
+
+:global([data-theme="dark"]) .urgent .icon,
+:global([data-theme="contrast"]) .urgent .icon {
+  color: inherit;
+}
+
+.help {
+  max-width: 40rem;
+  margin-top: 4rem;
+}
+
+@container (min-width: 50rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+  }
+
+  /* The doubt comes first and takes more room: it is the urgent need. */
+  .actions {
+    grid-template-columns: 2fr 1.2fr 1.2fr;
+  }
+}

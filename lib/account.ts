@@ -1,0 +1,189 @@
+import type { User } from "@supabase/supabase-js";
+import type { Lang } from "./i18n.ts";
+import { createLocalStore } from "./local-store.ts";
+import { disableNotifications } from "./notifications.ts";
+import { clearProgress, setSyncedStudent, syncProgress } from "./progress-store.ts";
+import { getSupabase, isAccountEnabled, mayBeSignedIn, unwrap } from "./supabase.ts";
+
+export type Role = "organisation" | "family" | "learner";
+
+export type Profile = { id: string; role: Role; display_name: string; phone: string | null };
+
+/** Someone who follows a student. "Required": only the organisation can end this follow-up. */
+export type Follower = Pick<Profile, "id" | "display_name" | "phone" | "role"> & {
+  isRequired: boolean;
+};
+
+export type Account =
+  /** "loading" is only used before the first check. */
+  | { status: "loading" | "disabled" | "signed-out" }
+  | { status: "supervisor"; profile: Profile }
+  | {
+      status: "student";
+      studentId: string;
+      name: string;
+      /** A student who uses a number has no e-mail account of their own. */
+      hasEmail: boolean;
+      followers: Follower[];
+    };
+
+/** The last known account is kept, so the site still knows the person when offline. */
+export const accountStore = createLocalStore<Account>("account", { status: "loading" });
+
+async function readAccount(user: User): Promise<Account> {
+  const supabase = await getSupabase();
+  const findProfile = () =>
+    unwrap(supabase.from("profiles").select("id, role, display_name, phone").eq("id", user.id));
+
+  let [profile] = (await findProfile()) as Profile[];
+  // First visit after the confirmation e-mail: the choices made at sign-up are applied now.
+  if (!profile && !user.is_anonymous && user.user_metadata.role) {
+    await unwrap(
+      supabase.rpc("set_up_account", {
+        new_role: user.user_metadata.role,
+        new_name: user.user_metadata.name,
+      }),
+    );
+    [profile] = (await findProfile()) as Profile[];
+  }
+  if (profile && profile.role !== "learner") return { status: "supervisor", profile };
+
+  const [login] = await unwrap(
+    supabase.from("student_logins").select("student_id").eq("user_id", user.id),
+  );
+  if (!login) return { status: "signed-out" };
+
+  const [students, supervisions] = await Promise.all([
+    unwrap(supabase.from("students").select("display_name, created_by").eq("id", login.student_id)),
+    unwrap(
+      supabase
+        .from("supervisions")
+        .select("profiles(id, display_name, phone, role)")
+        .eq("student_id", login.student_id)
+        .order("created_at"),
+    ),
+  ]);
+  const student = students[0];
+  const followers = supervisions
+    .flatMap((row) => row.profiles as unknown as Omit<Follower, "isRequired">)
+    .map((follower) => ({
+      ...follower,
+      isRequired: follower.role === "organisation" && follower.id === student.created_by,
+    }));
+
+  return {
+    status: "student",
+    studentId: login.student_id,
+    name: student.display_name,
+    hasEmail: !user.is_anonymous,
+    followers,
+  };
+}
+
+/** Finds out who is signed in. Called once per visit, and after each change. */
+export async function refreshAccount(): Promise<void> {
+  if (!isAccountEnabled) {
+    accountStore.set({ status: "disabled" });
+    return;
+  }
+  if (!mayBeSignedIn()) {
+    accountStore.set({ status: "signed-out" });
+    return;
+  }
+  try {
+    const supabase = await getSupabase();
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    const user = data.session?.user;
+    accountStore.set(user ? await readAccount(user) : { status: "signed-out" });
+  } catch {
+    // Offline: keep the last known account.
+    if (accountStore.get().status === "loading") accountStore.set({ status: "signed-out" });
+  }
+  const account = accountStore.get();
+  setSyncedStudent(account.status === "student" ? account.studentId : null);
+  await syncProgress();
+}
+
+export async function signIn(email: string, password: string) {
+  const supabase = await getSupabase();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  await refreshAccount();
+}
+
+/** Returns true when the person must first open a confirmation e-mail. */
+export async function signUp(
+  values: { role: Role; name: string; email: string; password: string },
+  lang: Lang,
+): Promise<boolean> {
+  const supabase = await getSupabase();
+  const { data, error } = await supabase.auth.signUp({
+    email: values.email,
+    password: values.password,
+    options: {
+      data: { role: values.role, name: values.name, lang },
+      emailRedirectTo: `${location.origin}/${lang}/connexion`,
+    },
+  });
+  if (error) throw error;
+  if (!data.session) return true;
+  await refreshAccount();
+  return false;
+}
+
+export type CodePreview =
+  | { status: "unknown-code" | "too-many-attempts" | "wrong-account" }
+  | {
+      status: "ok";
+      kind: "login" | "supervision";
+      isRequired: boolean;
+      studentName: string;
+      supervisors: string[];
+    };
+
+/** Looks up a student number. A device without account gets an anonymous session first. */
+export async function previewStudentNumber(code: string): Promise<CodePreview> {
+  const supabase = await getSupabase();
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) {
+    const { error } = await supabase.auth.signInAnonymously();
+    if (error) throw error;
+  }
+  return previewCode(code);
+}
+
+export async function previewCode(code: string): Promise<CodePreview> {
+  const supabase = await getSupabase();
+  return (await unwrap(supabase.rpc("preview_code", { code }))) as CodePreview;
+}
+
+export async function redeemCode(code: string): Promise<{ status: string; studentId?: string }> {
+  const supabase = await getSupabase();
+  const result = await unwrap(supabase.rpc("redeem_code", { code }));
+  await refreshAccount();
+  return result;
+}
+
+/** Leaves this device only. What the database already received is kept there. */
+export async function signOut() {
+  await syncProgress();
+  await leaveDevice();
+}
+
+export async function deleteAccount() {
+  const supabase = await getSupabase();
+  await unwrap(supabase.rpc("delete_my_account"));
+  await leaveDevice();
+}
+
+/** The next person who uses this device must find nothing of the previous one. */
+async function leaveDevice() {
+  // Without network the notifications stay registered, but signing out must still work.
+  await disableNotifications().catch(() => {});
+  const supabase = await getSupabase();
+  await supabase.auth.signOut({ scope: "local" });
+  setSyncedStudent(null);
+  clearProgress();
+  accountStore.set({ status: "signed-out" });
+}

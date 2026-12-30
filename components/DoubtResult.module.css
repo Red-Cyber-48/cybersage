@@ -1,0 +1,50 @@
+.result {
+  max-width: 46rem;
+  margin-bottom: 1.5rem;
+  padding: clamp(1.2rem, 4vw, 2.2rem);
+  border: 3px solid var(--link);
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+}
+
+.level {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.mark {
+  flex: none;
+  width: 3.4rem;
+}
+
+.result h1 {
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.1rem);
+}
+
+.result ol {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0 0 1.3rem;
+  padding-left: 1.5rem;
+}
+
+.result li::marker {
+  font-weight: 800;
+}
+
+.result p,
+.result li {
+  max-width: var(--measure);
+}
+
+.stop {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+.caution {
+  border-color: var(--yellow);
+  background: var(--yellow-soft);
+}

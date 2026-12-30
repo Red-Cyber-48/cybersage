@@ -22,7 +22,17 @@ export type IconName =
   | "question"
   | "exclamation"
   | "checklist"
-  | "arrow";
+  | "arrow"
+  | "lock"
+  | "clock"
+  | "card"
+  | "power"
+  | "share"
+  | "book"
+  | "heart"
+  | "camera"
+  | "home"
+  | "bell";
 
 const drawings: Record<IconName, ReactNode> = {
   phone: (
@@ -110,6 +120,62 @@ const drawings: Record<IconName, ReactNode> = {
     </>
   ),
   arrow: <path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" strokeWidth="2.6" />,
+  lock: (
+    <>
+      <rect fill="currentColor" x="4.5" y="10.5" width="15" height="10" rx="1.5" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" strokeWidth="2.4" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 6.5V12l3.8 2.4" strokeWidth="2.4" />
+    </>
+  ),
+  card: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="2" />
+      <path d="M2.5 9.8h19" strokeWidth="3.4" />
+      <path d="M6 15h4" />
+    </>
+  ),
+  power: (
+    <>
+      <path d="M12 3v8.5" strokeWidth="2.8" />
+      <path d="M7 6.2a7.8 7.8 0 1 0 10 0" strokeWidth="2.6" />
+    </>
+  ),
+  share: (
+    <>
+      <path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5" strokeWidth="2.4" />
+      <path d="M7 11.5H4.5v9h15v-9H17" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2z" />
+      <path d="M12 6.5v14" />
+    </>
+  ),
+  heart: (
+    <path
+      fill="currentColor"
+      d="M12 20C5.5 15.5 3 12.3 3 8.8A4.7 4.7 0 0 1 12 6.7a4.7 4.7 0 0 1 9 2.1c0 3.5-2.5 6.7-9 11.2z"
+    />
+  ),
+  camera: (
+    <>
+      <path d="M3 7.5h4L8.5 5h7L17 7.5h4v12H3z" />
+      <circle cx="12" cy="13" r="3.6" />
+    </>
+  ),
+  home: <path d="M3.5 11.5 12 4l8.5 7.5M6 10v10h12V10M10.5 20v-5.5h3V20" />,
+  bell: (
+    <>
+      <path d="M5 17.5c1.5-1.8 2-3.5 2-7a5 5 0 0 1 10 0c0 3.5.5 5.2 2 7z" />
+      <path d="M10 20.5h4" strokeWidth="2.6" />
+    </>
+  ),
 };
 
 export function IconShapes({ name }: { name: IconName }) {

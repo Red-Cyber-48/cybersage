@@ -1,0 +1,28 @@
+.story {
+  display: grid;
+  gap: 0.5rem 3rem;
+  max-width: 58rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.story h2 {
+  margin: 0;
+}
+
+.story p {
+  max-width: var(--measure);
+}
+
+.lesson {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@container (min-width: 50rem) {
+  .story {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}

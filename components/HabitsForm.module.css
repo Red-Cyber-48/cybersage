@@ -1,0 +1,39 @@
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.add input {
+  flex: 1 1 12rem;
+}
+
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.services li {
+  display: flex;
+  align-items: center;
+  padding-left: 1.1rem;
+  border-radius: 1.8rem;
+  background: var(--soft);
+  font-weight: 700;
+}
+
+.services button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}

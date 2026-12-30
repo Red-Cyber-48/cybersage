@@ -1,3 +1,5 @@
+import type { Lang, Translated } from "./i18n.ts";
+
 /**
  * Small wrapper around the browser's speech synthesis.
  * Only one text is read at a time. Each button has its own id,
@@ -29,24 +31,26 @@ export function getActiveSpeechId() {
   return activeId;
 }
 
-/** Prefers a voice from France that is installed on the device. */
-function findFrenchVoice(): SpeechSynthesisVoice | undefined {
+const preferredAccents: Translated<RegExp> = { fr: /^fr[-_]fr/i, en: /^en[-_]gb/i };
+
+/** Prefers a voice installed on the device, with the accent of France or Great Britain. */
+function findVoice(lang: Lang): SpeechSynthesisVoice | undefined {
   if (!("speechSynthesis" in window)) return undefined;
   const voices = window.speechSynthesis
     .getVoices()
-    .filter((voice) => voice.lang.toLowerCase().startsWith("fr"));
-  const isFromFrance = (voice: SpeechSynthesisVoice) => /^fr[-_]fr/i.test(voice.lang);
+    .filter((voice) => voice.lang.toLowerCase().startsWith(lang));
+  const hasAccent = (voice: SpeechSynthesisVoice) => preferredAccents[lang].test(voice.lang);
 
   return (
-    voices.find((voice) => isFromFrance(voice) && voice.localService) ??
+    voices.find((voice) => hasAccent(voice) && voice.localService) ??
     voices.find((voice) => voice.localService) ??
-    voices.find(isFromFrance) ??
+    voices.find(hasAccent) ??
     voices[0]
   );
 }
 
-export function canSpeakFrench(): boolean {
-  return findFrenchVoice() !== undefined;
+export function canSpeak(lang: Lang): boolean {
+  return findVoice(lang) !== undefined;
 }
 
 export function subscribeToVoices(listener: () => void) {
@@ -76,8 +80,8 @@ export function splitIntoChunks(text: string): string[] {
   return chunks.map((chunk) => chunk.trim()).filter(Boolean);
 }
 
-export function startSpeech(id: string, parts: SpeechPart[]) {
-  const voice = findFrenchVoice();
+export function startSpeech(id: string, lang: Lang, parts: SpeechPart[]) {
+  const voice = findVoice(lang);
   if (!voice) return;
 
   window.speechSynthesis.cancel();
@@ -87,7 +91,7 @@ export function startSpeech(id: string, parts: SpeechPart[]) {
     splitIntoChunks(part.text).map((chunk) => {
       const utterance = new SpeechSynthesisUtterance(chunk);
       utterance.voice = voice;
-      utterance.lang = "fr-FR";
+      utterance.lang = voice.lang;
       utterance.rate = 0.9;
       utterance.pitch = part.pitch ?? 1;
       return utterance;

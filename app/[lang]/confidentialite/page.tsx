@@ -1,0 +1,166 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { toLang } from "@/lib/i18n";
+import { toPath } from "@/lib/navigation";
+
+type Section = { title: string; paragraphs?: string[]; list?: string[] };
+
+const texts: Record<"fr" | "en", { title: string; description: string; lead: string; sections: Section[]; help: string }> = {
+  fr: {
+    title: "Vos données",
+    description: "Ce que le site garde, où, pendant combien de temps, et comment tout effacer.",
+    lead: "Vous pouvez utiliser tout le site sans compte. Dans ce cas, rien ne quitte votre appareil.",
+    sections: [
+      {
+        title: "Sans compte",
+        paragraphs: [
+          "Vos résultats, votre leçon en cours, la taille du texte et les couleurs sont gardés sur votre appareil. Personne d'autre ne les voit, nous non plus.",
+          "Pour tout effacer, videz les données du site dans les réglages de votre navigateur.",
+        ],
+      },
+      {
+        title: "Avec un compte ou un numéro d'élève",
+        paragraphs: ["Ces informations sont envoyées à notre base de données :"],
+        list: [
+          "votre prénom ou votre surnom, et votre e-mail si vous en avez donné un ;",
+          "vos résultats, la leçon en cours et votre temps de cours par jour ;",
+          "les questions que vous envoyez, avec la capture d'écran si vous en joignez une ;",
+          "le numéro de téléphone de la personne qui vous suit, si elle l'a écrit.",
+        ],
+      },
+      {
+        title: "Qui voit vos progrès ?",
+        paragraphs: [
+          "Seulement les personnes qui vous suivent. Leur nom est écrit dans « Mes proches ».",
+          "Vous pouvez arrêter de partager avec un proche quand vous voulez. Si un établissement a créé votre compte, c'est lui qui peut arrêter le suivi.",
+        ],
+      },
+      {
+        title: "Ce qui ne part jamais",
+        paragraphs: [
+          "Le nom de votre banque et la liste de vos services restent sur votre appareil. Vos réponses aux questions du quiz aussi : seul le score est envoyé.",
+          "Quand vous vérifiez un message, rien n'est envoyé tant que vous n'avez pas touché « Envoyer ».",
+        ],
+      },
+      {
+        title: "Combien de temps ?",
+        paragraphs: [
+          "Les captures d'écran sont effacées au bout de 30 jours. Le reste est gardé jusqu'à ce que le compte soit supprimé.",
+        ],
+      },
+      {
+        title: "Tout effacer",
+        paragraphs: [
+          "Ouvrez votre espace, puis « Supprimer mon compte ». L'effacement est immédiat. Si un établissement vous suit, demandez-lui d'effacer votre dossier.",
+        ],
+      },
+      {
+        title: "Pas de publicité",
+        paragraphs: [
+          "Le site n'affiche pas de publicité, ne vend rien et ne mesure pas vos visites. Il ne vous demandera jamais votre numéro de carte ni un code de votre banque.",
+        ],
+      },
+    ],
+    help: "Je me sers du site sans compte",
+  },
+  en: {
+    title: "Your data",
+    description: "What the site keeps, where, for how long, and how to erase everything.",
+    lead: "You can use the whole site without an account. In that case, nothing leaves your device.",
+    sections: [
+      {
+        title: "Without an account",
+        paragraphs: [
+          "Your results, your current lesson, the text size and the colours are kept on your device. Nobody else can see them, and neither can we.",
+          "To erase everything, clear the site's data in your browser settings.",
+        ],
+      },
+      {
+        title: "With an account or a student number",
+        paragraphs: ["This information is sent to our database:"],
+        list: [
+          "your first name or nickname, and your e-mail address if you gave one;",
+          "your results, the current lesson and your study time per day;",
+          "the questions you send, with the screenshot if you attach one;",
+          "the phone number of the person who follows you, if they wrote it down.",
+        ],
+      },
+      {
+        title: "Who sees your progress?",
+        paragraphs: [
+          "Only the people who follow you. Their names are listed in “My people”.",
+          "You can stop sharing with a relative whenever you like. If an organisation created your account, only the organisation can end the follow-up.",
+        ],
+      },
+      {
+        title: "What never leaves",
+        paragraphs: [
+          "The name of your bank and the list of your services stay on your device. So do your quiz answers: only the score is sent.",
+          "When you check a message, nothing is sent until you tap “Send”.",
+        ],
+      },
+      {
+        title: "For how long?",
+        paragraphs: [
+          "Screenshots are erased after 30 days. The rest is kept until the account is deleted.",
+        ],
+      },
+      {
+        title: "Erase everything",
+        paragraphs: [
+          "Open your space, then “Delete my account”. It is erased immediately. If an organisation follows you, ask them to erase your record.",
+        ],
+      },
+      {
+        title: "No advertising",
+        paragraphs: [
+          "The site shows no advertising, sells nothing and does not track your visits. It will never ask for your card number or a code from your bank.",
+        ],
+      },
+    ],
+    help: "Use the site without an account",
+  },
+};
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/confidentialite">): Promise<Metadata> {
+  const text = texts[toLang((await params).lang)];
+  return { title: text.title, description: text.description };
+}
+
+export default async function PrivacyPage({ params }: PageProps<"/[lang]/confidentialite">) {
+  const lang = toLang((await params).lang);
+  const text = texts[lang];
+
+  return (
+    <div className="container page-main">
+      <h1>{text.title}</h1>
+      <p className="lead prose">
+        <strong>{text.lead}</strong>
+      </p>
+      <div className="prose">
+        {text.sections.map((section) => (
+          <section key={section.title}>
+            <h2>{section.title}</h2>
+            {section.paragraphs?.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            {section.list && (
+              <ul>
+                {section.list.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+        <p style={{ marginTop: "2.5rem" }}>
+          <Link href={toPath(lang, "/cours")} className="button button-secondary">
+            {text.help}
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}

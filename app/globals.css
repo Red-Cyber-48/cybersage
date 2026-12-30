@@ -1,23 +1,73 @@
 :root {
-  --text: #23282d;
-  --sky: #e3eef8;
-  --blue: #0a4da2;
-  --blue-dark: #073a7b;
-  --red: #c4161c;
-  --red-dark: #9c0f14;
-  --green: #00693e;
-  --green-dark: #004f2e;
-  --yellow: #ffcb05;
-  --line: #cdd4da;
-  --control-line: #66727c;
-  --pole: #7c8790;
-  --pole-light: #a7b0b7;
-  --focus: #23282d;
+  /* "strong" is the dark band of the footer and of the fake message titles. */
+  --page: #fff;
+  --text: #17181c;
+  --sky: #e9eefc;
+  --soft: #eeeff2;
+  --line: #d3d6dd;
+  --control-line: #696e7a;
+  --strong: #17181c;
+  --link: #1639b4;
+  --link-hover: #0e2780;
+  --focus: #17181c;
+  --button-border: transparent;
+
+  /* Each color has one meaning: act, danger, good habit, suspicious. */
+  --blue: #1b45d7;
+  --blue-dark: #1233a3;
+  --red: #b9162b;
+  --red-dark: #8e0e1f;
+  --red-soft: #fdeced;
+  --green: #0b6540;
+  --green-dark: #074a2e;
+  --green-soft: #e6f4ec;
+  --yellow: #ffd84a;
+  --yellow-soft: #fff5d1;
+  /* Text on yellow stays dark in every theme. */
+  --ink: #17181c;
   /* Text column: lines stay under 70 characters. */
   --measure: 31rem;
 
   /* 1rem = 20px. Every size on the site is in rem, so the whole page grows together. */
   font-size: 125%;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #131418;
+  --text: #f0f1f4;
+  --sky: #1c2440;
+  --soft: #24262d;
+  --line: #3b3e48;
+  --control-line: #989dab;
+  --strong: #24262d;
+  --link: #a9bdff;
+  --link-hover: #d3ddff;
+  --focus: #ffd84a;
+  --red-soft: #3a171c;
+  --green-soft: #12301f;
+  --yellow-soft: #37300f;
+}
+
+:root[data-theme="contrast"] {
+  color-scheme: dark;
+  --page: #000;
+  --text: #fff;
+  --sky: #000;
+  --soft: #1a1a1a;
+  --line: #fff;
+  --control-line: #fff;
+  --strong: #000;
+  --link: #ffe14d;
+  --link-hover: #fff;
+  --focus: #ffe14d;
+  --button-border: #fff;
+  --blue: #1233a3;
+  --red: #8e0e1f;
+  --red-soft: #000;
+  --green: #074a2e;
+  --green-soft: #000;
+  --yellow-soft: #000;
 }
 
 :root[data-text-size="large"] {
@@ -44,7 +94,7 @@ html {
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--page);
   color: var(--text);
   font-family: var(--font-atkinson), Verdana, sans-serif;
   line-height: 1.6;
@@ -89,7 +139,8 @@ h3 {
 h1 {
   max-width: 22em;
   margin: 0 0 1.2rem;
-  font-size: clamp(1.6rem, 1.1rem + 3vw, 2.6rem);
+  font-size: clamp(1.7rem, 1.1rem + 3.2vw, 2.8rem);
+  letter-spacing: -0.015em;
 }
 
 h2 {
@@ -121,7 +172,7 @@ p {
 }
 
 a {
-  color: var(--blue);
+  color: var(--link);
   text-decoration-thickness: 0.09em;
   text-underline-offset: 0.18em;
 }
@@ -133,7 +184,7 @@ a:hover {
 :focus-visible {
   outline: 4px solid var(--focus);
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px #fff;
+  box-shadow: 0 0 0 3px var(--page);
 }
 
 .icon {
@@ -149,8 +200,8 @@ a:hover {
   gap: 0.6rem;
   min-height: 60px;
   padding: 0.7rem 1.5rem;
-  border: 2px solid var(--blue);
-  border-radius: 0.5rem;
+  border: 2px solid var(--button-border);
+  border-radius: 0.8rem;
   background: var(--blue);
   color: #fff;
   font: inherit;
@@ -162,38 +213,39 @@ a:hover {
 }
 
 .button:hover {
-  border-color: var(--blue-dark);
   background: var(--blue-dark);
   text-decoration: underline;
 }
 
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 .button-secondary {
-  background: #fff;
-  color: var(--blue);
+  border-color: currentColor;
+  background: var(--page);
+  color: var(--link);
 }
 
 .button-secondary:hover {
   background: var(--sky);
-  color: var(--blue-dark);
+  color: var(--link-hover);
 }
 
 .button-danger {
-  border-color: var(--red);
   background: var(--red);
 }
 
 .button-danger:hover {
-  border-color: var(--red-dark);
   background: var(--red-dark);
 }
 
 .button-success {
-  border-color: var(--green);
   background: var(--green);
 }
 
 .button-success:hover {
-  border-color: var(--green-dark);
   background: var(--green-dark);
 }
 
@@ -227,10 +279,6 @@ a:hover {
   padding: 0.6rem 0;
 }
 
-.not-found-sign {
-  width: 8rem;
-  margin-bottom: 1.5rem;
-}
 
 .visually-hidden {
   position: absolute;
@@ -264,7 +312,143 @@ a:hover {
   }
 }
 
+.button-large {
+  min-height: 72px;
+  padding-inline: 1.8rem;
+  font-size: 1.25rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+/* Forms: a label above, one large field per line. */
+.field {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 26rem;
+  margin-bottom: 1.4rem;
+}
+
+.field label,
+.field-label {
+  font-weight: 700;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--control-line);
+  border-radius: 0.4rem;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+
+.field textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+.form-message {
+  max-width: var(--measure);
+  padding-left: 0.9rem;
+  border-left: 8px solid var(--red);
+  font-weight: 700;
+}
+
+.form-message.is-good {
+  border-color: var(--green);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 36rem;
+  min-height: 68px;
+  margin-bottom: 0.7rem;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--control-line);
+  border-radius: 0.8rem;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.choice .icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--link);
+}
+
+.choice:hover {
+  border-color: var(--link);
+  background: var(--sky);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--link);
+  background: var(--sky);
+  box-shadow: inset 0 0 0 2px var(--link);
+  font-weight: 700;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.choice input {
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0;
+  accent-color: var(--blue);
+  outline: none;
+  box-shadow: none;
+}
+
+.choice-group {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.choice-group legend {
+  padding: 0 0 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* On paper, always black on white. */
 @media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --page: #fff;
+    --text: #000;
+    --sky: #fff;
+    --soft: #eee;
+    --line: #999;
+    --control-line: #666;
+    --strong: #23282d;
+    --link: #000;
+    --button-border: transparent;
+  }
+
   .no-print,
   .skip-link,
   body header,

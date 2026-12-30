@@ -1,6 +1,7 @@
 .footer {
   margin-top: 4rem;
-  background: var(--text);
+  border-top: 1px solid var(--line);
+  background: var(--strong);
   color: #fff;
 }
 
@@ -12,16 +13,25 @@
   margin: 0.4rem 0 0;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 2rem;
-  margin: 0 0 1rem;
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.columns ul {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.links a {
+.columns .title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.columns a {
   display: inline-flex;
   align-items: center;
   min-height: 56px;

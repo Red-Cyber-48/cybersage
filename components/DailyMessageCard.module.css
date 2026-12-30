@@ -1,0 +1,30 @@
+.card {
+  display: grid;
+  gap: 0.5rem 3rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 3px solid var(--text);
+}
+
+.card h2 {
+  margin: 0;
+}
+
+.card h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.35rem;
+}
+
+.card p {
+  max-width: 36rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+@container (min-width: 50rem) {
+  .card {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}

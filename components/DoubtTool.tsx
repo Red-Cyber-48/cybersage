@@ -1,153 +1,251 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { contacts } from "@/content/contacts";
-import { doubtOptions, NONE_OPTION_ID, NONE_OPTION_LABEL } from "@/content/doubt";
-import { getDoubtResult, toggleOption, type DoubtResult } from "@/lib/doubt";
-import { CallCard } from "./CallCard";
-import { DutySign, StopSign, WarningSign } from "./signs";
-import styles from "./DoubtTool.module.css";
+import { channels } from "@/content/channels";
+import {
+  contextOptions,
+  doubtOptions,
+  NONE_OPTION_ID,
+  NONE_OPTION_LABEL,
+  type ContextId,
+} from "@/content/doubt";
+import type { Channel } from "@/content/types";
+import { accountStore } from "@/lib/account";
+import { getDoubtLevel, toggleOption, type DoubtLevel } from "@/lib/doubt";
+import type { Lang } from "@/lib/i18n";
+import { stopSpeech } from "@/lib/speech";
+import { useDoubts } from "@/lib/use-doubts";
+import { AskRelative } from "./AskRelative";
+import { DoubtAnswers } from "./DoubtAnswers";
+import { DoubtResult } from "./DoubtResult";
+import { Icon } from "./icons";
+import { StepBar } from "./StepBar";
+
+const texts = {
+  fr: {
+    title: "J'ai un doute",
+    lead: "Si quelqu'un est au téléphone, raccrochez d'abord. Vous pourrez toujours rappeler.",
+    step: (step: number) => `Question ${step} sur 3`,
+    channel: "Qu'est-ce qui vous fait douter ?",
+    requests: "Que vous demande-t-on ?",
+    requestsHint: "Cochez tout ce qui correspond.",
+    missing: "Cochez au moins une case. Si rien ne correspond, choisissez la dernière.",
+    context: "Est-ce que vous vous y attendiez ?",
+    next: "Continuer",
+    back: "Revenir en arrière",
+    direct: "Je préfère demander directement à un proche",
+    private: "Rien n'est envoyé tant que vous n'avez pas touché « Envoyer ».",
+    again: "Vérifier autre chose",
+  },
+  en: {
+    title: "I have a doubt",
+    lead: "If someone is on the phone, hang up first. You can always call back.",
+    step: (step: number) => `Question ${step} of 3`,
+    channel: "What makes you doubt?",
+    requests: "What are they asking you to do?",
+    requestsHint: "Tick everything that applies.",
+    missing: "Tick at least one box. If nothing applies, choose the last one.",
+    context: "Were you expecting it?",
+    next: "Continue",
+    back: "Go back",
+    direct: "I would rather ask someone close",
+    private: "Nothing is sent until you tap “Send”.",
+    again: "Check something else",
+  },
+};
+
+type Screen = "channel" | "requests" | "context" | "result" | "ask" | "sent";
 
 const allOptions = [...doubtOptions, { id: NONE_OPTION_ID, label: NONE_OPTION_LABEL }];
 
-export function DoubtTool() {
-  const [selected, setSelected] = useState<string[]>([]);
-  const [result, setResult] = useState<DoubtResult | null>(null);
+/**
+ * The only page for a doubt: three short questions, a piece of advice, and,
+ * if the person wants, the opinion of someone they know.
+ */
+export function DoubtTool({ lang }: { lang: Lang }) {
+  const text = texts[lang];
+  const account = accountStore.use();
+  const { doubts, refresh } = useDoubts(account.status === "student");
+
+  const [screen, setScreen] = useState<Screen>("channel");
+  const [channel, setChannel] = useState<Channel | null>(null);
+  const [requests, setRequests] = useState<string[]>([]);
+  const [level, setLevel] = useState<DoubtLevel | null>(null);
   const [isMissingAnswer, setIsMissingAnswer] = useState(false);
-  const resultRef = useRef<HTMLHeadingElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const isFirstDisplay = useRef(true);
 
+  // Each new screen moves the reader to its title, except when the page opens.
   useEffect(() => {
-    if (result) resultRef.current?.focus();
-  }, [result]);
+    if (isFirstDisplay.current) {
+      isFirstDisplay.current = false;
+      return;
+    }
+    window.scrollTo(0, 0);
+    headingRef.current?.focus({ preventScroll: true });
+  }, [screen]);
 
-  function toggle(id: string) {
-    setSelected(toggleOption(selected, id));
-    // The old advice may be wrong now, so it is removed.
-    setResult(null);
+  function goTo(newScreen: Screen) {
+    stopSpeech();
     setIsMissingAnswer(false);
+    setScreen(newScreen);
   }
 
-  function showResult(event: React.FormEvent) {
-    event.preventDefault();
-    const newResult = getDoubtResult(selected);
-    setResult(newResult);
-    setIsMissingAnswer(newResult === null);
+  function chooseContext(context: ContextId) {
+    setLevel(getDoubtLevel(requests, context));
+    goTo("result");
   }
 
   function startAgain() {
-    setSelected([]);
-    setResult(null);
-    document.querySelector<HTMLInputElement>("#doubt-form input")?.focus();
+    setChannel(null);
+    setRequests([]);
+    setLevel(null);
+    goTo("channel");
+  }
+
+  const backButton = (previous: Screen) => (
+    <button type="button" className="button button-secondary" onClick={() => goTo(previous)}>
+      {text.back}
+    </button>
+  );
+
+  if (screen === "result" && level) {
+    return (
+      <>
+        <DoubtResult lang={lang} level={level} headingRef={headingRef} onAsk={() => goTo("ask")} />
+        <button type="button" className="button button-secondary" onClick={startAgain}>
+          {text.again}
+        </button>
+      </>
+    );
+  }
+
+  if (screen === "ask") {
+    return (
+      <>
+        <AskRelative
+          lang={lang}
+          channel={channel}
+          level={level}
+          headingRef={headingRef}
+          onSent={() => {
+            void refresh();
+            goTo("sent");
+          }}
+        />
+        {backButton(level ? "result" : "channel")}
+      </>
+    );
+  }
+
+  if (screen === "sent") {
+    return (
+      <>
+        <DoubtAnswers lang={lang} doubts={doubts.slice(0, 1)} headingRef={headingRef} />
+        <button type="button" className="button button-secondary" onClick={startAgain}>
+          {text.again}
+        </button>
+      </>
+    );
   }
 
   return (
     <>
-      <form id="doubt-form" onSubmit={showResult}>
-        <fieldset className={styles.options}>
-          <legend>Que vous demande-t-on ?</legend>
-          <p>Cochez tout ce qui correspond.</p>
-          {allOptions.map((option) => (
-            <label key={option.id} className={styles.option}>
-              <input
-                type="checkbox"
-                checked={selected.includes(option.id)}
-                onChange={() => toggle(option.id)}
-              />
-              <span>{option.label}</span>
-            </label>
-          ))}
-        </fieldset>
-        <button type="submit" className="button">
-          Voir le conseil
-        </button>
-        <p role="alert" className={styles.missing}>
-          {isMissingAnswer && "Cochez au moins une case. Si rien ne correspond, choisissez la dernière."}
-        </p>
-      </form>
-
-      <div aria-live="polite">
-        {result && (
-          <section className={`${styles.result} ${styles[result] ?? ""}`}>
-            {result === "stop" && <StopResult headingRef={resultRef} />}
-            {result === "caution" && <CautionResult headingRef={resultRef} />}
-            {result === "no-sign" && <NoSignResult headingRef={resultRef} />}
-            <button type="button" className="button button-secondary" onClick={startAgain}>
-              Vérifier autre chose
+      {screen === "channel" && (
+        <>
+          <h1>{text.title}</h1>
+          <p className="lead prose">{text.lead}</p>
+          {/* An answer that has just arrived is the first thing to see. */}
+          <DoubtAnswers lang={lang} doubts={doubts} />
+          <StepBar label={text.step(1)} step={1} total={3} />
+          <h2 ref={headingRef} tabIndex={-1} style={{ marginTop: 0 }}>
+            {text.channel}
+          </h2>
+          {channels[lang].map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              className="choice"
+              onClick={() => {
+                setChannel(option.id);
+                goTo("requests");
+              }}
+            >
+              <Icon name={option.id} />
+              {option.question}
             </button>
-          </section>
-        )}
-      </div>
-    </>
-  );
-}
+          ))}
+          <div className="button-row">
+            <button type="button" className="button button-secondary" onClick={() => goTo("ask")}>
+              <Icon name="people" />
+              {text.direct}
+            </button>
+          </div>
+          <p className="prose">{text.private}</p>
+        </>
+      )}
 
-type ResultProps = { headingRef: React.RefObject<HTMLHeadingElement | null> };
+      {screen === "requests" && (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (requests.length === 0) setIsMissingAnswer(true);
+            else goTo("context");
+          }}
+        >
+          <StepBar label={text.step(2)} step={2} total={3} />
+          <fieldset className="choice-group" aria-describedby="requests-hint">
+            <legend>
+              <h1 ref={headingRef} tabIndex={-1} style={{ marginBottom: 0 }}>
+                {text.requests}
+              </h1>
+            </legend>
+            <p id="requests-hint">{text.requestsHint}</p>
+            {allOptions.map((option) => (
+              <label key={option.id} className="choice">
+                <input
+                  type="checkbox"
+                  checked={requests.includes(option.id)}
+                  onChange={() => {
+                    setRequests(toggleOption(requests, option.id));
+                    setIsMissingAnswer(false);
+                  }}
+                />
+                {option.label[lang]}
+              </label>
+            ))}
+          </fieldset>
+          <p role="alert" className={isMissingAnswer ? "form-message" : undefined}>
+            {isMissingAnswer && text.missing}
+          </p>
+          <div className="button-row">
+            <button type="submit" className="button button-large">
+              {text.next}
+            </button>
+            {backButton("channel")}
+          </div>
+        </form>
+      )}
 
-function StopResult({ headingRef }: ResultProps) {
-  return (
-    <>
-      <StopSign className={styles.sign} />
-      <h2 ref={headingRef} tabIndex={-1}>
-        Arrêtez tout, c’est très probablement une arnaque.
-      </h2>
-      <ol>
-        <li>Raccrochez, ou fermez le message. Ne répondez plus.</li>
-        <li>Ne donnez rien : ni code, ni carte, ni argent.</li>
-        <li>
-          Appelez vous-même votre banque ou votre proche, avec un numéro que vous connaissez déjà.
-        </li>
-        <li>Racontez ce qui s’est passé à quelqu’un de confiance.</li>
-      </ol>
-      <CallCard contact={contacts.infoScam} />
-      <p>
-        <strong>Vous avez déjà donné quelque chose ?</strong> Agissez tout de suite, dans l’ordre.
-      </p>
-      <p>
-        <Link href="/urgence" className="button button-danger">
-          Voir les gestes d’urgence
-        </Link>
-      </p>
-    </>
-  );
-}
-
-function CautionResult({ headingRef }: ResultProps) {
-  return (
-    <>
-      <WarningSign className={styles.sign} />
-      <h2 ref={headingRef} tabIndex={-1}>
-        Méfiance, vérifiez avant de faire quoi que ce soit.
-      </h2>
-      <ol>
-        <li>Ne touchez pas le lien. Rien ne vous oblige à répondre maintenant.</li>
-        <li>
-          Allez vous-même sur le site officiel, en tapant son adresse, ou appelez avec un numéro que
-          vous connaissez déjà.
-        </li>
-        <li>Montrez le message à un proche.</li>
-      </ol>
-      <CallCard contact={contacts.infoScam} />
-    </>
-  );
-}
-
-function NoSignResult({ headingRef }: ResultProps) {
-  return (
-    <>
-      <DutySign icon="search" className={styles.sign} />
-      <h2 ref={headingRef} tabIndex={-1}>
-        Vous n’avez signalé aucun signe d’alerte.
-      </h2>
-      <p>
-        Cela ne prouve pas que le message est honnête. Si quelque chose vous gêne, faites confiance à
-        votre impression.
-      </p>
-      <p>
-        Vérifiez en appelant la personne ou l’organisme avec un numéro que vous connaissez déjà.
-        N’utilisez pas le numéro du message.
-      </p>
-      <CallCard contact={contacts.infoScam} />
+      {screen === "context" && (
+        <>
+          <StepBar label={text.step(3)} step={3} total={3} />
+          <h1 ref={headingRef} tabIndex={-1}>
+            {text.context}
+          </h1>
+          {contextOptions.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              className="choice"
+              onClick={() => chooseContext(option.id)}
+            >
+              {option.label[lang]}
+            </button>
+          ))}
+          <div className="button-row">{backButton("requests")}</div>
+        </>
+      )}
     </>
   );
 }

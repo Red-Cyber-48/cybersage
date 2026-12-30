@@ -1,0 +1,144 @@
+import type { Translated } from "../lib/i18n.ts";
+import type { ContactId } from "./contacts.ts";
+import type { SourceId } from "./sources.ts";
+
+/** What the person has given to the scammer. It decides which steps are shown. */
+export type LossId = "card" | "transfer" | "password" | "remote" | "handed" | "identity";
+
+export const losses: { id: LossId; label: Translated<string> }[] = [
+  {
+    id: "card",
+    label: { fr: "Mon numéro de carte, ou un code reçu par SMS", en: "My card number, or a code received by text" },
+  },
+  { id: "transfer", label: { fr: "J'ai fait un virement", en: "I made a bank transfer" } },
+  {
+    id: "handed",
+    label: { fr: "J'ai remis ma carte ou de l'argent à quelqu'un", en: "I handed my card or money to someone" },
+  },
+  { id: "password", label: { fr: "Un mot de passe", en: "A password" } },
+  {
+    id: "remote",
+    label: { fr: "Quelqu'un a pris la main sur mon ordinateur", en: "Someone took control of my computer" },
+  },
+  {
+    id: "identity",
+    label: { fr: "Une copie de ma carte d'identité", en: "A copy of my identity card" },
+  },
+];
+
+export type EmergencyStep = {
+  id: string;
+  /** The step is only shown for these losses. Empty: always shown. */
+  for: LossId[];
+  title: Translated<string>;
+  text: Translated<string[]>;
+  contacts?: ContactId[];
+  links?: SourceId[];
+};
+
+/** In the order to follow: money first, because every minute counts. */
+export const emergencySteps: EmergencyStep[] = [
+  {
+    id: "stop",
+    for: [],
+    title: { fr: "Coupez le contact", en: "Cut off contact" },
+    text: {
+      fr: ["Raccrochez. Ne répondez plus, même si on insiste ou si on vous menace."],
+      en: ["Hang up. Do not reply any more, even if they insist or threaten you."],
+    },
+  },
+  {
+    id: "unplug",
+    for: ["remote"],
+    title: { fr: "Éteignez l'ordinateur", en: "Turn off the computer" },
+    text: {
+      fr: [
+        "Appuyez longtemps sur le bouton de démarrage. L'escroc ne peut plus rien voir.",
+        "Avant de vous en resservir, faites-le regarder par un proche ou un réparateur que vous connaissez.",
+      ],
+      en: [
+        "Hold down the power button. The scammer can no longer see anything.",
+        "Before you use it again, have it checked by someone close or a repairer you know.",
+      ],
+    },
+  },
+  {
+    id: "card",
+    for: ["card", "handed", "remote"],
+    title: { fr: "Faites bloquer votre carte", en: "Have your card blocked" },
+    text: {
+      fr: [
+        "Appelez votre banque, avec le numéro au dos de votre carte ou sur un relevé. Dites : « Je veux bloquer ma carte et contester une opération. »",
+        "Vous ne trouvez pas le numéro ? Appelez celui-ci :",
+      ],
+      en: [
+        "Call your bank, with the number on the back of your card or on a statement. Say: “I want to block my card and dispute a payment.”",
+        "You cannot find the number? In France, call this one:",
+      ],
+    },
+    contacts: ["cardBlocking"],
+  },
+  {
+    id: "transfer",
+    for: ["transfer"],
+    title: { fr: "Demandez à annuler le virement", en: "Ask to cancel the transfer" },
+    text: {
+      fr: ["Appelez votre banque maintenant. Dites : « J'ai été victime d'une arnaque. Pouvez-vous rappeler ce virement ? » Plus vous appelez tôt, plus il y a de chances."],
+      en: ["Call your bank now. Say: “I have been scammed. Can you recall this transfer?” The sooner you call, the better the chances."],
+    },
+  },
+  {
+    id: "password",
+    for: ["password", "remote"],
+    title: { fr: "Changez vos mots de passe", en: "Change your passwords" },
+    text: {
+      fr: ["Commencez par votre boîte e-mail, puis votre banque, puis le compte concerné. Utilisez un autre appareil si quelqu'un a pris la main sur votre ordinateur."],
+      en: ["Start with your e-mail account, then your bank, then the account concerned. Use another device if someone took control of your computer."],
+    },
+  },
+  {
+    id: "proof",
+    for: [],
+    title: { fr: "Gardez les preuves", en: "Keep the evidence" },
+    text: {
+      fr: ["N'effacez rien : messages, numéros, relevés de compte. Prenez l'écran en photo si c'est plus simple."],
+      en: ["Delete nothing: messages, numbers, bank statements. Take a photo of the screen if that is easier."],
+    },
+  },
+  {
+    id: "help",
+    for: [],
+    title: { fr: "Parlez à quelqu'un dont c'est le métier", en: "Talk to someone whose job it is" },
+    text: {
+      fr: ["On vous écoute, on ne vous juge pas, et on vous dit quoi faire ensuite."],
+      en: ["They listen, they do not judge you, and they tell you what to do next."],
+    },
+    contacts: ["infoScam", "victimSupport"],
+  },
+  {
+    id: "bankReport",
+    for: ["card"],
+    title: { fr: "Signalez la fraude à la carte", en: "Report the card fraud" },
+    text: {
+      fr: ["Si vous avez toujours votre carte et que vous l'avez fait bloquer, vous pouvez signaler la fraude en ligne."],
+      en: ["If you still have your card and have had it blocked, you can report the fraud online in France."],
+    },
+    links: ["perceval"],
+  },
+  {
+    id: "complaint",
+    for: [],
+    title: { fr: "Portez plainte", en: "Report it to the police" },
+    text: {
+      fr: ["Allez au commissariat ou à la gendarmerie avec vos preuves, accompagné si vous le souhaitez. Certaines plaintes se font en ligne."],
+      en: ["Go to a police station (commissariat or gendarmerie) with your evidence, with someone if you like. Some complaints can be made online."],
+    },
+    links: ["thesee"],
+  },
+];
+
+export function getStepsFor(selected: LossId[]): EmergencyStep[] {
+  return emergencySteps.filter(
+    (step) => step.for.length === 0 || step.for.some((loss) => selected.includes(loss)),
+  );
+}

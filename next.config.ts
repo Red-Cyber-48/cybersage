@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 
-// The site only loads its own files, so everything is limited to 'self'.
+// The browser talks to the database directly: its address must be allowed.
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+
+// The site only loads its own files, so everything else is limited to 'self'.
 // 'unsafe-inline' is needed by the small scripts Next.js adds to static pages.
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -10,7 +13,9 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${supabaseUrl}`.trim(),
+  "worker-src 'self'",
+  "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -19,6 +24,24 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Identifies each deployment. The offline copy is renewed when it changes.
+  env: {
+    NEXT_PUBLIC_BUILD_ID: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? String(Date.now()),
+  },
+  // Pages live under /fr and /en, so an unknown address has no layout: it needs its own page.
+  experimental: { globalNotFound: true },
+  async redirects() {
+    return [
+      // The browser's first language decides. French is the default.
+      {
+        source: "/",
+        has: [{ type: "header", key: "accept-language", value: "en.*" }],
+        destination: "/en",
+        permanent: false,
+      },
+      { source: "/", destination: "/fr", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

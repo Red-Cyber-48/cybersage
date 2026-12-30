@@ -1,0 +1,128 @@
+.layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.layout h2 {
+  margin-top: 0;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 22rem;
+  min-height: 24rem;
+  padding: 0.7rem;
+  border-radius: 2.4rem;
+  background: #17181c;
+}
+
+:global([data-theme="dark"]) .phone,
+:global([data-theme="contrast"]) .phone {
+  border: 2px solid var(--control-line);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.3rem 1rem 0.6rem;
+  color: #fff;
+}
+
+.screen {
+  flex: 1;
+  padding: 1.2rem 1rem;
+  border-radius: 1.8rem;
+  background: var(--page);
+  overflow-wrap: anywhere;
+}
+
+.screen p {
+  margin: 0 0 0.8rem;
+}
+
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 1.2rem;
+  background: var(--sky);
+}
+
+:global([data-theme="contrast"]) .notification {
+  border: 2px solid #fff;
+}
+
+.screen .notification p {
+  min-width: 0;
+  margin: 0;
+}
+
+.icon {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--link);
+}
+
+.screen .sender {
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.address {
+  font-weight: 400;
+}
+
+.them,
+.you {
+  width: fit-content;
+  max-width: 94%;
+  padding: 0.7rem 1rem;
+  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+  background: var(--soft);
+}
+
+.screen .you {
+  margin-left: auto;
+  border-radius: 1.2rem 1.2rem 0.3rem 1.2rem;
+  background: var(--sky);
+}
+
+:global([data-theme="contrast"]) .them,
+:global([data-theme="contrast"]) .you {
+  border: 1px solid #fff;
+}
+
+.fakeButton {
+  width: fit-content;
+  padding: 0.6rem 1rem;
+  border-radius: 0.4rem;
+  background: #4a4f5a;
+  color: #fff;
+  font-weight: 700;
+}
+
+.outcome {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mark {
+  flex: none;
+  width: 3rem;
+}
+
+@container (min-width: 46rem) {
+  .layout {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}

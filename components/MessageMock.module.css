@@ -1,18 +1,10 @@
 .mock {
   max-width: 33rem;
   margin: 1.5rem 0;
-  border: 3px solid var(--text);
-  border-radius: 0.6rem;
-  background: #fff;
+  border: 2px solid var(--control-line);
+  border-radius: 1.2rem;
+  background: var(--page);
   overflow: hidden;
-}
-
-/* Phone shapes are rounder than the computer ones. */
-.sms,
-.call {
-  max-width: 30rem;
-  border-width: 5px;
-  border-radius: 1.6rem;
 }
 
 .caption {
@@ -21,9 +13,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem 1rem;
-  padding: 0.6rem 1.1rem;
-  background: var(--text);
-  color: #fff;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .kind {
@@ -33,12 +24,11 @@
   font-weight: 700;
 }
 
+/* Discreet but always there: nobody must take these messages for real ones. */
 .invented {
   padding: 0.05rem 0.6rem;
-  border-radius: 0.3rem;
-  background: var(--yellow);
-  color: var(--text);
-  font-weight: 700;
+  border: 1px solid var(--control-line);
+  border-radius: 1rem;
 }
 
 .body {
@@ -64,8 +54,8 @@
   width: fit-content;
   max-width: 94%;
   padding: 0.8rem 1.1rem;
-  border-radius: 1.2rem 1.2rem 1.2rem 0.2rem;
-  background: #e8ebee;
+  border-radius: 1.3rem 1.3rem 1.3rem 0.3rem;
+  background: var(--soft);
 }
 
 .emailHeader {
@@ -112,19 +102,26 @@
   list-style: none;
 }
 
+/* Two voices, like two sides of a conversation. */
 .dialogue li {
   display: grid;
   gap: 0.1rem;
-  max-width: 90%;
-  padding-left: 0.9rem;
-  border-left: 5px solid var(--text);
+  width: fit-content;
+  max-width: 92%;
+  padding: 0.7rem 1.1rem;
+  border-radius: 1.3rem 1.3rem 1.3rem 0.3rem;
+  background: var(--soft);
 }
 
 .dialogue .you {
   justify-self: end;
-  padding: 0 0.9rem 0 0;
-  border-right: 5px solid var(--control-line);
-  border-left: 0;
+  border-radius: 1.3rem 1.3rem 0.3rem 1.3rem;
+  background: var(--sky);
+}
+
+:global([data-theme="contrast"]) .dialogue li,
+:global([data-theme="contrast"]) .body .bubble {
+  border: 1px solid #fff;
 }
 
 .speaker {
@@ -146,9 +143,9 @@
 
 .clue {
   padding: 0.05em 0.2em;
-  border-bottom: 3px solid var(--text);
+  border-radius: 0.2em;
   background: var(--yellow);
-  color: var(--text);
+  color: var(--ink);
   font-weight: 700;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -160,7 +157,7 @@
   width: 1.45em;
   height: 1.45em;
   border-radius: 50%;
-  background: var(--text);
+  background: var(--ink);
   color: #fff;
   font-size: 0.9em;
   line-height: 1;
