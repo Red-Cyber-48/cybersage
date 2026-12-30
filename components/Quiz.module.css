@@ -1,0 +1,99 @@
+.quiz p,
+.quiz li {
+  max-width: var(--measure);
+}
+
+.progress {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+/* The progress bar looks like the dashed line in the middle of a road. */
+.road {
+  display: flex;
+  gap: 0.4rem;
+  max-width: 33rem;
+  margin-bottom: 1.5rem;
+  padding: 0.6rem;
+  border-radius: 0.3rem;
+  background: var(--text);
+}
+
+.road span {
+  flex: 1;
+  height: 0.4rem;
+  background: #6d7880;
+}
+
+.road .done {
+  background: #fff;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.result h2 {
+  min-width: 0;
+  margin: 0;
+}
+
+.resultSign {
+  flex: none;
+  width: 4.5rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  max-width: 33rem;
+  margin-top: 2rem;
+}
+
+.choices button {
+  flex: 1 1 14rem;
+  min-height: 80px;
+  font-size: 1.25rem;
+}
+
+.explanation {
+  margin-top: 2rem;
+}
+
+.clues {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: clue;
+}
+
+.clues li {
+  display: flex;
+  gap: 0.8rem;
+  counter-increment: clue;
+}
+
+/* Same black disc as in the message, so the numbers match. */
+.clues li::before {
+  content: counter(clue);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score {
+  font-size: 2.1rem;
+}

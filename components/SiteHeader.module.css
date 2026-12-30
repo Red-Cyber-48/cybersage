@@ -1,0 +1,143 @@
+.header {
+  container-type: inline-size;
+  position: relative;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 56px;
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: underline;
+}
+
+.logo {
+  width: 2.2rem;
+  height: 2.2rem;
+  flex: none;
+}
+
+/* ".header" gives these rules priority over the global ".button". */
+.header .menuButton {
+  padding-inline: 1rem;
+}
+
+.nav {
+  display: none;
+  flex-basis: 100%;
+}
+
+.nav.open {
+  display: block;
+}
+
+.links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0.4rem 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link[aria-current="page"] {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.35em;
+}
+
+.urgent,
+.urgent:hover,
+.urgent[aria-current="page"] {
+  border-top: 0;
+  border-radius: 0.4rem;
+  background: var(--red);
+  color: #fff;
+}
+
+@container (max-width: 19rem) {
+  .inner {
+    gap: 0.3rem;
+  }
+
+  .brand {
+    gap: 0.35rem;
+    font-size: 1.1rem;
+  }
+
+  .header .menuButton {
+    gap: 0.35rem;
+    padding-inline: 0.6rem;
+  }
+}
+
+/* rem units here follow the chosen text size, so the menu folds when it needs to. */
+@container (min-width: 58rem) {
+  .header .menuButton {
+    display: none;
+  }
+
+  .nav {
+    display: block;
+    flex-basis: auto;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .link {
+    border-top: 0;
+  }
+
+  .urgent {
+    margin-left: 0.5rem;
+    padding-inline: 1rem;
+  }
+}
+
+/* The menu stays on screen while scrolling, if the screen is tall enough. */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .header {
+    position: sticky;
+    top: 0;
+  }
+}

@@ -1,0 +1,39 @@
+.examples {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.sign {
+  flex: none;
+  width: 3rem;
+}
+
+.content {
+  min-width: 0;
+}
+
+.content p {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.content .address {
+  margin-bottom: 0.4rem;
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+.address strong {
+  padding: 0.05em 0.15em;
+  border-bottom: 4px solid var(--text);
+  background: var(--yellow);
+}

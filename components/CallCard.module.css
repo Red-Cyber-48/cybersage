@@ -1,0 +1,42 @@
+.card {
+  max-width: 30rem;
+  margin: 1rem 0;
+}
+
+.card p {
+  margin: 0.4rem 0 0;
+}
+
+.card .name {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 72px;
+  padding: 0.6rem min(1.2rem, 5vw);
+  border-radius: 0.5rem;
+  background: var(--blue);
+  color: #fff;
+  /* Limited on small phones, so the number always fits on one line. */
+  font-size: min(1.75rem, 8.4vw);
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.number:hover {
+  background: var(--blue-dark);
+  text-decoration: underline;
+}
+
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
