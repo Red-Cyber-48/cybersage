@@ -13,6 +13,13 @@ export const SESSION_KEY = "cyber-sage-session";
 /** Without these two settings, the site works fully but offers no account. */
 export const isAccountEnabled = Boolean(url && publishableKey);
 
+/**
+ * True when the page was opened from a "new password" e-mail.
+ * Read at once: the library removes this information from the address when it starts.
+ */
+export const isPasswordRecovery =
+  typeof window !== "undefined" && window.location.hash.includes("type=recovery");
+
 let client: Promise<SupabaseClient> | null = null;
 
 /** The library is only downloaded when someone uses an account. */

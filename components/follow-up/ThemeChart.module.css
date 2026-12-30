@@ -1,0 +1,78 @@
+.chart {
+  width: 100%;
+  max-width: 48rem;
+  border-collapse: collapse;
+}
+
+.chart caption {
+  max-width: var(--measure);
+  padding-bottom: 1rem;
+  text-align: left;
+}
+
+.chart th {
+  width: 11rem;
+  padding: 0.35rem 1rem 0.35rem 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.chart td {
+  padding: 0.35rem 0;
+  border-left: 1px solid var(--control-line);
+}
+
+/* The right margin keeps room for the value of the longest bar. */
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-right: 9rem;
+}
+
+.bar {
+  flex: none;
+  height: 22px;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--link);
+}
+
+.value {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.value span {
+  font-weight: 400;
+}
+
+.none {
+  padding-left: 0.7rem;
+}
+
+/* On a phone, the name goes above its bar. */
+@container (max-width: 34rem) {
+  .chart tr {
+    display: block;
+    margin-bottom: 0.7rem;
+  }
+
+  .chart th,
+  .chart td {
+    display: block;
+    width: auto;
+    padding: 0.1rem 0;
+  }
+
+  .chart td {
+    border-left-width: 2px;
+  }
+}
+
+@media print {
+  .bar {
+    background: #1b45d7;
+    print-color-adjust: exact;
+  }
+}

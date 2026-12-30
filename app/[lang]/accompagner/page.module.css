@@ -1,0 +1,55 @@
+.points {
+  display: grid;
+  gap: 2rem 3rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.points h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.3rem;
+}
+
+.points p {
+  max-width: 26rem;
+  margin: 0;
+}
+
+.mark {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+}
+
+.organisation {
+  margin-top: 3.5rem;
+  padding: clamp(1.4rem, 5vw, 2.4rem);
+  border: 2px solid var(--button-border);
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+  background: var(--blue);
+  color: #fff;
+}
+
+.organisation h2 {
+  margin-top: 0;
+}
+
+.organisation p {
+  max-width: 38rem;
+}
+
+.organisation p:last-child {
+  margin-bottom: 0;
+}
+
+@container (min-width: 50rem) {
+  .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

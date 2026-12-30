@@ -28,3 +28,11 @@ export function formatDate(date: string | Date, lang: Lang): string {
     year: "numeric",
   });
 }
+
+/** "45 min", "1 h 05". Anything shorter than a minute counts as one, once started. */
+export function formatDuration(seconds: number): string {
+  if (seconds === 0) return "0 min";
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  if (minutes < 60) return `${minutes} min`;
+  return `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")}`;
+}

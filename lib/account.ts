@@ -1,4 +1,5 @@
 import type { User } from "@supabase/supabase-js";
+import { clearFollowUp } from "./follow-up.ts";
 import type { Lang } from "./i18n.ts";
 import { createLocalStore } from "./local-store.ts";
 import { disableNotifications } from "./notifications.ts";
@@ -132,6 +133,47 @@ export async function signUp(
   return false;
 }
 
+export async function askNewPassword(email: string, lang: Lang) {
+  const supabase = await getSupabase();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${location.origin}/${lang}/mot-de-passe`,
+  });
+  if (error) throw error;
+}
+
+export async function changePassword(password: string) {
+  const supabase = await getSupabase();
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) throw error;
+  await refreshAccount();
+}
+
+/** The student decides: a relative can be removed at any time, except a required follow-up. */
+export async function removeFollower(studentId: string, followerId: string) {
+  const supabase = await getSupabase();
+  await unwrap(
+    supabase
+      .from("supervisions")
+      .delete()
+      .eq("student_id", studentId)
+      .eq("supervisor_id", followerId),
+  );
+  await refreshAccount();
+}
+
+/** Ten digits. "login" is for the student card, "supervision" invites someone to follow. */
+export async function createAccessCode(studentId: string, kind: "login" | "supervision") {
+  const supabase = await getSupabase();
+  return (await unwrap(
+    supabase.rpc("create_access_code", { target_student: studentId, code_kind: kind }),
+  )) as string;
+}
+
+/** "0123456789" becomes "01 23 45 67 89", easier to read aloud and to copy. */
+export function formatCode(code: string): string {
+  return code.replace(/(\d{2})(?=\d)/g, "$1 ");
+}
+
 export type CodePreview =
   | { status: "unknown-code" | "too-many-attempts" | "wrong-account" }
   | {
@@ -185,5 +227,13 @@ async function leaveDevice() {
   await supabase.auth.signOut({ scope: "local" });
   setSyncedStudent(null);
   clearProgress();
+  clearFollowUp();
   accountStore.set({ status: "signed-out" });
+}
+
+/** Name and phone number shown to the students this person follows. */
+export async function updateProfile(id: string, name: string, phone: string | null) {
+  const supabase = await getSupabase();
+  await unwrap(supabase.from("profiles").update({ display_name: name, phone }).eq("id", id));
+  await refreshAccount();
 }

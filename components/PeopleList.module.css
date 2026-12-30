@@ -1,0 +1,26 @@
+.people {
+  max-width: 44rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people li {
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.people h2 {
+  margin: 0 0 0.2rem;
+}
+
+.code {
+  width: fit-content;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.8rem;
+  background: var(--sky);
+  font-size: min(2rem, 8vw);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}

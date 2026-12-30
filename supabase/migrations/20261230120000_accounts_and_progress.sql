@@ -466,7 +466,8 @@ $$;
 
 -- Finds a code. A wrong number is counted, and ten mistakes in an hour block the user for a while.
 -- Problems are returned as a status: an exception would also cancel the counting.
-create function private.find_code(code text, out status text, out found public.access_codes)
+-- The result is not called "found": PL/pgSQL already uses this name for itself.
+create function private.find_code(code text, out status text, out match public.access_codes)
 language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := auth.uid();
@@ -479,10 +480,10 @@ begin
     return;
   end if;
 
-  select * into found from public.access_codes
+  select * into match from public.access_codes
   where code_hash = private.hash_code(code) and (expires_at is null or expires_at > now());
 
-  if found.code_hash is null then
+  if match.code_hash is null then
     insert into public.failed_code_attempts (user_id) values (me);
     status := 'unknown-code';
   else
@@ -508,18 +509,18 @@ begin
   end if;
   return jsonb_build_object(
     'status', 'ok',
-    'kind', (result.found).kind,
+    'kind', (result.match).kind,
     -- Tells the student, before they accept, that only the organisation can end the follow-up.
     'isRequired', exists (
       select 1 from public.supervisions s
-      where s.student_id = (result.found).student_id
+      where s.student_id = (result.match).student_id
         and private.is_required_follow_up(s.student_id, s.supervisor_id)
     ),
-    'studentName', (select display_name from public.students where id = (result.found).student_id),
+    'studentName', (select display_name from public.students where id = (result.match).student_id),
     'supervisors', (
       select coalesce(jsonb_agg(p.display_name order by s.created_at), '[]'::jsonb)
       from public.supervisions s join public.profiles p on p.id = s.supervisor_id
-      where s.student_id = (result.found).student_id
+      where s.student_id = (result.match).student_id
     )
   );
 end;
@@ -543,24 +544,24 @@ begin
   end if;
   select role into my_role from public.profiles where id = me;
 
-  if (result.found).kind = 'login' then
+  if (result.match).kind = 'login' then
     -- A student number is for a device, not for someone who already has an account.
     if my_role is not null or not private.is_anonymous() then
       return jsonb_build_object('status', 'wrong-account');
     end if;
     insert into public.student_logins (user_id, student_id)
-    values (me, (result.found).student_id)
+    values (me, (result.match).student_id)
     on conflict (user_id) do update set student_id = excluded.student_id;
   else
     if my_role is null or my_role = 'learner' then
       return jsonb_build_object('status', 'wrong-account');
     end if;
     insert into public.supervisions (student_id, supervisor_id)
-    values ((result.found).student_id, me)
+    values ((result.match).student_id, me)
     on conflict do nothing;
-    delete from public.access_codes where code_hash = (result.found).code_hash;
+    delete from public.access_codes where code_hash = (result.match).code_hash;
   end if;
-  return jsonb_build_object('status', 'ok', 'studentId', (result.found).student_id);
+  return jsonb_build_object('status', 'ok', 'studentId', (result.match).student_id);
 end;
 $$;
 

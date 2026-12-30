@@ -1,0 +1,32 @@
+# A free Supabase project is paused after a week without activity.
+# Every six days, this adds one line to an empty table and erases it at once.
+name: Keep the database awake
+
+on:
+  schedule:
+    # Days 1, 7, 13, 19, 25 and 31 of each month, never more than six days apart.
+    - cron: "17 6 */6 * *"
+  # Allows a manual run from the "Actions" tab.
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  keep-awake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Write one line, then erase it
+        run: |
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "No database yet: nothing to do."
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            --request POST "$SUPABASE_URL/rest/v1/rpc/keep_alive" \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            --header "Content-Type: application/json" \
+            --data '{}'
