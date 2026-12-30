@@ -155,7 +155,14 @@ export const scams: Scam[] = [
       "For your carte Vitale, look in your ameli account. This card has no expiry date.",
       "In France, forward the text to 33700 without adding anything. Then delete it.",
     ],
-    sources: ["phishingGuide", "healthInsurance", "reporting33700"],
+    sources: [
+      "suspiciousTexts",
+      "reporting33700",
+      "phishingGuide",
+      "healthInsurance",
+      "bankNeverAsks",
+      "dataLeaks",
+    ],
   },
   {
     slug: "fausse-amende",

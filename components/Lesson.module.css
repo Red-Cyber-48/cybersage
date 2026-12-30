@@ -11,6 +11,11 @@
   margin-top: 0;
 }
 
+/* Under the activity, away from the button to go on. */
+.back {
+  margin-top: 1.5rem;
+}
+
 .address:focus {
   outline: none;
 }

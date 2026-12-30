@@ -82,6 +82,7 @@ Un élève peut accepter que son cas serve d'exercice (`can_reuse`). Rien n'est 
 
 - **Une question de leçon** : dans `content/fr/lessons.ts`, puis la même au même endroit dans `content/en/lessons.ts`. Six au minimum par leçon.
 - **Une situation de quiz** : dans `content/fr/quiz.ts` et `content/en/quiz.ts`, avec un numéro `id` jamais utilisé.
+- **Une leçon complète, en quatre parties** : copier `content/full-lessons/faux-sms.ts`, puis l'ajouter dans `content/full-lessons/index.ts`. Chaque partie est une suite d'écrans à choisir : histoire pas à pas, cartes à ouvrir, pièges à toucher, arnaque ou normal, vrai ou faux, situation à choix, gestes, phrases à dire. La quatrième partie reprend les questions habituelles. `npm test` vérifie que le français et l'anglais ont la même forme. Une leçon absente de cette liste garde sa version courte.
 - **Une arnaque entière** : partir de `content/fr/scams.ts`. Les types et `npm test` signalent ce qui manque ailleurs (leçon, lecture facile, compétence, quiz). Ne changez jamais l'identifiant d'une arnaque existante : les résultats enregistrés y sont liés.
 
 ## Vérification des faits (30 décembre 2026)
@@ -94,6 +95,9 @@ Pages officielles ouvertes et relues :
 | Bloquer sa carte : 0 892 705 705, 24 h/24 et 7 j/7, certaines banques non reliées | service-public.gouv.fr, F31241 |
 | Aide aux victimes : 116 006, gratuit et confidentiel, 7 j/7, 9 h à 20 h | justice.fr |
 | 33700, par SMS ou en ligne, pour les SMS et les appels | arcep.fr |
+| SMS suspect : ne pas toucher le lien, le transférer au 33700 sans rien ajouter, c'est gratuit | service-public.gouv.fr, F33267, et arcep.fr |
+| Un nom ou un numéro d'expéditeur peut être copié | arcep.fr |
+| Des numéros de téléphone circulent après des fuites de données | service-public.gouv.fr, A19052 |
 | 17Cyber : diagnostic, conseils, tchat avec un policier ou un gendarme | service-public.gouv.fr, A18024 |
 | Perceval : carte toujours en votre possession, numéro d'opposition à préparer | service-public.gouv.fr, F31324 |
 | Un conseiller bancaire ne demande jamais un code ni de valider une opération | service-public.gouv.fr, A17437 |
@@ -109,7 +113,10 @@ Confirmés seulement par un moteur de recherche, car ces sites refusent les lect
 - le prix de 0,35 € la minute et les chiffres de la fraude (banque-france.fr) ;
 - le coursier et la voix imitée (economie.gouv.fr) ;
 - l'interdiction du démarchage pour le CPF, sauf pour une formation déjà en cours (loi du 19 décembre 2022, economie.gouv.fr) ;
-- les vérifications avant un achat : nom du site avec le mot « arnaque », mentions légales, cadenas qui ne prouve rien (economie.gouv.fr).
+- les vérifications avant un achat : nom du site avec le mot « arnaque », mentions légales, cadenas qui ne prouve rien (economie.gouv.fr) ;
+- la marche à suivre après l'installation d'une application douteuse (cybermalveillance.gouv.fr) ;
+- le faux SMS qui se range avec les vrais messages d'une banque (orange.fr) ;
+- les gestes pour transférer un SMS (support.apple.com et support.google.com). Le mieux est de les essayer sur un iPhone et sur un téléphone Android.
 
 Le site moncompteformation.gouv.fr était en maintenance ce jour-là : à ouvrir aussi.
 

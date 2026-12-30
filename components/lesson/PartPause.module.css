@@ -1,0 +1,47 @@
+.done {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.done h2 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.mark {
+  flex: none;
+  width: 4rem;
+}
+
+/* The yellow note to keep in mind. */
+.remember {
+  max-width: 34rem;
+  margin: 1.5rem 0 1.8rem;
+  padding: 1.3rem;
+  border: 2px solid var(--button-border);
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.remember h3 {
+  margin: 0 0 0.4rem;
+}
+
+.remember p {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.remember ul {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+}

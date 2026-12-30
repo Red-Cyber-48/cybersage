@@ -1,5 +1,3 @@
-import type { Message } from "../content/types.ts";
-
 /**
  * What the person really uses. It decides which lessons come first and
  * whose name appears in the examples. It never leaves the device:
@@ -57,8 +55,8 @@ export function fillBank(text: string, bank: string): string {
   return text.replace(TOKEN_PATTERN, (_, defaultWords: string) => bank || defaultWords);
 }
 
-/** The same message with the bank's name everywhere. */
-export function personalise<T extends Message>(message: T, bank: string): T {
+/** The same message, or the same screen, with the bank's name everywhere. */
+export function personalise<T extends object>(message: T, bank: string): T {
   // The name is typed by the person: JSON.stringify protects quotes inside it.
   const safeBank = JSON.stringify(bank).slice(1, -1);
   return JSON.parse(fillBank(JSON.stringify(message), safeBank)) as T;

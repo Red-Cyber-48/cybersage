@@ -198,7 +198,8 @@ a:hover {
   box-shadow: 0 0 0 3px var(--page);
 }
 
-.icon {
+/* No weight at all: any component can give its icons another size. */
+:where(.icon) {
   flex: none;
   width: 1.5em;
   height: 1.5em;

@@ -20,7 +20,7 @@ Le site s'adresse à tous les adultes, à l'aise ou non avec le numérique. Il r
 
 | Pour apprendre | Pour agir | Pour accompagner |
 |---|---|---|
-| 11 leçons de cinq minutes, avec reprise automatique | « J'ai un doute » : vérification guidée | Espace famille et espace établissement |
+| 11 leçons courtes, avec reprise automatique | « J'ai un doute » : vérification guidée | Espace famille et espace établissement |
 | Version « lecture facile » de chaque leçon | Avis d'un proche, avec photo de l'écran | Carnet de notes et suivi par compétence |
 | Révisions espacées | Réponse « C'est bon » ou « Stop, appelle-moi » | Plusieurs groupes, graphique des difficultés |
 | Quiz, jeu à deux, téléphone d'essai | Trousse de secours après une arnaque | Alertes si quelqu'un bloque ou ne vient plus |
@@ -32,7 +32,7 @@ Tout ce qui sert à apprendre marche **sans compte**. Dans ce cas, rien ne quitt
 
 | Leçon | Téléphone d'essai | J'ai un doute |
 |---|---|---|
-| ![Étape d'une leçon](docs/screenshots/lesson-mobile.png) | ![Un faux SMS sur le téléphone d'essai](docs/screenshots/phone-mobile.png) | ![Le conseil après la vérification](docs/screenshots/doubt-mobile.png) |
+| ![Une leçon : trouver les pièges dans un faux SMS](docs/screenshots/lesson-mobile.png) | ![Un faux SMS sur le téléphone d'essai](docs/screenshots/phone-mobile.png) | ![Le conseil après la vérification](docs/screenshots/doubt-mobile.png) |
 
 ![Espace d'un établissement : carnet de notes et thèmes à retravailler](docs/screenshots/follow-up.png)
 

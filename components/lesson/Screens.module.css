@@ -1,0 +1,373 @@
+.screen > h2 {
+  max-width: 24em;
+  margin-top: 0;
+}
+
+.intro {
+  max-width: var(--measure);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.count {
+  margin: 1.2rem 0 0.6rem;
+  font-weight: 700;
+}
+
+.count:focus,
+.item:focus,
+.moments li:focus {
+  outline: none;
+}
+
+/* A story: each moment hangs on the same line, like a journey. */
+.moments {
+  display: grid;
+  gap: 1.8rem;
+  max-width: 35rem;
+  margin: 1.5rem 0 1.8rem;
+  padding: 0 0 0 1.1rem;
+  border-left: 4px solid var(--link);
+  list-style: none;
+}
+
+.moments li > p {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+.moments figure {
+  margin: 0.9rem 0 0;
+}
+
+.moments li > .when {
+  width: fit-content;
+  margin-bottom: 0.5rem;
+  padding: 0.1rem 0.8rem;
+  border: 2px solid var(--button-border);
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Cards that open. */
+.cards {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 36rem;
+  margin: 1.5rem 0 1.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  border: 2px solid var(--line);
+  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+}
+
+.cardButton {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  width: 100%;
+  min-height: 4.8rem;
+  padding: 0.8rem 0.9rem;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cardButton:hover {
+  background: var(--sky);
+}
+
+.cardButton:hover .cardTitle {
+  text-decoration: underline;
+}
+
+.cardMark {
+  width: 3rem;
+}
+
+.cardTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+/* Points down when closed, up when open. */
+.chevron {
+  color: var(--link);
+  transform: rotate(90deg);
+}
+
+.chevronOpen {
+  transform: rotate(-90deg);
+}
+
+.cardContent {
+  padding: 0.3rem 1rem 1.1rem;
+}
+
+.cardContent > p,
+.cardContent > figure {
+  margin: 0 0 1rem;
+}
+
+.cardContent > :last-child {
+  margin-bottom: 0;
+}
+
+.steps {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.8rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* The message to search: every line can be touched. */
+.pieces {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 1rem;
+  list-style: none;
+}
+
+.pieces li {
+  border: 2px dashed var(--control-line);
+  border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+  background: var(--soft);
+}
+
+.pieces button {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pieces li:not(.trap, .normal) button:hover {
+  background: var(--sky);
+}
+
+.pieces .trap {
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.pieces .trap button {
+  font-weight: 700;
+}
+
+.pieces .normal {
+  border-style: solid;
+}
+
+.pieces .trap button,
+.pieces .normal button {
+  cursor: default;
+}
+
+.pieces p {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0 0 0.9rem 0.1rem;
+  background: var(--page);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.pieceMark {
+  width: 1.8rem;
+}
+
+.pieceIcon {
+  width: 1.8rem;
+}
+
+/* Scam or normal, true or false. */
+.item > p {
+  max-width: var(--measure);
+  margin-bottom: 0.6rem;
+}
+
+.item figure {
+  margin: 0.6rem 0 0;
+}
+
+.item .statement {
+  margin: 0;
+  padding: 1.3rem 1.2rem;
+  border: 2px solid var(--link);
+  border-radius: 1.4rem 1.4rem 1.4rem 0.3rem;
+  background: var(--sky);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  max-width: 33rem;
+  margin: 1.4rem 0 1.8rem;
+}
+
+.answers button {
+  flex: 1 1 11rem;
+  min-height: 72px;
+  font-size: 1.2rem;
+}
+
+/* The gestures to remember, big enough to stay in the mind. */
+.gestures {
+  counter-reset: gesture;
+  display: grid;
+  gap: 0.9rem;
+  max-width: 36rem;
+  margin: 1.5rem 0 1.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gestures > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.3rem 1rem;
+  align-items: center;
+  padding: 1.1rem;
+  border-radius: 1.4rem 1.4rem 1.4rem 0.3rem;
+  background: var(--sky);
+}
+
+:global([data-theme="contrast"]) .gestures > li {
+  border: 2px solid #fff;
+}
+
+.gestureMark {
+  width: 3.4rem;
+}
+
+.gestures h3 {
+  counter-increment: gesture;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.gestures h3::before {
+  content: counter(gesture) ". ";
+}
+
+.gestures > li > p,
+.gestures > li > ul {
+  grid-column: 1 / -1;
+  margin: 0.3rem 0 0;
+}
+
+.gestures .card {
+  background: var(--page);
+}
+
+/* What to say: the situation, then the words in a speech bubble. */
+.phrases {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 34rem;
+  margin: 1.5rem 0 1.8rem;
+}
+
+.phrases dt {
+  margin-bottom: 0.4rem;
+}
+
+.phrases dd {
+  width: fit-content;
+  margin: 0 0 0 auto;
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--button-border);
+  border-radius: 1.4rem 1.4rem 0.3rem 1.4rem;
+  background: var(--blue);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Very large text on a small phone: every bit of width goes to the words. */
+@container (max-width: 15rem) {
+  .moments {
+    padding-left: 0.4rem;
+  }
+
+  .pieces {
+    padding: 0.4rem;
+  }
+
+  .pieces button {
+    padding-inline: 0.5rem;
+  }
+
+  .pieces p,
+  .cardButton {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0.5rem;
+  }
+
+  .cardButton .chevron {
+    display: none;
+  }
+
+  .cardContent {
+    padding-inline: 0.5rem;
+  }
+
+  .steps li {
+    gap: 0.4rem;
+  }
+
+  .gestures > li {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.6rem;
+  }
+}

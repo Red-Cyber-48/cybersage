@@ -7,6 +7,7 @@ import type {
   ScreenMessage,
   SmsMessage,
 } from "@/content/types";
+import type { ReactNode } from "react";
 import type { Lang } from "@/lib/i18n";
 import { parseMarkedText } from "@/lib/marked-text";
 import { Icon, type IconName } from "./icons";
@@ -58,9 +59,9 @@ const texts = {
   },
 };
 
-type Kind = keyof typeof texts.fr.kinds;
+export type MessageKind = keyof typeof texts.fr.kinds;
 
-const kindIcons: Record<Kind, IconName> = {
+const kindIcons: Record<MessageKind, IconName> = {
   sms: "sms",
   email: "email",
   call: "phone",
@@ -232,9 +233,10 @@ function Letter({ lang, message, showClues }: PartProps<LetterMessage>) {
   );
 }
 
-/** A staged message. Nothing inside can be clicked. */
-export function MessageMock({ lang, message, showClues = false }: MessageMockProps) {
-  const kind = message.kind === "screen" ? message.look : message.kind;
+type MessageFrameProps = { lang: Lang; kind: MessageKind; children: ReactNode };
+
+/** The frame of a staged message: what it is, and "Invented example". */
+export function MessageFrame({ lang, kind, children }: MessageFrameProps) {
   return (
     <figure className={styles.mock}>
       <figcaption className={styles.caption}>
@@ -244,11 +246,20 @@ export function MessageMock({ lang, message, showClues = false }: MessageMockPro
         </span>
         <span className={styles.invented}>{texts[lang].invented}</span>
       </figcaption>
+      {children}
+    </figure>
+  );
+}
+
+/** A staged message. Nothing inside can be clicked. */
+export function MessageMock({ lang, message, showClues = false }: MessageMockProps) {
+  return (
+    <MessageFrame lang={lang} kind={message.kind === "screen" ? message.look : message.kind}>
       {message.kind === "sms" && <Sms lang={lang} message={message} showClues={showClues} />}
       {message.kind === "email" && <Email lang={lang} message={message} showClues={showClues} />}
       {message.kind === "call" && <Call lang={lang} message={message} showClues={showClues} />}
       {message.kind === "screen" && <Screen lang={lang} message={message} showClues={showClues} />}
       {message.kind === "letter" && <Letter lang={lang} message={message} showClues={showClues} />}
-    </figure>
+    </MessageFrame>
   );
 }

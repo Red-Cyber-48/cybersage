@@ -6,6 +6,7 @@ import { channels } from "../content/channels.ts";
 import { dailyMessages } from "../content/daily-messages.ts";
 import { dictionary } from "../content/dictionary.ts";
 import { easyLessons } from "../content/easy-lessons.ts";
+import { fullLessons } from "../content/full-lessons/index.ts";
 import { lessonQuestions } from "../content/lessons.ts";
 import { quizSituations } from "../content/quiz.ts";
 import { scams, scamSlugs } from "../content/scams.ts";
@@ -13,8 +14,9 @@ import { createServiceEvent, phoneEvents } from "../content/simulator.ts";
 import { shortTitles, skills } from "../content/skills.ts";
 import { sources } from "../content/sources.ts";
 import { stories } from "../content/stories.ts";
-import type { Message } from "../content/types.ts";
+import type { FullLesson, LessonCard, LessonScreen, Message } from "../content/types.ts";
 import { languages } from "../lib/i18n.ts";
+import { partIds, toSteps } from "../lib/lesson-steps.ts";
 import { parseMarkedText } from "../lib/marked-text.ts";
 import { lessonsByHabit } from "../lib/services.ts";
 
@@ -124,6 +126,7 @@ test("examples: phone numbers are reserved for fiction, addresses are cut", () =
       ...quizSituations[lang].map((situation) => situation.message),
       ...phoneEvents[lang].map((event) => event.message),
       createServiceEvent(lang, "Service").message,
+      ...Object.values(fullLessons).map((lesson) => lesson?.[lang]),
     ];
     const text = JSON.stringify(messages).replace(/\u00a0/g, " ");
     const numbers = text.match(/0\d(?: \d\d){4}/g) ?? [];
@@ -151,6 +154,57 @@ test("dictionary: no word appears twice, each channel has a title", () => {
     const terms = dictionary[lang].map((entry) => entry.term);
     assert.equal(new Set(terms).size, terms.length);
     assert.equal(channels[lang].length, 4);
+  }
+});
+
+function getCards(screen: LessonScreen): LessonCard[] {
+  if (screen.kind === "cards") return screen.cards;
+  if (screen.kind === "gestures") return screen.gestures.flatMap((gesture) => gesture.help ?? []);
+  return [];
+}
+
+/** Everything that must be the same in both languages, without the words. */
+function getShape(lesson: FullLesson) {
+  return lesson.map((part) => [
+    part.id,
+    part.screens.map((screen) => [
+      screen.kind,
+      getCards(screen).map((card) => [card.icon, card.message?.kind, card.steps?.length, card.isEmergency]),
+      screen.kind === "story" && screen.moments.map((moment) => moment.message?.kind),
+      screen.kind === "traps" && screen.pieces.map((piece) => piece.isTrap),
+      screen.kind === "series" && [screen.question, screen.items.map((item) => item.answer)],
+      screen.kind === "choice" && screen.choices.map((choice) => choice.isSafe),
+      screen.kind === "gestures" && screen.gestures.map((gesture) => gesture.icon),
+      screen.kind === "phrases" && screen.phrases.length,
+    ]),
+  ]);
+}
+
+test("full lessons: same shape in both languages, every exercise can be finished", () => {
+  for (const [slug, lesson] of Object.entries(fullLessons)) {
+    assert.ok(lesson && scamSlugs.includes(slug), slug);
+    assert.deepEqual(getShape(lesson.en), getShape(lesson.fr), slug);
+    for (const lang of languages) {
+      assert.deepEqual(lesson[lang].map((part) => part.id), partIds.slice(0, 3));
+      // The database keeps the position of a lesson up to 50.
+      assert.ok(toSteps(lesson[lang]).length <= 50);
+      for (const screen of lesson[lang].flatMap((part) => part.screens)) {
+        for (const card of getCards(screen)) assert.ok(card.text || card.steps, card.title);
+        if (screen.kind === "traps") {
+          // "Find the 4 traps": the title must tell the truth.
+          const count = screen.pieces.filter((piece) => piece.isTrap).length;
+          assert.ok(screen.title.includes(String(count)), screen.title);
+          assert.ok(count < screen.pieces.length);
+        }
+        if (screen.kind === "series") {
+          // Always answering the same thing must not work.
+          assert.equal(new Set(screen.items.map((item) => item.answer)).size, 2, screen.title);
+        }
+        if (screen.kind === "choice") {
+          assert.equal(screen.choices.filter((choice) => choice.isSafe).length, 1, screen.title);
+        }
+      }
+    }
   }
 });
 

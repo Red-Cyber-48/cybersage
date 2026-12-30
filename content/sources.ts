@@ -65,6 +65,11 @@ export const sources = {
     publisher: "Arcep",
     url: "https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/sms-appels-et-courriers-electroniques-indesirables-et-ou-frauduleux.html",
   },
+  suspiciousTexts: {
+    label: "SMS suspect : ne pas toucher le lien, le transférer au 33700",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33267",
+  },
   cyber17: {
     label: "17Cyber, l’aide en ligne pour les victimes",
     publisher: "Service-Public",

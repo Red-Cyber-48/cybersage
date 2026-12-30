@@ -217,7 +217,7 @@ export function IconShapes({ name }: { name: IconName }) {
 
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className ?? "icon"} aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 24 24" className={className ? `icon ${className}` : "icon"} aria-hidden="true" focusable="false">
       <IconShapes name={name} />
     </svg>
   );

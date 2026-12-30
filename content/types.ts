@@ -1,3 +1,4 @@
+import type { IconName } from "../components/icons";
 import type { SourceId } from "./sources";
 
 /** How the scammer reaches the person. */
@@ -127,3 +128,88 @@ export type PhoneEvent = {
   context?: string;
   choices: { text: string; isSafe: boolean; result: string }[];
 };
+
+/* ---------- Full lessons, in four parts ----------
+ *
+ * Understand, spot, react, check. Each part is a few short screens, and each
+ * screen asks for one simple action. A lesson picks the kinds of screens it needs.
+ * To write a new lesson, copy content/full-lessons/faux-sms.ts.
+ */
+
+/** A story told one moment at a time: the person asks for what happens next. */
+export type StoryScreen = {
+  kind: "story";
+  moments: { when: string; text: string; message?: Message }[];
+};
+
+/** Closed cards. Each one opens to show a short answer, sometimes with a message or steps. */
+export type LessonCard = {
+  icon: IconName;
+  title: string;
+  message?: Message;
+  text?: string;
+  /** Things to do, in order. */
+  steps?: string[];
+  /** Leads to the emergency page, for people who gave something to the scammer. */
+  isEmergency?: boolean;
+};
+export type CardsScreen = { kind: "cards"; cards: LessonCard[] };
+
+/** A message cut into pieces. The person touches what looks suspicious. */
+export type TrapsScreen = {
+  kind: "traps";
+  frame: "sms" | "email" | "call" | "alarm" | "page" | "letter";
+  pieces: { text: string; isTrap: boolean; why: string }[];
+};
+
+/** Quick answers, one after the other. "judge": scam or normal. "trueFalse": true or false. */
+export type SeriesScreen = {
+  kind: "series";
+  question: "judge" | "trueFalse";
+  items: {
+    context?: string;
+    message?: Message;
+    statement?: string;
+    /** The right answer: it is a scam, or the sentence is true. */
+    answer: boolean;
+    why: string;
+  }[];
+};
+
+/** One situation, several reactions. The person tries until they find the safe one. */
+export type ChoiceScreen = {
+  kind: "choice";
+  message: Message;
+  choices: { text: string; isSafe: boolean; result: string }[];
+};
+
+/** The few things to do, always in the same order. */
+export type GesturesScreen = {
+  kind: "gestures";
+  gestures: { icon: IconName; title: string; text: string; help?: LessonCard[] }[];
+};
+
+/** Ready-made sentences, for the day the person has to speak. */
+export type PhrasesScreen = { kind: "phrases"; phrases: { to: string; text: string }[] };
+
+export type LessonScreen = { title: string; intro?: string } & (
+  | StoryScreen
+  | CardsScreen
+  | TrapsScreen
+  | SeriesScreen
+  | ChoiceScreen
+  | GesturesScreen
+  | PhrasesScreen
+);
+
+/** The fourth part, "check", is made of the usual three questions. */
+export type PartId = "understand" | "spot" | "react";
+
+export type LessonPart = {
+  id: PartId;
+  screens: LessonScreen[];
+  /** The one sentence to remember, shown at the end of the part. */
+  remember: string;
+};
+
+export type FullLesson = LessonPart[];

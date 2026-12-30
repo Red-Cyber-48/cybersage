@@ -6,6 +6,7 @@
 - [x] 11 leçons de six questions, dont trois tirées à chaque essai, avec reprise, lecture facile, révisions espacées, badges et diplômes
 - [x] Quiz (21 situations, 10 par partie), jeu à deux, téléphone d'essai personnalisé (12 messages, 6 par partie)
 - [x] « J'ai un doute » : vérification, photo, avis d'un proche et réponse
+- [x] Leçon complète en quatre parties (comprendre, repérer, réagir, vérifier), avec une pause entre chaque : « Le faux SMS »
 - [x] Trousse de secours, numéros utiles, dictionnaire, fiches à imprimer, histoires inventées, arnaque du jour
 - [x] Comptes famille, établissement et élève, numéro d'élève, invitations
 - [x] Établissements validés à la main avant de pouvoir inscrire quelqu'un
@@ -24,7 +25,8 @@
 
 ## Reste à faire
 
-- [ ] Enrichir le contenu des cours
+- [ ] Faire valider la leçon complète « Le faux SMS », le modèle des autres
+- [ ] Passer les 10 autres leçons sur ce modèle
 - [ ] Ouvrir à la main les pages Banque de France, economie.gouv.fr et moncompteformation.gouv.fr (voir `HANDOFF.md`)
 - [ ] Essayer la voix et les notifications sur de vrais téléphones (testées seulement avec une voix et un service simulés)
 - [ ] Faire relire l'anglais par une personne dont c'est la langue

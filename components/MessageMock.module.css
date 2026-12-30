@@ -189,6 +189,20 @@
   line-height: 1;
 }
 
+/* Very large text on a small phone: every bit of width goes to the words. */
+@container (max-width: 15rem) {
+  .caption,
+  .body {
+    padding-inline: 0.5rem;
+  }
+
+  .body .bubble,
+  .dialogue li {
+    max-width: 100%;
+    padding-inline: 0.6rem;
+  }
+}
+
 @media print {
   .mock {
     margin: 0.5rem 0;

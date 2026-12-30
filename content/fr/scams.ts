@@ -155,7 +155,14 @@ export const scams: Scam[] = [
       "Pour votre carte Vitale, regardez dans votre compte ameli. Cette carte n’a pas de date d’expiration.",
       "Transférez le SMS au 33700, sans rien ajouter. Puis effacez-le.",
     ],
-    sources: ["phishingGuide", "healthInsurance", "reporting33700"],
+    sources: [
+      "suspiciousTexts",
+      "reporting33700",
+      "phishingGuide",
+      "healthInsurance",
+      "bankNeverAsks",
+      "dataLeaks",
+    ],
   },
   {
     slug: "fausse-amende",

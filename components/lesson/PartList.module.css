@@ -1,0 +1,76 @@
+.parts {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 36rem;
+  margin: 1.2rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.part {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.3;
+  text-align: left;
+}
+
+button.part {
+  cursor: pointer;
+}
+
+button.part:hover {
+  border-color: var(--link);
+}
+
+button.part:hover .title {
+  text-decoration: underline;
+}
+
+.part > span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.now .part {
+  border-color: var(--link);
+  background: var(--sky);
+}
+
+.later .part {
+  border-style: dashed;
+}
+
+.mark {
+  width: 3.2rem;
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.state {
+  font-weight: 700;
+}
+
+.now .state,
+.arrow {
+  color: var(--link);
+}
+
+@container (max-width: 15rem) {
+  .part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.6rem;
+  }
+}

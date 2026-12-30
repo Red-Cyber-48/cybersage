@@ -4,12 +4,13 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { EasyLesson, EasyLine } from "@/content/easy-lessons";
 import { scamIcons } from "@/content/scams";
-import type { LessonQuestion, Scam } from "@/content/types";
+import type { FullLesson, LessonQuestion, Scam } from "@/content/types";
 import { draw } from "@/lib/draw";
 import type { Lang } from "@/lib/i18n";
+import { getCurrentPart, getPartStart, partIds, toSteps } from "@/lib/lesson-steps";
 import { createLocalStore } from "@/lib/local-store";
 import { toPath } from "@/lib/navigation";
-import { getLessonsToReview, isPassed } from "@/lib/progress";
+import { getLessonsToReview, getLessonState, isPassed } from "@/lib/progress";
 import { getSeen, progressStore, rememberSeen, savePosition, saveResult } from "@/lib/progress-store";
 import { personalise } from "@/lib/services";
 import { servicesStore } from "@/lib/services-store";
@@ -20,6 +21,10 @@ import { AddressLesson } from "./AddressLesson";
 import { AdviceList, AdvicePair } from "./AdviceList";
 import { AnswerResult } from "./AnswerResult";
 import { Icon, type IconName } from "./icons";
+import { FullScreen } from "./lesson/FullScreen";
+import { PartList, partTexts } from "./lesson/PartList";
+import { PartPause } from "./lesson/PartPause";
+import pauseStyles from "./lesson/PartPause.module.css";
 import { DoMark, IconMark, NeverMark } from "./marks";
 import { MessageMock } from "./MessageMock";
 import { NextLesson } from "./NextLesson";
@@ -30,7 +35,10 @@ import styles from "./Lesson.module.css";
 const texts = {
   fr: {
     duration: "Environ cinq minutes. Vous pouvez faire une pause à tout moment.",
+    durationFull: "Quatre petites parties. Faites-en une seule, ou continuez si vous en avez envie.",
     plan: "Au programme",
+    partOf: (part: number, title: string) => `Partie ${part} sur 4 : ${title}`,
+    remember: "À retenir",
     questions: "Trois questions",
     start: "Commencer",
     resume: "Reprendre où j’en étais",
@@ -66,7 +74,10 @@ const texts = {
   },
   en: {
     duration: "About five minutes. You can take a break at any time.",
+    durationFull: "Four small parts. Do just one, or carry on if you feel like it.",
     plan: "In this lesson",
+    partOf: (part: number, title: string) => `Part ${part} of 4: ${title}`,
+    remember: "To remember",
     questions: "Three questions",
     start: "Start",
     resume: "Continue where I stopped",
@@ -123,14 +134,16 @@ type LessonProps = {
   lang: Lang;
   scam: Scam;
   easy: EasyLesson;
+  /** The four parts, for the lessons that have them. */
+  full?: FullLesson;
   /** All the questions of this lesson. Only some of them are asked. */
   questions: LessonQuestion[];
   skill: string;
   titles: Record<string, string>;
 };
 
-/** A lesson: a few reading screens, three questions, then the result. */
-export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonProps) {
+/** A lesson: a few screens, three questions, then the result. */
+export function Lesson({ lang, scam, easy, full, questions, skill, titles }: LessonProps) {
   const text = texts[lang];
   const progress = progressStore.use();
   const isEasy = easyReadingStore.use();
@@ -147,7 +160,11 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
   const screens = scam.addressLesson && !isEasy
     ? (["story", "signs", "address", "advice"] as const)
     : (["story", "signs", "advice"] as const);
-  const total = screens.length + QUESTION_COUNT;
+  // "Easy reading" always uses the short version, with its drawings.
+  const steps = full && !isEasy ? toSteps(personalise(full, bank)) : null;
+  // The questions come right after the last screen.
+  const questionStart = steps ? steps.length : screens.length;
+  const total = questionStart + QUESTION_COUNT;
   const isFinished = step === total;
 
   useStudyTime(step !== null && !isFinished);
@@ -162,8 +179,10 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
   function goTo(newStep: number) {
     stopSpeech();
     // The questions are quick: someone who stops there finds the first one again.
-    savePosition(scam.slug, Math.min(newStep, screens.length));
-    if (newStep === screens.length) {
+    // Reading an earlier part again does not lose the parts already done.
+    const furthest = steps ? Math.max(newStep, progress.positions[scam.slug] ?? 0) : newStep;
+    savePosition(scam.slug, Math.min(furthest, questionStart));
+    if (newStep === questionStart) {
       setAsked(drawQuestions(scam.slug, questions));
       setAnswers([]);
     }
@@ -183,6 +202,7 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
 
   if (step === null) {
     const position = progress.positions[scam.slug];
+    const hasPassed = getLessonState(progress, scam.slug) === "passed";
     const isReview = getLessonsToReview(progress.results, [scam.slug]).length > 0;
     return (
       <div className={styles.lesson}>
@@ -196,9 +216,9 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
           <button
             type="button"
             className="button button-large"
-            onClick={() => goTo(isReview ? screens.length : Math.min(position ?? 0, screens.length))}
+            onClick={() => goTo(isReview ? questionStart : Math.min(position ?? 0, questionStart))}
           >
-            {isReview ? text.review : position ? text.resume : text.start}
+            {isReview ? text.review : position ? text.resume : hasPassed ? text.readAgain : text.start}
           </button>
           {(isReview || Boolean(position)) && (
             <button type="button" className="button button-secondary" onClick={() => goTo(0)}>
@@ -206,9 +226,20 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
             </button>
           )}
         </div>
-        <p>{text.duration}</p>
+        <p>{steps ? text.durationFull : text.duration}</p>
 
-        {!isReview && (
+        {steps && (
+          <>
+            <h2>{text.plan}</h2>
+            <PartList
+              lang={lang}
+              current={hasPassed ? partIds.length : getCurrentPart(steps, position ?? 0)}
+              onOpen={(part) => goTo(getPartStart(steps, part))}
+            />
+          </>
+        )}
+
+        {!steps && !isReview && (
           <>
             <h2>{text.plan}</h2>
             <ol className={styles.plan}>
@@ -281,12 +312,20 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
               <button
                 type="button"
                 className="button button-secondary"
-                onClick={() => goTo(screens.length)}
+                onClick={() => goTo(questionStart)}
               >
                 {text.tryAgain}
               </button>
             </div>
           </>
+        )}
+        {steps && (
+          <div className={pauseStyles.remember}>
+            <h3>{text.remember}</h3>
+            <ul>
+              {steps.map((item) => item.kind === "pause" && <li key={item.id}>{item.remember}</li>)}
+            </ul>
+          </div>
         )}
         <p>
           <Link href={toPath(lang, `/arnaques/${scam.slug}`)}>{text.sheet}</Link>
@@ -295,12 +334,20 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
     );
   }
 
-  const questionIndex = step - screens.length;
+  const questionIndex = step - questionStart;
   if (questionIndex >= 0) {
     return (
       <div className={styles.lesson}>
         {pageTitle}
-        <StepBar label={text.question(questionIndex + 1, QUESTION_COUNT)} step={step + 1} total={total} />
+        {steps ? (
+          <StepBar
+            label={text.partOf(4, partTexts[lang].check.title)}
+            step={questionIndex + 1}
+            total={QUESTION_COUNT}
+          />
+        ) : (
+          <StepBar label={text.question(questionIndex + 1, QUESTION_COUNT)} step={step + 1} total={total} />
+        )}
         <Question
           key={questionIndex}
           lang={lang}
@@ -311,6 +358,49 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
           onAnswer={(isCorrect) => setAnswers([...answers, isCorrect])}
           onNext={goToNextQuestion}
         />
+      </div>
+    );
+  }
+
+  if (steps) {
+    const current = steps[step];
+    const title = partTexts[lang][partIds[current.part]].title;
+    if (current.kind === "pause") {
+      return (
+        <div className={styles.lesson}>
+          {pageTitle}
+          <PartPause
+            lang={lang}
+            part={current.part}
+            remember={current.remember}
+            headingRef={headingRef}
+            onNext={() => goTo(step + 1)}
+          />
+        </div>
+      );
+    }
+    return (
+      <div className={styles.lesson}>
+        {pageTitle}
+        <StepBar label={text.partOf(current.part + 1, title)} step={current.index + 1} total={current.count} />
+        {/* The key starts each exercise afresh. */}
+        <FullScreen
+          key={step}
+          lang={lang}
+          screen={current.screen}
+          headingRef={headingRef}
+          next={
+            <button type="button" className="button button-large" onClick={() => goTo(step + 1)}>
+              {text.next}
+              <Icon name="arrow" />
+            </button>
+          }
+        />
+        {current.index > 0 && (
+          <button type="button" className={`button button-secondary ${styles.back}`} onClick={() => goTo(step - 1)}>
+            {text.back}
+          </button>
+        )}
       </div>
     );
   }
