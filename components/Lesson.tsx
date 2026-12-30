@@ -17,8 +17,6 @@ import { servicesStore } from "@/lib/services-store";
 import { shuffle } from "@/lib/shuffle";
 import { stopSpeech } from "@/lib/speech";
 import { useStudyTime } from "@/lib/use-study-time";
-import { AddressLesson } from "./AddressLesson";
-import { AdviceList, AdvicePair } from "./AdviceList";
 import { AnswerResult } from "./AnswerResult";
 import { Icon, type IconName } from "./icons";
 import { FullScreen } from "./lesson/FullScreen";
@@ -55,8 +53,6 @@ const texts = {
     look: "À quoi cela ressemble",
     signs: "Ce qui doit vous alerter",
     advice: "Ce qu’il faut faire",
-    never: "Ne faites jamais cela",
-    do: "Les bons réflexes",
     question: (step: number, total: number) => `Question ${step} sur ${total}`,
     right: "Bravo !",
     wrong: "Pas tout à fait",
@@ -94,8 +90,6 @@ const texts = {
     look: "What it looks like",
     signs: "What should alert you",
     advice: "What to do",
-    never: "Never do this",
-    do: "Good habits",
     question: (step: number, total: number) => `Question ${step} of ${total}`,
     right: "Well done!",
     wrong: "Not quite",
@@ -113,8 +107,11 @@ const texts = {
   },
 };
 
-/** The drawings of the four parts, on the first screen. */
+/** The drawings of the plan, for "easy reading". */
 const planIcons: IconName[] = ["people", "search", "hand", "question"];
+
+/** The reading screens of "easy reading". */
+const easyScreens = ["story", "signs", "advice"] as const;
 
 /** Every try has three questions, so all the grades are out of 3. */
 const QUESTION_COUNT = 3;
@@ -134,15 +131,15 @@ type LessonProps = {
   lang: Lang;
   scam: Scam;
   easy: EasyLesson;
-  /** The four parts, for the lessons that have them. */
-  full?: FullLesson;
+  /** The first three parts. The fourth one is the questions. */
+  full: FullLesson;
   /** All the questions of this lesson. Only some of them are asked. */
   questions: LessonQuestion[];
   skill: string;
   titles: Record<string, string>;
 };
 
-/** A lesson: a few screens, three questions, then the result. */
+/** A lesson in four parts, or its "easy reading" version. Both end with three questions. */
 export function Lesson({ lang, scam, easy, full, questions, skill, titles }: LessonProps) {
   const text = texts[lang];
   const progress = progressStore.use();
@@ -157,13 +154,10 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
   const [answers, setAnswers] = useState<boolean[]>([]);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const screens = scam.addressLesson && !isEasy
-    ? (["story", "signs", "address", "advice"] as const)
-    : (["story", "signs", "advice"] as const);
-  // "Easy reading" always uses the short version, with its drawings.
-  const steps = full && !isEasy ? toSteps(personalise(full, bank)) : null;
+  // Null: "easy reading", a much shorter version with drawings.
+  const steps = isEasy ? null : toSteps(personalise(full, bank));
   // The questions come right after the last screen.
-  const questionStart = steps ? steps.length : screens.length;
+  const questionStart = steps ? steps.length : easyScreens.length;
   const total = questionStart + QUESTION_COUNT;
   const isFinished = step === total;
 
@@ -405,7 +399,7 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
     );
   }
 
-  const screen = screens[step];
+  const screen = easyScreens[step];
   return (
     <div className={styles.lesson}>
       {pageTitle}
@@ -416,11 +410,7 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
           <h2 ref={headingRef} tabIndex={-1}>
             {text.story}
           </h2>
-          {isEasy ? (
-            <EasyLines lines={easy.story} />
-          ) : (
-            <Story paragraphs={scam.story} />
-          )}
+          <EasyLines lines={easy.story} />
         </>
       )}
 
@@ -430,21 +420,9 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
             {text.look}
           </h2>
           <MessageMock lang={lang} message={personalise(scam.example, bank)} />
-          {isEasy ? (
-            <>
-              <h3>{text.signs}</h3>
-              <EasyLines lines={easy.signs} />
-            </>
-          ) : (
-            <AdviceList kind="warning" title={text.signs} items={scam.warningSigns} />
-          )}
+          <h3>{text.signs}</h3>
+          <EasyLines lines={easy.signs} />
         </>
-      )}
-
-      {screen === "address" && scam.addressLesson && (
-        <div ref={headingRef} tabIndex={-1} className={styles.address}>
-          <AddressLesson lang={lang} lesson={scam.addressLesson} />
-        </div>
       )}
 
       {screen === "advice" && (
@@ -452,20 +430,13 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
           <h2 ref={headingRef} tabIndex={-1}>
             {text.advice}
           </h2>
-          {isEasy ? (
-            <EasyLines lines={easy.actions} />
-          ) : (
-            <AdvicePair>
-              <AdviceList kind="never" title={text.never} items={scam.neverDo} />
-              <AdviceList kind="do" title={text.do} items={scam.doInstead} />
-            </AdvicePair>
-          )}
+          <EasyLines lines={easy.actions} />
         </>
       )}
 
       <div className="button-row">
         <button type="button" className="button button-large" onClick={() => goTo(step + 1)}>
-          {step === screens.length - 1 ? text.toQuestions : text.next}
+          {step === easyScreens.length - 1 ? text.toQuestions : text.next}
           <Icon name="arrow" />
         </button>
         {step > 0 && (
@@ -475,25 +446,6 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
         )}
       </div>
     </div>
-  );
-}
-
-/** The story, one moment at a time. The first sentence of each moment stands out. */
-function Story({ paragraphs }: { paragraphs: string[] }) {
-  return (
-    <ol className={styles.story}>
-      {paragraphs.map((paragraph) => {
-        const end = paragraph.search(/[.!?] [A-ZÀÉÊ]/) + 1 || paragraph.length;
-        return (
-          <li key={paragraph}>
-            <p>
-              <strong>{paragraph.slice(0, end)}</strong>
-              {paragraph.slice(end)}
-            </p>
-          </li>
-        );
-      })}
-    </ol>
   );
 }
 

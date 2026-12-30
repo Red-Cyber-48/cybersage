@@ -126,7 +126,7 @@ test("examples: phone numbers are reserved for fiction, addresses are cut", () =
       ...quizSituations[lang].map((situation) => situation.message),
       ...phoneEvents[lang].map((event) => event.message),
       createServiceEvent(lang, "Service").message,
-      ...Object.values(fullLessons).map((lesson) => lesson?.[lang]),
+      ...Object.values(fullLessons).flatMap((lesson) => getStaged(lesson[lang])),
     ];
     const text = JSON.stringify(messages).replace(/\u00a0/g, " ");
     const numbers = text.match(/0\d(?: \d\d){4}/g) ?? [];
@@ -163,6 +163,17 @@ function getCards(screen: LessonScreen): LessonCard[] {
   return [];
 }
 
+/** The staged messages of a lesson. The advice around them may give real numbers. */
+function getStaged(lesson: FullLesson) {
+  return lesson.flatMap((part) => part.screens).flatMap((screen): unknown[] => [
+    ...getCards(screen).map((card) => card.message),
+    ...(screen.kind === "story" ? screen.moments.map((moment) => moment.message) : []),
+    ...(screen.kind === "traps" ? screen.pieces.map((piece) => piece.text) : []),
+    ...(screen.kind === "series" ? screen.items.map((item) => item.message) : []),
+    ...(screen.kind === "choice" ? [screen.message] : []),
+  ]);
+}
+
 /** Everything that must be the same in both languages, without the words. */
 function getShape(lesson: FullLesson) {
   return lesson.map((part) => [
@@ -173,6 +184,7 @@ function getShape(lesson: FullLesson) {
       screen.kind === "story" && screen.moments.map((moment) => moment.message?.kind),
       screen.kind === "traps" && screen.pieces.map((piece) => piece.isTrap),
       screen.kind === "series" && [screen.question, screen.items.map((item) => item.answer)],
+      screen.kind === "address" && screen.examples.map((example) => example.isTrusted),
       screen.kind === "choice" && screen.choices.map((choice) => choice.isSafe),
       screen.kind === "gestures" && screen.gestures.map((gesture) => gesture.icon),
       screen.kind === "phrases" && screen.phrases.length,
@@ -181,8 +193,8 @@ function getShape(lesson: FullLesson) {
 }
 
 test("full lessons: same shape in both languages, every exercise can be finished", () => {
+  assert.deepEqual(Object.keys(fullLessons).sort(), scamSlugs.toSorted());
   for (const [slug, lesson] of Object.entries(fullLessons)) {
-    assert.ok(lesson && scamSlugs.includes(slug), slug);
     assert.deepEqual(getShape(lesson.en), getShape(lesson.fr), slug);
     for (const lang of languages) {
       assert.deepEqual(lesson[lang].map((part) => part.id), partIds.slice(0, 3));

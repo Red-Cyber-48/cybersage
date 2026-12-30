@@ -362,7 +362,9 @@
     padding-inline: 0.5rem;
   }
 
+  /* The number goes above the text, which gets the whole width. */
   .steps li {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.4rem;
   }
 

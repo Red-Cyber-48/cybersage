@@ -16,14 +16,6 @@
   margin-top: 1.5rem;
 }
 
-.address:focus {
-  outline: none;
-}
-
-.address h2 {
-  margin-top: 0;
-}
-
 .easy {
   display: grid;
   gap: 1.3rem;
@@ -139,40 +131,3 @@
   color: var(--link);
 }
 
-.story {
-  display: grid;
-  gap: 0.9rem;
-  max-width: 36rem;
-  margin: 1.2rem 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: moment;
-}
-
-.story li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.9rem;
-  padding: 1rem;
-  border-radius: 1.3rem 1.3rem 1.3rem 0.3rem;
-  background: var(--soft);
-  counter-increment: moment;
-}
-
-.story li::before {
-  content: counter(moment);
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 50%;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.story p {
-  margin: 0;
-  line-height: 1.5;
-}

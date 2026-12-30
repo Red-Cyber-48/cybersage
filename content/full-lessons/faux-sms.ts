@@ -2,11 +2,11 @@ import type { Translated } from "../../lib/i18n.ts";
 import type { FullLesson } from "../types.ts";
 
 /**
- * The fake text message, in full. This is the model for the other lessons.
+ * The fake text message, in full.
  *
  * Where the facts come from:
  * - copied names and numbers, fake websites, 33700 is free: Arcep
- * - forward the text without adding anything, do not tap the links: Service-Public F36525
+ * - forward the text without adding anything, do not tap the links: Service-Public F33267
  * - numbers found in data leaks: Service-Public A19052
  * - block the card, report the fraud, no text for an unpaid fine, no refund form: Service-Public A17437
  * - no expiry date on a carte Vitale: Assurance maladie

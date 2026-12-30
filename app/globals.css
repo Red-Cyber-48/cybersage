@@ -214,6 +214,8 @@ a:hover {
   min-height: 60px;
   /* Less empty space on the sides when a big text meets a small phone. */
   padding: 0.7rem min(1.5rem, 6vw);
+  /* The words stay whole: only a word wider than the button is cut. */
+  overflow-wrap: break-word;
   border: 2px solid var(--button-border);
   border-radius: 0.8rem;
   background: var(--blue);

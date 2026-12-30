@@ -41,7 +41,7 @@ export const scams: Scam[] = [
       "Look at your accounts yourself, opening the app or the website the way you always do.",
       "Tell someone close to you.",
     ],
-    sources: ["bankNeverAsks", "fakeAdviser", "fraudReport"],
+    sources: ["bankNeverAsks", "maskedNumbers", "perceval", "fakeAdviser", "fraudReport"],
   },
   {
     slug: "appel-allo",
@@ -79,7 +79,7 @@ export const scams: Scam[] = [
       "If nobody speaks, hang up.",
       "In France, report the number: text “spam vocal” to 33700, followed by the number that called you.",
     ],
-    sources: ["reporting33700", "voiceCloning"],
+    sources: ["unwantedCalls", "maskedNumbers", "reporting33700", "voiceCloning"],
   },
   {
     slug: "faux-proche",
@@ -117,7 +117,7 @@ export const scams: Scam[] = [
       "If they do not answer, call another member of the family.",
       "Choose a family password together, known only to you. If in doubt, ask for it.",
     ],
-    sources: ["voiceCloning", "fakeChild"],
+    sources: ["voiceCloning", "fakeChild", "phishingGuide", "thesee"],
   },
   {
     slug: "faux-sms",
@@ -197,7 +197,7 @@ export const scams: Scam[] = [
       "In France, forward the fake text to 33700, then delete it.",
       "If you have given your card number, block your card at once and call your bank.",
     ],
-    sources: ["fines", "reporting33700"],
+    sources: ["fines", "suspiciousTexts", "bankNeverAsks"],
   },
   {
     slug: "faux-mail",
@@ -268,7 +268,7 @@ export const scams: Scam[] = [
       "If there is a real message for you, it will be in your customer account.",
       "At the slightest doubt, call the organisation with a number you already have.",
     ],
-    sources: ["phishing", "fakeOfficialMessages"],
+    sources: ["phishingGuide", "healthEmails", "phishing", "fakeOfficialMessages"],
   },
   {
     slug: "faux-depannage",
@@ -307,7 +307,7 @@ export const scams: Scam[] = [
       "If the browser offers to reopen the pages, say no.",
       "If something still worries you, ask someone close or a repairer you know.",
     ],
-    sources: ["fakeSupport"],
+    sources: ["fakeSupport", "cyber17"],
   },
   {
     slug: "faux-site-de-vente",
@@ -344,7 +344,7 @@ export const scams: Scam[] = [
       "Choose shops you already know, and type their address yourself.",
       "You have paid and nothing arrives? Call your bank, keep the evidence and file a complaint. In France, you can do it online with the official THESEE service.",
     ],
-    sources: ["fakeShops", "shopChecks", "thesee"],
+    sources: ["fakeShops", "withdrawal", "fakeBuyer", "shopChecks", "thesee"],
   },
   {
     slug: "arnaque-sentimentale",
@@ -382,7 +382,7 @@ export const scams: Scam[] = [
       "If they ask for money, stop writing and keep the messages.",
       "Call Info Escroqueries on 0 805 805 817. The call is free in France and nobody will judge you.",
     ],
-    sources: ["romanceScam"],
+    sources: ["romanceHelp", "romanceScam", "moneyMule"],
   },
   {
     slug: "faux-placement",
@@ -462,6 +462,6 @@ export const scams: Scam[] = [
       "If there is a problem, call Mon Compte Formation on 09 70 82 35 51, Monday to Friday, 9 am to 5 pm.",
       "In France, forward the texts to 33700, then delete them.",
     ],
-    sources: ["cpf", "cpfScam", "reporting33700"],
+    sources: ["cpf", "unwantedCalls", "cpfScam", "reporting33700"],
   },
 ];

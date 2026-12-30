@@ -82,7 +82,7 @@ Un élève peut accepter que son cas serve d'exercice (`can_reuse`). Rien n'est 
 
 - **Une question de leçon** : dans `content/fr/lessons.ts`, puis la même au même endroit dans `content/en/lessons.ts`. Six au minimum par leçon.
 - **Une situation de quiz** : dans `content/fr/quiz.ts` et `content/en/quiz.ts`, avec un numéro `id` jamais utilisé.
-- **Une leçon complète, en quatre parties** : copier `content/full-lessons/faux-sms.ts`, puis l'ajouter dans `content/full-lessons/index.ts`. Chaque partie est une suite d'écrans à choisir : histoire pas à pas, cartes à ouvrir, pièges à toucher, arnaque ou normal, vrai ou faux, situation à choix, gestes, phrases à dire. La quatrième partie reprend les questions habituelles. `npm test` vérifie que le français et l'anglais ont la même forme. Une leçon absente de cette liste garde sa version courte.
+- **Une leçon complète, en quatre parties** : copier `content/full-lessons/faux-sms.ts`, puis l'ajouter dans `content/full-lessons/index.ts`. Chaque partie est une suite d'écrans à choisir : histoire pas à pas, cartes à ouvrir, pièges à toucher, arnaque ou normal, vrai ou faux, adresses à lire, situation à choix, gestes, phrases à dire. La quatrième partie reprend les questions habituelles. `npm test` vérifie que le français et l'anglais ont la même forme. Il vérifie aussi que chaque arnaque a sa leçon. La « lecture facile », plus courte, est dans `content/easy-lessons.ts`. Les sources de chaque leçon sont notées en haut de son fichier.
 - **Une arnaque entière** : partir de `content/fr/scams.ts`. Les types et `npm test` signalent ce qui manque ailleurs (leçon, lecture facile, compétence, quiz). Ne changez jamais l'identifiant d'une arnaque existante : les résultats enregistrés y sont liés.
 
 ## Vérification des faits (30 décembre 2026)
@@ -107,6 +107,14 @@ Pages officielles ouvertes et relues :
 | Faux site de vente : recours et plainte en ligne avec THESEE | service-public.gouv.fr, F34000 |
 | Faux placements : signes d'alerte, petit retrait accordé puis bloqué, fausses taxes, seconde arnaque « au remboursement » | amf-france.org |
 | AMF Épargne Info Service : 01 53 45 62 00, lundi au vendredi, 9 h à 12 h 30 | amf-france.org |
+| Une banque ne peut pas exiger une plainte avant d'étudier un remboursement | service-public.gouv.fr, A17437 |
+| Démarchage téléphonique interdit sans accord depuis le 11 août 2026, jours et heures permis | service-public.gouv.fr, F33267 |
+| « Numéro masqué » depuis janvier 2026, un numéro peut être copié | service-public.gouv.fr, A18719 |
+| Hameçonnage : indices, Signal Spam, preuves à garder | service-public.gouv.fr, F34800 |
+| Ce que l'Assurance maladie ne demande jamais par e-mail | service-public.gouv.fr, A18847 |
+| Achat à distance : 14 jours pour changer d'avis | service-public.gouv.fr, F10485 |
+| Faux acheteur qui envoie un lien pour « recevoir » l'argent | service-public.gouv.fr, A19102 |
+| Arnaque aux sentiments : prétextes, chantage, preuves, plainte en ligne avec THESEE | service-public.gouv.fr, F34124 |
 
 Confirmés seulement par un moteur de recherche, car ces sites refusent les lectures automatiques. **À ouvrir à la main avant la mise en ligne :**
 
@@ -114,7 +122,10 @@ Confirmés seulement par un moteur de recherche, car ces sites refusent les lect
 - le coursier et la voix imitée (economie.gouv.fr) ;
 - l'interdiction du démarchage pour le CPF, sauf pour une formation déjà en cours (loi du 19 décembre 2022, economie.gouv.fr) ;
 - les vérifications avant un achat : nom du site avec le mot « arnaque », mentions légales, cadenas qui ne prouve rien (economie.gouv.fr) ;
-- la marche à suivre après l'installation d'une application douteuse (cybermalveillance.gouv.fr) ;
+- la marche à suivre après l'installation d'une application douteuse ou une prise en main à distance (cybermalveillance.gouv.fr) ;
+- le faux enfant qui a « changé de numéro » (cybermalveillance.gouv.fr) et le mot de passe familial contre les voix imitées (economie.gouv.fr) ;
+- annuler une formation CPF, changer son mot de passe et signaler depuis son compte (economie.gouv.fr et ministère du Travail) ;
+- faire passer l'argent d'un autre est interdit, même pour rendre service (economie.gouv.fr et abe-infoservice.fr) ;
 - le faux SMS qui se range avec les vrais messages d'une banque (orange.fr) ;
 - les gestes pour transférer un SMS (support.apple.com et support.google.com). Le mieux est de les essayer sur un iPhone et sur un téléphone Android.
 

@@ -38,3 +38,11 @@
   background: var(--yellow);
   color: var(--ink);
 }
+
+/* Very large text on a small phone: the sign goes above, the address gets the whole width. */
+@container (max-width: 15rem) {
+  .examples li {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

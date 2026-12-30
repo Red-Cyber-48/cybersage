@@ -12,7 +12,7 @@ Comment aider chacun à reconnaître et à éviter les arnaques du quotidien : p
 
 Le site s'adresse à tous les adultes, à l'aise ou non avec le numérique. Il répond à trois moments :
 
-- **avant** : j'apprends, avec des leçons courtes et des exercices ;
+- **avant** : j'apprends, avec des leçons par étapes et des exercices ;
 - **pendant** : j'ai un doute, je vérifie et je demande l'avis d'un proche ;
 - **après** : je me suis fait avoir, je sais quoi faire et qui appeler.
 
@@ -20,7 +20,7 @@ Le site s'adresse à tous les adultes, à l'aise ou non avec le numérique. Il r
 
 | Pour apprendre | Pour agir | Pour accompagner |
 |---|---|---|
-| 11 leçons courtes, avec reprise automatique | « J'ai un doute » : vérification guidée | Espace famille et espace établissement |
+| 11 leçons en quatre parties, avec des pauses | « J'ai un doute » : vérification guidée | Espace famille et espace établissement |
 | Version « lecture facile » de chaque leçon | Avis d'un proche, avec photo de l'écran | Carnet de notes et suivi par compétence |
 | Révisions espacées | Réponse « C'est bon » ou « Stop, appelle-moi » | Plusieurs groupes, graphique des difficultés |
 | Quiz, jeu à deux, téléphone d'essai | Trousse de secours après une arnaque | Alertes si quelqu'un bloque ou ne vient plus |
@@ -84,6 +84,8 @@ docs/         la reprise du projet, l'avancement et les captures
 **Des pages statiques.** Toutes les pages sont fabriquées au moment du `build`, une fois par langue. Le navigateur reçoit du HTML déjà prêt : c'est rapide, et cela marche hors ligne.
 
 **Le contenu séparé du code.** Pour ajouter une situation au quiz, on ajoute un objet dans `content/fr/quiz.ts` et sa traduction dans `content/en/quiz.ts`. Un test vérifie que les deux langues restent identiques dans leur structure.
+
+**Des leçons en quatre parties.** Comprendre, repérer, réagir, vérifier. Une leçon est une liste d'écrans (`content/full-lessons`), et chaque sorte d'écran a son composant (`components/lesson`). On peut s'arrêter après chaque partie : la place est gardée.
 
 **Des questions qui changent.** Chaque leçon a six questions, et trois sont tirées à chaque essai. Le quiz et le téléphone d'essai font de même. `lib/draw.ts` donne d'abord celles qui n'ont jamais été vues, puis les plus anciennes.
 

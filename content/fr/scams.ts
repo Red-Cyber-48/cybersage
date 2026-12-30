@@ -41,7 +41,7 @@ export const scams: Scam[] = [
       "Regardez vos comptes vous-même, en ouvrant l’application ou le site comme d’habitude.",
       "Parlez-en à un proche.",
     ],
-    sources: ["bankNeverAsks", "fakeAdviser", "fraudReport"],
+    sources: ["bankNeverAsks", "maskedNumbers", "perceval", "fakeAdviser", "fraudReport"],
   },
   {
     slug: "appel-allo",
@@ -79,7 +79,7 @@ export const scams: Scam[] = [
       "Si personne ne parle, raccrochez.",
       "Signalez le numéro : envoyez un SMS au 33700 avec les mots « spam vocal », suivis du numéro qui vous a appelé.",
     ],
-    sources: ["reporting33700", "voiceCloning"],
+    sources: ["unwantedCalls", "maskedNumbers", "reporting33700", "voiceCloning"],
   },
   {
     slug: "faux-proche",
@@ -117,7 +117,7 @@ export const scams: Scam[] = [
       "S’il ne répond pas, appelez un autre membre de la famille.",
       "Choisissez ensemble un mot de passe familial, connu seulement de vous. En cas de doute, demandez-le.",
     ],
-    sources: ["voiceCloning", "fakeChild"],
+    sources: ["voiceCloning", "fakeChild", "phishingGuide", "thesee"],
   },
   {
     slug: "faux-sms",
@@ -197,7 +197,7 @@ export const scams: Scam[] = [
       "Transférez le faux SMS au 33700, puis effacez-le.",
       "Si vous avez donné votre carte, bloquez-la tout de suite et appelez votre banque.",
     ],
-    sources: ["fines", "reporting33700"],
+    sources: ["fines", "suspiciousTexts", "bankNeverAsks"],
   },
   {
     slug: "faux-mail",
@@ -268,7 +268,7 @@ export const scams: Scam[] = [
       "Si un vrai message vous attend, il sera dans votre espace client.",
       "Au moindre doute, appelez l’organisme avec un numéro que vous avez déjà.",
     ],
-    sources: ["phishing", "fakeOfficialMessages"],
+    sources: ["phishingGuide", "healthEmails", "phishing", "fakeOfficialMessages"],
   },
   {
     slug: "faux-depannage",
@@ -307,7 +307,7 @@ export const scams: Scam[] = [
       "Si le navigateur propose de rouvrir les pages, refusez.",
       "Si quelque chose vous inquiète encore, demandez à un proche ou à un réparateur que vous connaissez.",
     ],
-    sources: ["fakeSupport"],
+    sources: ["fakeSupport", "cyber17"],
   },
   {
     slug: "faux-site-de-vente",
@@ -344,7 +344,7 @@ export const scams: Scam[] = [
       "Préférez les boutiques que vous connaissez, en tapant leur adresse vous-même.",
       "Vous avez payé et rien n’arrive ? Appelez votre banque, gardez les preuves et portez plainte. C’est possible en ligne, avec le service officiel THESEE.",
     ],
-    sources: ["fakeShops", "shopChecks", "thesee"],
+    sources: ["fakeShops", "withdrawal", "fakeBuyer", "shopChecks", "thesee"],
   },
   {
     slug: "arnaque-sentimentale",
@@ -382,7 +382,7 @@ export const scams: Scam[] = [
       "Si on vous demande de l’argent, arrêtez d’écrire et gardez les messages.",
       "Appelez Info Escroqueries au 0 805 805 817. L’appel est gratuit et on ne vous jugera pas.",
     ],
-    sources: ["romanceScam"],
+    sources: ["romanceHelp", "romanceScam", "moneyMule"],
   },
   {
     slug: "faux-placement",
@@ -462,6 +462,6 @@ export const scams: Scam[] = [
       "En cas de problème, appelez Mon Compte Formation au 09 70 82 35 51, du lundi au vendredi, de 9 h à 17 h.",
       "Transférez les SMS au 33700, puis effacez-les.",
     ],
-    sources: ["cpf", "cpfScam", "reporting33700"],
+    sources: ["cpf", "unwantedCalls", "cpfScam", "reporting33700"],
   },
 ];

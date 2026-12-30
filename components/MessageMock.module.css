@@ -22,6 +22,7 @@
   align-items: center;
   gap: 0.5rem;
   font-weight: 700;
+  overflow-wrap: break-word;
 }
 
 /* Discreet but always there: nobody must take these messages for real ones. */
@@ -200,6 +201,18 @@
   .dialogue li {
     max-width: 100%;
     padding-inline: 0.6rem;
+  }
+
+  .body .fakeButton {
+    padding-inline: 0.6rem;
+  }
+
+  .body .screenTitle {
+    font-size: 1.2rem;
+  }
+
+  .body .addressBar {
+    padding-inline: 0.5rem;
   }
 }
 

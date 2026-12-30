@@ -162,6 +162,9 @@ export type TrapsScreen = {
   pieces: { text: string; isTrap: boolean; why: string }[];
 };
 
+/** Good and bad web addresses: which part must be read. */
+export type AddressScreen = { kind: "address"; examples: AddressExample[]; outro: string };
+
 /** Quick answers, one after the other. "judge": scam or normal. "trueFalse": true or false. */
 export type SeriesScreen = {
   kind: "series";
@@ -196,6 +199,7 @@ export type LessonScreen = { title: string; intro?: string } & (
   | StoryScreen
   | CardsScreen
   | TrapsScreen
+  | AddressScreen
   | SeriesScreen
   | ChoiceScreen
   | GesturesScreen

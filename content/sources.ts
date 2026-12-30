@@ -170,6 +170,21 @@ export const sources = {
     publisher: "Ministère de l’Économie",
     url: "https://www.economie.gouv.fr/particuliers/numerique-et-cybersecurite/arnaque-au-cpf-comment-proteger-son-compte-formation",
   },
+  romanceHelp: {
+    label: "Arnaque aux sentiments : escroquerie, chantage, preuves et plainte en ligne",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34124",
+  },
+  moneyMule: {
+    label: "Fraude à la « mule » : ne faites jamais passer l’argent de quelqu’un d’autre",
+    publisher: "ABE Infoservice",
+    url: "https://www.abe-infoservice.fr/fr/prevention-arnaques/savoir-detecter-une-arnaque/les-differentes-techniques-des-escrocs/fraudes-la-mule-sur-les-reseaux-sociaux-attention-aux-publicites-vous-proposant-de-gagner-de-largent",
+  },
+  withdrawal: {
+    label: "Achat à distance : 14 jours pour changer d’avis",
+    publisher: "Service-Public",
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F10485",
+  },
 } satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;

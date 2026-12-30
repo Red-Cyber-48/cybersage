@@ -1,4 +1,4 @@
-import type { Scam } from "@/content/types";
+import type { AddressExample, Scam } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
 import { DoMark, AlertMark } from "./marks";
 import styles from "./AddressLesson.module.css";
@@ -20,28 +20,35 @@ export function AddressLesson({ lang, lesson }: AddressLessonProps) {
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
-      <ul className={styles.examples}>
-        {lesson.examples.map((example) => {
-          const Sign = example.isTrusted ? DoMark : AlertMark;
-          return (
-            <li key={example.comment}>
-              <Sign className={styles.sign} />
-              <div className={styles.content}>
-                <p className={styles.address}>
-                  {example.before}
-                  <strong>{example.key}</strong>
-                  {example.after}
-                </p>
-                <p>
-                  <strong>{example.isTrusted ? texts[lang].trusted : texts[lang].fake}</strong>{" "}
-                  {example.comment}
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      <AddressExamples lang={lang} examples={lesson.examples} />
       <p className="prose">{lesson.outro}</p>
     </section>
+  );
+}
+
+/** Good and bad addresses, with the part to read in bold. */
+export function AddressExamples({ lang, examples }: { lang: Lang; examples: AddressExample[] }) {
+  return (
+    <ul className={styles.examples}>
+      {examples.map((example) => {
+        const Sign = example.isTrusted ? DoMark : AlertMark;
+        return (
+          <li key={example.comment}>
+            <Sign className={styles.sign} />
+            <div className={styles.content}>
+              <p className={styles.address}>
+                {example.before}
+                <strong>{example.key}</strong>
+                {example.after}
+              </p>
+              <p>
+                <strong>{example.isTrusted ? texts[lang].trusted : texts[lang].fake}</strong>{" "}
+                {example.comment}
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

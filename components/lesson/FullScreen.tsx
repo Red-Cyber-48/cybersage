@@ -1,6 +1,7 @@
 import type { ReactNode, RefObject } from "react";
 import type { LessonScreen } from "@/content/types";
 import type { Lang } from "@/lib/i18n";
+import { AddressExamples } from "../AddressLesson";
 import { IconMark } from "../marks";
 import { ChoiceScreen } from "./ChoiceScreen";
 import { OpenCards } from "./OpenCards";
@@ -30,6 +31,14 @@ export function FullScreen({ lang, screen, headingRef, next }: FullScreenProps) 
       {screen.kind === "traps" && <TrapsScreen lang={lang} screen={screen} next={next} />}
       {screen.kind === "series" && <SeriesScreen lang={lang} screen={screen} next={next} />}
       {screen.kind === "choice" && <ChoiceScreen lang={lang} screen={screen} next={next} />}
+
+      {screen.kind === "address" && (
+        <>
+          <AddressExamples lang={lang} examples={screen.examples} />
+          <p>{screen.outro}</p>
+          {next}
+        </>
+      )}
 
       {screen.kind === "cards" && (
         <>
