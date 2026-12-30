@@ -248,6 +248,52 @@ describe("verified organisations", () => {
   });
 });
 
+describe("unused accounts", () => {
+  const makeOld = () => asOwner("update auth.users set created_at = now() - interval '3 years'");
+  const cleanUp = () => asRole("service_role", {}, "select public.clean_up()");
+  const count = async (table: string) =>
+    Number((await asOwner(`select count(*) as total from ${table}`))[0].total);
+
+  test("are erased after two years, with their students and results", async () => {
+    const home = await createAccount("organisation", "Les Tilleuls");
+    const { user, studentId } = await createConnectedStudent(home, "Dominique");
+    await saveResult(user, studentId);
+    await createAccount("learner", "Alix");
+    await makeOld();
+    await asOwner("update public.students set created_at = now() - interval '3 years'");
+    await asOwner("update public.results set completed_at = now() - interval '3 years'");
+    await cleanUp();
+    for (const table of ["auth.users", "public.profiles", "public.students", "public.results"]) {
+      assert.equal(await count(table), 0, table);
+    }
+  });
+
+  test("one visit is enough to keep an account", async () => {
+    const home = await createAccount("organisation", "Les Tilleuls");
+    const { user } = await createConnectedStudent(home, "Dominique");
+    const learner = await createAccount("learner", "Alix");
+    await makeOld();
+    await asOwner("update public.students set created_at = now() - interval '3 years'");
+    await call(user, "public.record_visit()");
+    await call(learner, "public.record_visit()");
+    await cleanUp();
+    // The organisation never came back. The student still comes, so their record stays.
+    assert.deepEqual(await asOwner("select * from public.supervisions"), []);
+    assert.equal((await as(user, "select * from public.students")).length, 1);
+    assert.equal((await as(learner, "select * from public.students")).length, 1);
+  });
+
+  test("a recent student is not erased with an old organisation account", async () => {
+    const home = await createAccount("organisation", "Les Tilleuls");
+    await makeOld();
+    await call(home, "public.record_visit()");
+    await call(home, "public.create_student('Dominique')");
+    await cleanUp();
+    assert.equal(await count("public.students"), 1);
+    await assert.rejects(as(home, "select * from public.last_visits"), /denied/);
+  });
+});
+
 describe("follow-up", () => {
   test("a student cannot remove the organisation that registered them", async () => {
     const home = await createAccount("organisation", "Les Tilleuls");

@@ -42,7 +42,7 @@ Une fois validé, un établissement ne peut plus changer de nom. Une faute se co
 
 | Quand | Où | Quoi |
 |---|---|---|
-| Chaque jour à 9 h (UTC) | Vercel, `vercel.json` | Rappels, alertes, et effacement des captures d'écran de plus de 30 jours |
+| Chaque jour à 9 h (UTC) | Vercel, `vercel.json` | Rappels, alertes, effacement des captures d'écran de plus de 30 jours et des comptes inactifs depuis deux ans |
 | Tous les 6 jours | GitHub, `keep-database-awake.yml` | Écrit une ligne dans la base et l'efface aussitôt, pour que le projet Supabase gratuit reste actif |
 
 GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans activité. Il envoie un e-mail avant, et un bouton les relance dans l'onglet *Actions*. La tâche quotidienne de Vercel garde de toute façon la base active.
@@ -54,6 +54,7 @@ GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans
 - **« Stop » gagne toujours.** Si deux proches répondent, un « Stop » remplace un « C'est bon », jamais l'inverse.
 - **Le lien avec l'établissement.** Un élève inscrit par un établissement ne peut pas retirer ce lien, sinon le suivi n'aurait plus de sens. Il en est averti avant d'accepter, puis sur « Mes proches ». Tous les autres liens se retirent à tout moment. La règle est dans la base (`private.is_required_follow_up`), pas seulement dans l'interface.
 - **Un établissement est validé à la main.** La règle est dans la base (`private.can_follow`), pas seulement à l'écran.
+- **Deux ans sans visite, et le compte est effacé** avec ses résultats (`clean_up` dans la base). Le site note seulement le jour de la dernière visite.
 - **La banque et les services restent sur l'appareil.** Ils servent à personnaliser les exemples. Ils ne sont jamais envoyés.
 - **Pas de rappel après deux mois de silence.** Et jamais plus d'un par semaine.
 - **Trois questions par essai, sur six.** Les notes restent « sur 3 », et on réussit toujours à partir de 2. Les questions déjà vues sont notées sur l'appareil seulement.
@@ -66,7 +67,7 @@ GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans
 
 - **Un compte famille n'est pas vérifié.** N'importe qui peut en créer un, sous n'importe quel nom. Il est donc limité à dix élèves inscrits, et l'écran d'acceptation dit que le numéro ne vient pas d'un établissement vérifié.
 - **Un proche peut se tromper.** Si l'outil voyait un risque très élevé, un « C'est bon » s'affiche avec un avertissement.
-- **Les comptes inactifs restent.** Aucune durée maximale n'est encore fixée. Il faudra en choisir une et l'écrire sur la page « Vos données ».
+- **Aucun message avant l'effacement d'un compte inactif.** La règle est écrite sur « Vos données », mais la personne n'est pas prévenue : il faudrait un service d'envoi d'e-mails.
 - **Pas de sauvegarde automatique** avec l'offre gratuite de Supabase.
 
 ## Transformer un doute en exercice

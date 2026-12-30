@@ -102,6 +102,8 @@ export async function refreshAccount(): Promise<void> {
     if (error) throw error;
     const user = data.session?.user;
     accountStore.set(user ? await readAccount(user) : { status: "signed-out" });
+    // An account nobody opens for two years is erased. Nothing waits for this answer.
+    if (user) void supabase.rpc("record_visit").then(() => undefined);
   } catch {
     // Offline: keep the last known account.
     if (accountStore.get().status === "loading") accountStore.set({ status: "signed-out" });

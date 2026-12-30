@@ -136,7 +136,13 @@ create table public.push_subscriptions (
 );
 create index on public.push_subscriptions (user_id);
 
--- The three tables below are only used by functions and by the server.
+-- The four tables below are only used by functions and by the server.
+
+-- The last day each person opened the site, to erase the accounts nobody uses any more.
+create table public.last_visits (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  day date not null default current_date
+);
 
 create table public.access_codes (
   -- The number itself is never stored, only its fingerprint.
@@ -273,6 +279,7 @@ alter table public.push_subscriptions enable row level security;
 alter table public.access_codes enable row level security;
 alter table public.failed_code_attempts enable row level security;
 alter table public.sent_notifications enable row level security;
+alter table public.last_visits enable row level security;
 alter table public.heartbeat enable row level security;
 
 -- Supabase may open new tables by default. Close everything, then open what is needed.
@@ -369,7 +376,7 @@ create policy "Manage my notifications" on public.push_subscriptions
   for all to authenticated
   using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 
--- No policy on access_codes, failed_code_attempts, sent_notifications and heartbeat:
+-- No policy on access_codes, failed_code_attempts, sent_notifications, last_visits and heartbeat:
 -- the browser can never read them.
 
 -- ---------------------------------------------------------------------------
@@ -581,6 +588,15 @@ begin
 end;
 $$;
 
+-- Called each time a signed-in person opens the site.
+create function public.record_visit()
+returns void
+language sql security definer set search_path = '' as $$
+  insert into public.last_visits (user_id)
+  select auth.uid() where auth.uid() is not null
+  on conflict (user_id) do update set day = current_date;
+$$;
+
 -- Adds seconds to a day. The browser sends small amounts while a lesson is on screen.
 create function public.add_study_time(study_day date, extra_seconds integer)
 returns void
@@ -778,6 +794,16 @@ revoke all on function private.leave_groups() from public;
 create trigger leave_groups after delete on public.supervisions
   for each row execute function private.leave_groups();
 
+-- True when nobody has used this account for two years.
+create function private.is_unused(target_user uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select greatest(
+    (select created_at from auth.users where id = target_user),
+    (select day from public.last_visits where user_id = target_user)
+  ) < now() - interval '2 years';
+$$;
+revoke all on function private.is_unused(uuid) from public;
+
 -- Daily cleaning, called by the server only.
 create function public.clean_up()
 returns void
@@ -787,6 +813,22 @@ language sql security definer set search_path = '' as $$
   -- Screenshots may show private details: they are not kept.
   delete from public.doubt_images i using public.doubts d
   where d.id = i.doubt_id and d.created_at < now() - interval '30 days';
+  -- Two years without a visit: first the students whose devices are all unused...
+  delete from public.students s
+  where s.created_at < now() - interval '2 years'
+    and not exists (
+      select 1 from public.student_logins l
+      where l.student_id = s.id and not private.is_unused(l.user_id)
+    )
+    and not exists (
+      select 1 from public.results r
+      where r.student_id = s.id and r.completed_at > now() - interval '2 years'
+    );
+  -- ... then the accounts with an e-mail address, and the students only they looked after.
+  delete from auth.users u where not u.is_anonymous and private.is_unused(u.id);
+  delete from public.students s
+  where not exists (select 1 from public.supervisions where student_id = s.id)
+    and not exists (select 1 from public.student_logins where student_id = s.id);
   -- Devices that started to type a number and never became a student.
   delete from auth.users u
   where u.is_anonymous and u.created_at < now() - interval '7 days'
@@ -814,6 +856,7 @@ grant execute on function
   public.create_access_code(uuid, text),
   public.preview_code(text),
   public.redeem_code(text),
+  public.record_visit(),
   public.add_study_time(date, integer),
   public.ask_advice(text, text, text, text, boolean),
   public.answer_doubt(uuid, text),

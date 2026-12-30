@@ -9,6 +9,7 @@
 - [x] Trousse de secours, numéros utiles, dictionnaire, fiches à imprimer, histoires inventées, arnaque du jour
 - [x] Comptes famille, établissement et élève, numéro d'élève, invitations
 - [x] Établissements validés à la main avant de pouvoir inscrire quelqu'un
+- [x] Effacement automatique des comptes inactifs depuis deux ans
 - [x] Espace de suivi : groupes, carnet de notes, graphique, alertes, rapport du mois, label
 - [x] Notifications, tâche quotidienne, tâche de maintien de la base
 - [x] Mode hors ligne et installation sur l'écran d'accueil
@@ -26,7 +27,7 @@
 - [ ] Essayer la voix et les notifications sur de vrais téléphones (testées seulement avec une voix et un service simulés)
 - [ ] Faire relire l'anglais par une personne dont c'est la langue
 - [ ] Faire essayer le site par quelques personnes du public visé
-- [ ] Fusionner la branche dans `main` et rendre le dépôt public
+- [ ] Rendre le dépôt public
 - [ ] Importer le dépôt dans Vercel, puis ouvrir les comptes (voir `HANDOFF.md`)
 - [ ] Remplacer l'adresse de contact inventée avant d'ouvrir les comptes (voir `HANDOFF.md`)
 - [ ] Ajouter l'adresse du site dans le README et dans « About »
