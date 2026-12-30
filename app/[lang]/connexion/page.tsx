@@ -3,7 +3,7 @@ import { SignInForm } from "@/components/SignInForm";
 import { toLang } from "@/lib/i18n";
 
 const texts = {
-  fr: { title: "Se connecter", description: "Se connecter avec un numéro d'élève ou un e-mail." },
+  fr: { title: "Se connecter", description: "Se connecter avec un numéro d’élève ou un e-mail." },
   en: { title: "Sign in", description: "Sign in with a student number or an e-mail address." },
 };
 

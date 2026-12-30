@@ -16,7 +16,7 @@ const texts = {
     title: "Le carnet de notes",
     caption: "Meilleure note de chaque élève, sur 3. Une note de 2 ou 3 valide la leçon.",
     student: "Élève",
-    legend: "Signes :",
+    legend: "Signes :",
   },
   en: {
     title: "The gradebook",

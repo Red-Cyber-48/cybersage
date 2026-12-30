@@ -6,7 +6,7 @@ export const skills: Translated<Record<string, string>> = {
   fr: {
     "faux-conseiller-bancaire": "réagir à un faux conseiller bancaire",
     "appel-allo": "gérer un appel inconnu ou silencieux",
-    "faux-proche": "vérifier que c'est bien un proche",
+    "faux-proche": "vérifier que c’est bien un proche",
     "faux-sms": "repérer un faux SMS",
     "faux-mail": "repérer un faux e-mail et lire une adresse",
     "faux-depannage": "réagir à un écran bloqué",
@@ -27,7 +27,7 @@ export const skills: Translated<Record<string, string>> = {
 export const shortTitles: Translated<Record<string, string>> = {
   fr: {
     "faux-conseiller-bancaire": "Faux conseiller",
-    "appel-allo": "Appel « Allô »",
+    "appel-allo": "Appel « Allô »",
     "faux-proche": "Faux proche",
     "faux-sms": "Faux SMS",
     "faux-mail": "Faux e-mail",

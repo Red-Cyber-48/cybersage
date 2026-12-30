@@ -8,21 +8,21 @@ import styles from "./page.module.css";
 
 const texts = {
   fr: {
-    metaTitle: "Je me suis fait avoir : que faire ?",
+    metaTitle: "Je me suis fait avoir : que faire ?",
     description:
-      "Les premiers secours après une arnaque : dites ce que l'escroc a obtenu, et suivez les étapes dans l'ordre, avec les numéros à appeler.",
-    title: "Ce n'est pas votre faute. Voici quoi faire.",
-    danger: "Vous êtes en danger, ou quelqu'un est chez vous ? Appelez le",
+      "Les premiers secours après une arnaque : dites ce que l’escroc a obtenu, et suivez les étapes dans l’ordre, avec les numéros à appeler.",
+    title: "Ce n’est pas votre faute. Voici quoi faire.",
+    danger: "Vous êtes en danger, ou quelqu’un est chez vous ? Appelez le",
     secondTitle: "Attention à la deuxième arnaque",
     second:
-      "Dans les semaines qui suivent, quelqu'un peut promettre de récupérer votre argent, contre des frais. Il peut se présenter comme un avocat, un policier ou un service officiel.",
-    secondStrong: "C'est une autre arnaque.",
+      "Dans les semaines qui suivent, quelqu’un peut promettre de récupérer votre argent, contre des frais. Il peut se présenter comme un avocat, un policier ou un service officiel.",
+    secondStrong: "C’est une autre arnaque.",
     secondEnd: "Ne payez rien et raccrochez.",
     print: "Imprimer cette liste",
     sources: "Sources de cette page",
   },
   en: {
-    metaTitle: "I've been scammed: what should I do?",
+    metaTitle: "I’ve been scammed: what should I do?",
     description:
       "First aid after a scam: say what the scammer got, then follow the steps in order, with the numbers to call in France.",
     title: "It is not your fault. Here is what to do.",

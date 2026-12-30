@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { StudentDetail } from "@/components/follow-up/StudentDetail";
 import { toLang } from "@/lib/i18n";
 
-const texts = { fr: "Fiche de l'élève", en: "Student record" };
+const texts = { fr: "Fiche de l’élève", en: "Student record" };
 
 export async function generateMetadata({
   params,

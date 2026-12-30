@@ -14,50 +14,50 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
       {
         title: "Sans compte",
         paragraphs: [
-          "Vos résultats, votre leçon en cours, la taille du texte et les couleurs sont gardés sur votre appareil. Personne d'autre ne les voit, nous non plus.",
+          "Vos résultats, votre leçon en cours, la taille du texte et les couleurs sont gardés sur votre appareil. Personne d’autre ne les voit, nous non plus.",
           "Pour tout effacer, videz les données du site dans les réglages de votre navigateur.",
         ],
       },
       {
-        title: "Avec un compte ou un numéro d'élève",
-        paragraphs: ["Ces informations sont envoyées à notre base de données :"],
+        title: "Avec un compte ou un numéro d’élève",
+        paragraphs: ["Ces informations sont envoyées à notre base de données :"],
         list: [
-          "votre prénom ou votre surnom, et votre e-mail si vous en avez donné un ;",
-          "vos résultats, la leçon en cours et votre temps de cours par jour ;",
-          "les questions que vous envoyez, avec la capture d'écran si vous en joignez une ;",
-          "le numéro de téléphone de la personne qui vous suit, si elle l'a écrit.",
+          "votre prénom ou votre surnom, et votre e-mail si vous en avez donné un ;",
+          "vos résultats, la leçon en cours et votre temps de cours par jour ;",
+          "les questions que vous envoyez, avec la capture d’écran si vous en joignez une ;",
+          "le numéro de téléphone de la personne qui vous suit, si elle l’a écrit.",
         ],
       },
       {
-        title: "Qui voit vos progrès ?",
+        title: "Qui voit vos progrès ?",
         paragraphs: [
-          "Seulement les personnes qui vous suivent. Leur nom est écrit dans « Mes proches ».",
-          "Vous pouvez arrêter de partager avec un proche quand vous voulez. Si un établissement a créé votre compte, c'est lui qui peut arrêter le suivi.",
+          "Seulement les personnes qui vous suivent. Leur nom est écrit dans « Mes proches ».",
+          "Vous pouvez arrêter de partager avec un proche quand vous voulez. Si un établissement a créé votre compte, c’est lui qui peut arrêter le suivi.",
         ],
       },
       {
         title: "Ce qui ne part jamais",
         paragraphs: [
-          "Le nom de votre banque et la liste de vos services restent sur votre appareil. Vos réponses aux questions du quiz aussi : seul le score est envoyé.",
-          "Quand vous vérifiez un message, rien n'est envoyé tant que vous n'avez pas touché « Envoyer ».",
+          "Le nom de votre banque et la liste de vos services restent sur votre appareil. Vos réponses aux questions du quiz aussi : seul le score est envoyé.",
+          "Quand vous vérifiez un message, rien n’est envoyé tant que vous n’avez pas touché « Envoyer ».",
         ],
       },
       {
-        title: "Combien de temps ?",
+        title: "Combien de temps ?",
         paragraphs: [
-          "Les captures d'écran sont effacées au bout de 30 jours. Le reste est gardé jusqu'à ce que le compte soit supprimé.",
+          "Les captures d’écran sont effacées au bout de 30 jours. Le reste est gardé jusqu’à ce que le compte soit supprimé.",
         ],
       },
       {
         title: "Tout effacer",
         paragraphs: [
-          "Ouvrez votre espace, puis « Supprimer mon compte ». L'effacement est immédiat. Si un établissement vous suit, demandez-lui d'effacer votre dossier.",
+          "Ouvrez votre espace, puis « Supprimer mon compte ». L’effacement est immédiat. Si un établissement vous suit, demandez-lui d’effacer votre dossier.",
         ],
       },
       {
         title: "Pas de publicité",
         paragraphs: [
-          "Le site n'affiche pas de publicité, ne vend rien et ne mesure pas vos visites. Il ne vous demandera jamais votre numéro de carte ni un code de votre banque.",
+          "Le site n’affiche pas de publicité, ne vend rien et ne mesure pas vos visites. Il ne vous demandera jamais votre numéro de carte ni un code de votre banque.",
         ],
       },
     ],
@@ -72,7 +72,7 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "Without an account",
         paragraphs: [
           "Your results, your current lesson, the text size and the colours are kept on your device. Nobody else can see them, and neither can we.",
-          "To erase everything, clear the site's data in your browser settings.",
+          "To erase everything, clear the site’s data in your browser settings.",
         ],
       },
       {

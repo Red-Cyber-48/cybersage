@@ -7,8 +7,8 @@ export const scams: Scam[] = [
     channel: "phone",
     summary: "Someone calls from the “fraud department” to protect your money. The caller is the scammer.",
     story: [
-      "Your phone rings. The caller says they work for your bank's “fraud department”. They are calm and polite. They sometimes know your name or your address.",
-      "Your bank's real number may even appear on your screen. Scammers know how to fake the number you see.",
+      "Your phone rings. The caller says they work for your bank’s “fraud department”. They are calm and polite. They sometimes know your name or your address.",
+      "Your bank’s real number may even appear on your screen. Scammers know how to fake the number you see.",
       "They tell you about a suspicious payment that must be cancelled at once. In fact, they are pushing you to give a code, approve a payment or transfer money to a “safe account”. They may also send a courier to your home to collect your card.",
     ],
     example: {
@@ -17,9 +17,9 @@ export const scams: Scam[] = [
       turns: [
         { speaker: "caller", text: "Hello, this is the fraud department, {bank|your bank}. Someone has just tried to spend €1,240 with your card." },
         { speaker: "you", text: "But I have not bought anything!" },
-        { speaker: "caller", text: "Don't worry, we will block it together. You are about to receive a code by text. Please read it to me." },
+        { speaker: "caller", text: "Don’t worry, we will block it together. You are about to receive a code by text. Please read it to me." },
         { speaker: "you", text: "I would rather call my bank back." },
-        { speaker: "caller", text: "Whatever you do, don't hang up, or the money will be gone in two minutes!" },
+        { speaker: "caller", text: "Whatever you do, don’t hang up, or the money will be gone in two minutes!" },
       ],
     },
     warningSigns: [
@@ -56,7 +56,7 @@ export const scams: Scam[] = [
     ],
     example: {
       kind: "call",
-      caller: "Unknown number: 01 99 00 42 17",
+      caller: "Unknown number: 01 99 00 42 17",
       turns: [
         { speaker: "you", text: "Hello?" },
         { speaker: "caller", text: "(silence)" },
@@ -85,19 +85,19 @@ export const scams: Scam[] = [
     slug: "faux-proche",
     title: "The fake relative in trouble",
     channel: "phone",
-    summary: "“Mum, it's me, I've had an accident.” Someone pretends to be a member of your family.",
+    summary: "“Mum, it’s me, I’ve had an accident.” Someone pretends to be a member of your family.",
     story: [
-      "Someone calls or writes, pretending to be a member of your family. “Mum, it's me, I've had an accident.” Or: “Dad, I have a new number.”",
+      "Someone calls or writes, pretending to be a member of your family. “Mum, it’s me, I’ve had an accident.” Or: “Dad, I have a new number.”",
       "It is serious, money is needed, and it has to be quick. Sometimes another person takes over: a fake police officer, a fake lawyer, a fake doctor.",
       "The voice may sound like the person you love. Today, a computer can copy a voice from a short recording.",
     ],
     example: {
       kind: "call",
-      caller: "Unknown number: 06 39 98 24 61",
+      caller: "Unknown number: 06 39 98 24 61",
       turns: [
-        { speaker: "caller", text: "Mum? It's me… I've had a car accident." },
+        { speaker: "caller", text: "Mum? It’s me… I’ve had a car accident." },
         { speaker: "you", text: "Lucas? Is that you? Are you hurt?" },
-        { speaker: "caller", text: "Yes, it's Lucas. I need €3,000 right now to sort this out. Please don't tell Dad." },
+        { speaker: "caller", text: "Yes, it’s Lucas. I need €3,000 right now to sort this out. Please don’t tell Dad." },
       ],
     },
     warningSigns: [
@@ -131,7 +131,7 @@ export const scams: Scam[] = [
     ],
     example: {
       kind: "sms",
-      sender: "06 39 98 57 03",
+      sender: "06 39 98 57 03",
       lines: [
         "Health insurance: your carte Vitale is about to expire.",
         "Order the new one before tonight to keep your cover: my-card-to-renew…",
@@ -206,11 +206,11 @@ export const scams: Scam[] = [
           comment: "Hyphens replace the dots. It is an imitation.",
         },
       ],
-      outro: "A sender's address can also be faked. Even if it looks right, do not click: go to the website by yourself.",
+      outro: "A sender’s address can also be faked. Even if it looks right, do not click: go to the website by yourself.",
     },
     warningSigns: [
       "They threaten you, or promise you money.",
-      "The sender's address does not match the organisation.",
+      "The sender’s address does not match the organisation.",
       "There is a button or an attachment.",
       "They ask for a password or a card number.",
       "The message starts with “Dear customer”, without your name. Careful: some fake messages do know your name.",
@@ -243,7 +243,7 @@ export const scams: Scam[] = [
       title: "WARNING! Virus detected",
       lines: [
         "Your photos and your accounts are in danger. Do not turn off your computer.",
-        "Call technical support immediately: 01 99 00 36 80",
+        "Call technical support immediately: 01 99 00 36 80",
       ],
     },
     warningSigns: [
@@ -282,7 +282,7 @@ export const scams: Scam[] = [
       sender: "Daniel (met online three weeks ago)",
       lines: [
         "Darling, I think of you every minute. I finally had my ticket to come and see you.",
-        "But my wallet was stolen at the airport. Could you send me €600? I will pay you back as soon as I arrive. Don't tell your daughter, she wouldn't understand.",
+        "But my wallet was stolen at the airport. Could you send me €600? I will pay you back as soon as I arrive. Don’t tell your daughter, she wouldn’t understand.",
       ],
     },
     warningSigns: [
@@ -300,7 +300,7 @@ export const scams: Scam[] = [
       "Ask for a video call. If it is always impossible, that is a strong sign.",
       "Tell someone you trust about this person. An outside view helps.",
       "If they ask for money, stop writing and keep the messages.",
-      "Call Info Escroqueries on 0 805 805 817. The call is free in France and nobody will judge you.",
+      "Call Info Escroqueries on 0 805 805 817. The call is free in France and nobody will judge you.",
     ],
     sources: ["romanceScam"],
   },

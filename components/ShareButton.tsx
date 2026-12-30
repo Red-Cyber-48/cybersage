@@ -6,7 +6,7 @@ import { SITE_NAME } from "@/lib/site";
 import { Icon } from "./icons";
 
 const texts = {
-  fr: { copied: "Le texte est copié. Vous pouvez le coller dans un message.", failed: "Le partage n'a pas marché." },
+  fr: { copied: "Le texte est copié. Vous pouvez le coller dans un message.", failed: "Le partage n’a pas marché." },
   en: { copied: "The text is copied. You can paste it into a message.", failed: "Sharing did not work." },
 };
 

@@ -17,15 +17,17 @@ async function getRegistration() {
 }
 
 export async function getNotificationStatus(): Promise<NotificationStatus> {
-  if (!publicKey || !("serviceWorker" in navigator)) return "unsupported";
+  // sw.js is not installed in development (see lib/offline.ts).
+  const isReady = publicKey && process.env.NODE_ENV === "production";
+  if (!isReady || !("serviceWorker" in navigator)) return "unsupported";
   if (!("PushManager" in window)) {
     const isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
     return isApple && navigator.maxTouchPoints > 1 ? "needs-install" : "unsupported";
   }
   if (Notification.permission === "denied") return "blocked";
+  // On the very first visit, sw.js is still being installed: enableNotifications() waits for it.
   const registration = await getRegistration();
-  if (!registration) return "unsupported";
-  return (await registration.pushManager.getSubscription()) ? "on" : "off";
+  return (await registration?.pushManager.getSubscription()) ? "on" : "off";
 }
 
 /** The browser wants the key as bytes. */

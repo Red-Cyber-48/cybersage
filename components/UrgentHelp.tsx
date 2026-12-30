@@ -5,10 +5,10 @@ import styles from "./UrgentHelp.module.css";
 
 const texts = {
   fr: {
-    label: "En cas d'arnaque",
-    question: "Vous avez déjà donné un code, une carte ou de l'argent ?",
-    answer: "Ce n'est pas votre faute, et vous pouvez agir.",
-    link: "Voir les gestes d'urgence",
+    label: "En cas d’arnaque",
+    question: "Vous avez déjà donné un code, une carte ou de l’argent ?",
+    answer: "Ce n’est pas votre faute, et vous pouvez agir.",
+    link: "Voir les gestes d’urgence",
   },
   en: {
     label: "If you have been scammed",

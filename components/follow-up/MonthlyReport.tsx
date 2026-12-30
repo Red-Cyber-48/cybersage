@@ -15,7 +15,7 @@ import { ThemeChart } from "./ThemeChart";
 const texts = {
   fr: {
     title: "Le rapport du mois",
-    lead: "Choisissez un mois, puis imprimez. Dans la fenêtre d'impression, vous pouvez aussi choisir « Enregistrer en PDF ».",
+    lead: "Choisissez un mois, puis imprimez. Dans la fenêtre d’impression, vous pouvez aussi choisir « Enregistrer en PDF ».",
     month: "Mois",
     group: "Groupe",
     all: "Tous les élèves",
@@ -25,7 +25,7 @@ const texts = {
     table: "Élève par élève",
     columns: { name: "Élève", time: "Temps du mois", month: "Validées ce mois-ci", total: "Total validé" },
     chartNote: "Le graphique porte sur le dernier essai de chaque élève, tous mois confondus.",
-    printed: (date: string) => `Édité le ${date} avec ${SITE_NAME}. Document à usage interne : il contient des prénoms et des notes.`,
+    printed: (date: string) => `Édité le ${date} avec ${SITE_NAME}. Document à usage interne : il contient des prénoms et des notes.`,
     empty: "Aucun élève dans ce groupe.",
   },
   en: {

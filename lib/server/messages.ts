@@ -13,18 +13,18 @@ const texts = {
   fr: {
     question: (name: string) => ({
       title: `${name} a un doute`,
-      body: "Regardez sa question et répondez : « C'est bon » ou « Stop, appelle-moi ».",
+      body: "Regardez sa question et répondez : « C’est bon » ou « Stop, appelle-moi ».",
     }),
     ok: (name: string) => ({
-      title: `${name} a répondu : c'est bon`,
+      title: `${name} a répondu : c’est bon`,
       body: "Touchez pour revoir votre question.",
     }),
     stop: (name: string) => ({
-      title: `${name} a répondu : stop`,
-      body: "Ne faites rien pour l'instant. Appelez cette personne.",
+      title: `${name} a répondu : stop`,
+      body: "Ne faites rien pour l’instant. Appelez cette personne.",
     }),
     review: {
-      title: "Cinq minutes pour garder la main ?",
+      title: "Cinq minutes pour garder la main ?",
       body: "Une leçon est prête à être revue. Quand vous voulez.",
     },
     nextLesson: {
@@ -32,7 +32,7 @@ const texts = {
       body: "Elle dure cinq minutes. Quand vous voulez.",
     },
     alertOne: (name: string) => ({
-      title: `Un petit mot à ${name} ?`,
+      title: `Un petit mot à ${name} ?`,
       body: "Une leçon bloque, ou cela fait longtemps. Un encouragement aide souvent.",
     }),
     alertMany: (count: number) => ({

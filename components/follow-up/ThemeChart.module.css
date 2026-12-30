@@ -51,7 +51,7 @@
   padding-left: 0.7rem;
 }
 
-/* On a phone, the name goes above its bar. */
+/* On a phone, the name goes above its bar and the value below. */
 @container (max-width: 34rem) {
   .chart tr {
     display: block;
@@ -67,6 +67,13 @@
 
   .chart td {
     border-left-width: 2px;
+  }
+
+  .track {
+    flex-direction: column;
+    gap: 0.1rem;
+    align-items: start;
+    margin-right: 0;
   }
 }
 

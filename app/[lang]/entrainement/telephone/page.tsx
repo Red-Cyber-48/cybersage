@@ -7,7 +7,7 @@ import { toLang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 
 const texts = {
-  fr: { title: "Le téléphone d'essai", description: "Un téléphone fictif qui reçoit de faux SMS, appels et e-mails, pour s'entraîner sans risque.", back: "Tous les exercices" },
+  fr: { title: "Le téléphone d’essai", description: "Un téléphone fictif qui reçoit de faux SMS, appels et e-mails, pour s’entraîner sans risque.", back: "Tous les exercices" },
   en: { title: "The practice phone", description: "A pretend phone that receives fake texts, calls and e-mails, to practise without any risk.", back: "All the exercises" },
 };
 

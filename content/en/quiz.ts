@@ -6,7 +6,7 @@ export const quizSituations: QuizSituation[] = [
     channel: "sms",
     message: {
       kind: "sms",
-      sender: "06 39 98 12 45",
+      sender: "06 39 98 12 45",
       lines: ["Your parcel is on hold. Pay the [[1:€1.99]] fee [[2:within 24 hours]]: [[3:my-parcel-to-pay…]]"],
     },
     isScam: true,
@@ -45,7 +45,7 @@ export const quizSituations: QuizSituation[] = [
     context: "You made this appointment last week.",
     message: {
       kind: "sms",
-      sender: "Doctor's surgery",
+      sender: "Doctor’s surgery",
       lines: ["Reminder: [[1:appointment on Tuesday at 10.30 am]] with your doctor. If you cannot come, [[2:please call the surgery]]."],
     },
     isScam: false,
@@ -60,8 +60,8 @@ export const quizSituations: QuizSituation[] = [
     channel: "sms",
     message: {
       kind: "sms",
-      sender: "06 39 98 70 88",
-      lines: ["Hi Mum, my phone is broken, [[1:this is my new number]]. [[2:Can you send me some money?]] [[3:It's urgent.]]"],
+      sender: "06 39 98 70 88",
+      lines: ["Hi Mum, my phone is broken, [[1:this is my new number]]. [[2:Can you send me some money?]] [[3:It’s urgent.]]"],
     },
     isScam: true,
     clues: [
@@ -138,7 +138,7 @@ export const quizSituations: QuizSituation[] = [
     message: {
       kind: "screen",
       title: "[[1:Your computer is infected!]]",
-      lines: ["[[2:Do not turn it off.]]", "[[3:Call this number]]: 01 99 00 58 26"],
+      lines: ["[[2:Do not turn it off.]]", "[[3:Call this number]]: 01 99 00 58 26"],
     },
     isScam: true,
     clues: [
@@ -174,7 +174,7 @@ export const quizSituations: QuizSituation[] = [
     channel: "sms",
     message: {
       kind: "sms",
-      sender: "06 39 98 33 90",
+      sender: "06 39 98 33 90",
       lines: ["Unpaid fine. [[1:Final reminder before the price goes up]]: [[2:settle-my-fine…]]"],
     },
     isScam: true,

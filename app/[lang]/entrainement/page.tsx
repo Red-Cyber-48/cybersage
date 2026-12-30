@@ -7,12 +7,12 @@ import styles from "./page.module.css";
 
 const texts = {
   fr: {
-    title: "M'entraîner",
-    description: "Trois exercices sans limite de temps : dix situations, un téléphone d'essai, et une partie à deux.",
-    lead: "Choisissez un exercice. Aucun n'a de limite de temps.",
+    title: "M’entraîner",
+    description: "Trois exercices sans limite de temps : dix situations, un téléphone d’essai, et une partie à deux.",
+    lead: "Choisissez un exercice. Aucun n’a de limite de temps.",
     exercises: [
-      { href: "/entrainement/situations", icon: "checklist", title: "Arnaque ou normal ?", detail: "Dix situations, et une explication après chaque réponse." },
-      { href: "/entrainement/telephone", icon: "phone", title: "Le téléphone d'essai", detail: "Il sonne, il reçoit des messages. Vous décidez." },
+      { href: "/entrainement/situations", icon: "checklist", title: "Arnaque ou normal ?", detail: "Dix situations, et une explication après chaque réponse." },
+      { href: "/entrainement/telephone", icon: "phone", title: "Le téléphone d’essai", detail: "Il sonne, il reçoit des messages. Vous décidez." },
       { href: "/entrainement/a-deux", icon: "people", title: "Jouer à deux", detail: "Avec un enfant, un ami, un voisin. Chacun son tour." },
     ],
   },

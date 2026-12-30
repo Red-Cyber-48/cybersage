@@ -3,7 +3,7 @@ import { PeopleList } from "@/components/PeopleList";
 import { toLang } from "@/lib/i18n";
 
 const texts = {
-  fr: { title: "Mes proches", description: "Voir qui suit vos progrès, appeler un proche, ou inviter quelqu'un." },
+  fr: { title: "Mes proches", description: "Voir qui suit vos progrès, appeler un proche, ou inviter quelqu’un." },
   en: { title: "My people", description: "See who follows your progress, call someone, or invite them." },
 };
 

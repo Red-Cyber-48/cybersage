@@ -21,7 +21,7 @@ export async function generateMetadata({
 }: PageProps<"/[lang]/cours/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   const scam = getScam(toLang(lang), slug);
-  const prefix = lang === "fr" ? "Leçon : " : "Lesson: ";
+  const prefix = lang === "fr" ? "Leçon : " : "Lesson: ";
   return { title: prefix + scam?.title, description: scam?.summary };
 }
 

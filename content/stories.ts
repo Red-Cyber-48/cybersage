@@ -10,28 +10,28 @@ export const stories: Translated<Story[]> = {
     {
       title: "Alain et le compte sécurisé",
       paragraphs: [
-        "Alain, 58 ans, est au travail quand « sa banque » l'appelle. L'homme connaît son nom et sa ville. Il parle d'un achat de 900 € à bloquer.",
-        "Alain allait faire un virement vers un « compte sécurisé ». Puis l'homme lui a dit de n'en parler à personne. Cette phrase l'a arrêté. Il a raccroché.",
-        "Au numéro écrit au dos de sa carte, on lui a répondu qu'aucun achat n'était en cours.",
+        "Alain, 58 ans, est au travail quand « sa banque » l’appelle. L’homme connaît son nom et sa ville. Il parle d’un achat de 900 € à bloquer.",
+        "Alain allait faire un virement vers un « compte sécurisé ». Puis l’homme lui a dit de n’en parler à personne. Cette phrase l’a arrêté. Il a raccroché.",
+        "Au numéro écrit au dos de sa carte, on lui a répondu qu’aucun achat n’était en cours.",
       ],
       lesson: "Quand on vous demande le secret, raccrochez.",
     },
     {
       title: "Sylvie et le nouveau numéro",
       paragraphs: [
-        "Sylvie, 67 ans, reçoit un message de « sa fille » : téléphone cassé, nouveau numéro, facture urgente.",
-        "Elle a commencé à préparer le virement. Avant de valider, elle a composé l'ancien numéro, par habitude. Sa fille a décroché, au supermarché.",
-        "« J'ai eu honte deux minutes, raconte Sylvie. Après, on a choisi un mot de passe familial. »",
+        "Sylvie, 67 ans, reçoit un message de « sa fille » : téléphone cassé, nouveau numéro, facture urgente.",
+        "Elle a commencé à préparer le virement. Avant de valider, elle a composé l’ancien numéro, par habitude. Sa fille a décroché, au supermarché.",
+        "« J’ai eu honte deux minutes, raconte Sylvie. Après, on a choisi un mot de passe familial. »",
       ],
-      lesson: "L'ancien numéro répond toujours à la question.",
+      lesson: "L’ancien numéro répond toujours à la question.",
     },
     {
-      title: "Marc et l'écran rouge",
+      title: "Marc et l’écran rouge",
       paragraphs: [
-        "Marc, 49 ans, cherche une recette quand l'écran se met à hurler. Il appelle le numéro affiché. Un « technicien » prend la main sur son ordinateur et demande 250 €.",
-        "Marc a payé. Le soir, il l'a raconté à sa femme. Ils ont appelé la banque ensemble, bloqué la carte et porté plainte.",
+        "Marc, 49 ans, cherche une recette quand l’écran se met à hurler. Il appelle le numéro affiché. Un « technicien » prend la main sur son ordinateur et demande 250 €.",
+        "Marc a payé. Le soir, il l’a raconté à sa femme. Ils ont appelé la banque ensemble, bloqué la carte et porté plainte.",
       ],
-      lesson: "Même après avoir payé, on peut agir. Plus on parle tôt, mieux c'est.",
+      lesson: "Même après avoir payé, on peut agir. Plus on parle tôt, mieux c’est.",
     },
   ],
   en: [

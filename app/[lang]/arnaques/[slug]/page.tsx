@@ -25,7 +25,7 @@ const texts = {
     do: "Les bons réflexes",
     lesson: "Faire la leçon de cinq minutes",
     print: "Imprimer cette fiche",
-    printFooter: "Un doute ? Info Escroqueries :",
+    printFooter: "Un doute ? Info Escroqueries :",
     sources: "Sources de cette fiche",
   },
   en: {

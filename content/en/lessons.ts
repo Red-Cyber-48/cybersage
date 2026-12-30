@@ -13,12 +13,12 @@ export const lessonQuestions: Record<string, LessonQuestion[]> = {
       explanation: "This code approves a payment, it does not cancel it. A bank never asks for it.",
     },
     {
-      question: "Your bank's real number appears on the screen. Is that proof?",
+      question: "Your bank’s real number appears on the screen. Is that proof?",
       choices: [
         { text: "Yes, the number displayed is always true", isCorrect: false },
         { text: "No, the number displayed can be faked", isCorrect: true },
       ],
-      explanation: "Scammers know how to display a bank's number. The only safe way is to call back yourself.",
+      explanation: "Scammers know how to display a bank’s number. The only safe way is to call back yourself.",
     },
     {
       question: "They say a courier is coming to collect your card. What do you do?",
@@ -59,7 +59,7 @@ export const lessonQuestions: Record<string, LessonQuestion[]> = {
   ],
   "faux-proche": [
     {
-      question: "“Mum, it's me, I have a new number.” What is the first thing to do?",
+      question: "“Mum, it’s me, I have a new number.” What is the first thing to do?",
       choices: [
         { text: "Save the new number", isCorrect: false },
         { text: "Call my child on their old number", isCorrect: true },
@@ -68,7 +68,7 @@ export const lessonQuestions: Record<string, LessonQuestion[]> = {
       explanation: "If they answer on their usual number, the message was fake. You know within a minute.",
     },
     {
-      question: "The voice sounds like your daughter's. Is it really her?",
+      question: "The voice sounds like your daughter’s. Is it really her?",
       choices: [
         { text: "Yes, a voice cannot lie", isCorrect: false },
         { text: "Not necessarily, a computer can copy a voice", isCorrect: true },

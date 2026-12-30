@@ -12,8 +12,8 @@ const texts = {
   fr: {
     title: "Les fiches arnaques",
     description:
-      "Sept arnaques expliquées simplement, à lire ou à imprimer : faux conseiller bancaire, appel « Allô », faux proche, faux SMS, phishing, faux dépannage, arnaque sentimentale.",
-    lead: "Comment vous a-t-on contacté ? Choisissez la situation qui ressemble à la vôtre.",
+      "Sept arnaques expliquées simplement, à lire ou à imprimer : faux conseiller bancaire, appel « Allô », faux proche, faux SMS, phishing, faux dépannage, arnaque sentimentale.",
+    lead: "Comment vous a-t-on contacté ? Choisissez la situation qui ressemble à la vôtre.",
   },
   en: {
     title: "The scam sheets",

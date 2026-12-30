@@ -6,9 +6,9 @@ import styles from "./page.module.css";
 const texts = {
   fr: {
     title: "Le dictionnaire",
-    description: "Les mots d'internet et des arnaques expliqués simplement : phishing, lien, QR code, code de validation.",
-    lead: "Les mots qu'on entend partout, expliqués simplement.",
-    example: "Exemple :",
+    description: "Les mots d’internet et des arnaques expliqués simplement : phishing, lien, QR code, code de validation.",
+    lead: "Les mots qu’on entend partout, expliqués simplement.",
+    example: "Exemple :",
   },
   en: {
     title: "The dictionary",

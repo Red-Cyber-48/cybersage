@@ -10,10 +10,10 @@ const texts = {
   fr: {
     title: "Apprendre",
     description: "Sept leçons de cinq minutes pour reconnaître les arnaques du quotidien, avec trois questions à la fin.",
-    lead: "Sept leçons de cinq minutes. Touchez le bouton, on s'occupe du reste.",
+    lead: "Sept leçons de cinq minutes. Touchez le bouton, on s’occupe du reste.",
     all: "Toutes les leçons",
     habits: "Choisir ce qui me concerne",
-    habitsDetail: "Indiquez ce que vous utilisez : les leçons les plus utiles pour vous passeront en premier.",
+    habitsDetail: "Indiquez ce que vous utilisez : les leçons les plus utiles pour vous passeront en premier.",
   },
   en: {
     title: "Learn",

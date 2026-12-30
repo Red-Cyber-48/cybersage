@@ -11,10 +11,10 @@ import styles from "./EmergencyKit.module.css";
 
 const texts = {
   fr: {
-    question: "Qu'est-ce que l'escroc a obtenu ?",
-    hint: "Cochez ce qui correspond. La liste s'adapte. Si vous ne savez pas, passez directement à l'étape 1.",
-    steps: "Faites ceci, dans l'ordre",
-    done: "C'est fait",
+    question: "Qu’est-ce que l’escroc a obtenu ?",
+    hint: "Cochez ce qui correspond. La liste s’adapte. Si vous ne savez pas, passez directement à l’étape 1.",
+    steps: "Faites ceci, dans l’ordre",
+    done: "C’est fait",
     progress: (done: number, total: number) => `${done} sur ${total} faites`,
     online: "Sur internet, le site 17Cyber vous pose quelques questions, puis vous conseille.",
     open: "Ouvrir 17Cyber.gouv.fr",
@@ -22,7 +22,7 @@ const texts = {
       perceval: "Signaler la fraude à la carte (Perceval)",
       thesee: "Porter plainte en ligne (THESEE)",
     },
-    print: "Vous pouvez fermer la page et revenir : ce qui est fait reste coché.",
+    print: "Vous pouvez fermer la page et revenir : ce qui est fait reste coché.",
     clear: "Tout décocher",
   },
   en: {

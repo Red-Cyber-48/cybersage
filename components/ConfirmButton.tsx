@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 
 const texts = {
-  fr: { yes: "Oui", no: "Non, annuler", failed: "Cela n'a pas marché. Réessayez dans un moment." },
+  fr: { yes: "Oui", no: "Non, annuler", failed: "Cela n’a pas marché. Réessayez dans un moment." },
   en: { yes: "Yes", no: "No, cancel", failed: "It did not work. Try again in a moment." },
 };
 

@@ -83,7 +83,7 @@ test("an organisation gets one notification for all its students", () => {
 });
 
 test("the answer is clear from the title alone", () => {
-  assert.match(getAnswerMessage("fr", "stop", "Camille").title, /Camille a répondu : stop/);
+  assert.match(getAnswerMessage("fr", "stop", "Camille").title, /Camille a répondu\s: stop/);
   assert.match(getAnswerMessage("en", "ok", "Camille").title, /Camille answered: it is fine/);
 });
 

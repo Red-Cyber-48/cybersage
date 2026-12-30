@@ -11,26 +11,26 @@ import styles from "./HabitsForm.module.css";
 
 const texts = {
   fr: {
-    habits: "Qu'est-ce que vous utilisez ?",
+    habits: "Qu’est-ce que vous utilisez ?",
     options: {
       calls: "Le téléphone, pour les appels",
       texts: "Les SMS ou WhatsApp",
       email: "Les e-mails",
-      bank: "Ma banque sur internet ou sur l'application",
+      bank: "Ma banque sur internet ou sur l’application",
       shopping: "Les achats ou les ventes en ligne",
       dating: "Les réseaux sociaux ou les sites de rencontre",
       computer: "Un ordinateur",
     },
-    bank: "Quelle est votre banque ?",
+    bank: "Quelle est votre banque ?",
     bankHelp: "Son nom apparaîtra dans les exemples, pour que ce soit plus vrai.",
-    others: "Quels autres services utilisez-vous ?",
+    others: "Quels autres services utilisez-vous ?",
     othersHelp: "Votre électricité, votre mutuelle, votre opérateur… Ajoutez-les un par un.",
     add: "Ajouter",
     remove: "Retirer",
-    privacy: "Ces noms restent sur cet appareil. Nous ne les recevons jamais, et vos proches non plus. N'écrivez ni numéro de compte, ni mot de passe.",
-    saved: "C'est enregistré au fur et à mesure.",
+    privacy: "Ces noms restent sur cet appareil. Nous ne les recevons jamais, et vos proches non plus. N’écrivez ni numéro de compte, ni mot de passe.",
+    saved: "C’est enregistré au fur et à mesure.",
     done: "Voir mes leçons",
-    phone: "Essayer sur le téléphone d'essai",
+    phone: "Essayer sur le téléphone d’essai",
   },
   en: {
     habits: "What do you use?",

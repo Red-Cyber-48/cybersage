@@ -23,18 +23,18 @@ import { StepBar } from "./StepBar";
 
 const texts = {
   fr: {
-    title: "J'ai un doute",
-    lead: "Si quelqu'un est au téléphone, raccrochez d'abord. Vous pourrez toujours rappeler.",
+    title: "J’ai un doute",
+    lead: "Si quelqu’un est au téléphone, raccrochez d’abord. Vous pourrez toujours rappeler.",
     step: (step: number) => `Question ${step} sur 3`,
-    channel: "Qu'est-ce qui vous fait douter ?",
-    requests: "Que vous demande-t-on ?",
+    channel: "Qu’est-ce qui vous fait douter ?",
+    requests: "Que vous demande-t-on ?",
     requestsHint: "Cochez tout ce qui correspond.",
     missing: "Cochez au moins une case. Si rien ne correspond, choisissez la dernière.",
-    context: "Est-ce que vous vous y attendiez ?",
+    context: "Est-ce que vous vous y attendiez ?",
     next: "Continuer",
     back: "Revenir en arrière",
     direct: "Je préfère demander directement à un proche",
-    private: "Rien n'est envoyé tant que vous n'avez pas touché « Envoyer ».",
+    private: "Rien n’est envoyé tant que vous n’avez pas touché « Envoyer ».",
     again: "Vérifier autre chose",
   },
   en: {
@@ -141,6 +141,7 @@ export function DoubtTool({ lang }: { lang: Lang }) {
   if (screen === "sent") {
     return (
       <>
+        <h1 className="visually-hidden">{text.title}</h1>
         <DoubtAnswers lang={lang} doubts={doubts.slice(0, 1)} headingRef={headingRef} />
         <button type="button" className="button button-secondary" onClick={startAgain}>
           {text.again}

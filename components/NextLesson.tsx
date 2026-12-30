@@ -16,7 +16,7 @@ const texts = {
     resume: "Reprendre ma leçon",
     next: "Leçon suivante",
     review: "Revoir une leçon",
-    done: "M'entraîner encore",
+    done: "M’entraîner encore",
   },
   en: {
     first: "Start the first lesson",

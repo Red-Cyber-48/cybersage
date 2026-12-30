@@ -22,10 +22,10 @@ const texts: Record<
   fr: {
     stop: {
       level: "Risque très élevé",
-      title: "Arrêtez tout, c'est très probablement une arnaque.",
+      title: "Arrêtez tout, c’est très probablement une arnaque.",
       steps: [
         "Raccrochez, ou fermez le message. Ne répondez plus.",
-        "Ne donnez rien : ni code, ni carte, ni argent.",
+        "Ne donnez rien : ni code, ni carte, ni argent.",
         "Appelez vous-même votre banque ou votre proche, avec un numéro que vous connaissez déjà.",
       ],
     },
@@ -40,16 +40,16 @@ const texts: Record<
     },
     "no-sign": {
       level: "Aucun signe signalé",
-      title: "Vous n'avez signalé aucun signe d'alerte.",
+      title: "Vous n’avez signalé aucun signe d’alerte.",
       steps: [
         "Cela ne prouve pas que le message est honnête. Si quelque chose vous gêne, faites confiance à votre impression.",
-        "Pour être sûr, appelez la personne ou l'organisme avec un numéro que vous connaissez déjà, pas avec celui du message.",
+        "Pour vérifier, appelez la personne ou l’organisme avec un numéro que vous connaissez déjà, pas avec celui du message.",
       ],
     },
     limit: "Ce conseil dépend seulement de vos réponses. Il ne remplace pas une vraie vérification.",
-    ask: "Demander l'avis d'un proche",
-    urgentQuestion: "Vous avez déjà donné quelque chose ?",
-    urgentLink: "Voir les gestes d'urgence",
+    ask: "Demander l’avis d’un proche",
+    urgentQuestion: "Vous avez déjà donné quelque chose ?",
+    urgentLink: "Voir les gestes d’urgence",
   },
   en: {
     stop: {

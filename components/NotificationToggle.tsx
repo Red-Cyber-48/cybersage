@@ -18,9 +18,9 @@ const texts = {
     disable: "Ne plus me prévenir",
     on: "Les notifications sont activées sur cet appareil.",
     blocked: "Les notifications sont bloquées dans les réglages de votre appareil. Demandez à un proche de les autoriser pour ce site.",
-    install: "Sur iPhone et iPad, les notifications marchent quand le site est sur votre écran d'accueil.",
+    install: "Sur iPhone et iPad, les notifications marchent quand le site est sur votre écran d’accueil.",
     installLink: "Voir comment faire",
-    failed: "Cela n'a pas marché. Vérifiez votre connexion, puis réessayez.",
+    failed: "Cela n’a pas marché. Vérifiez votre connexion, puis réessayez.",
   },
   en: {
     enable: "Notify me on this device",

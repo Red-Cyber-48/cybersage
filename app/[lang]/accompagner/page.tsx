@@ -27,30 +27,30 @@ const texts: Record<
   }
 > = {
   fr: {
-    title: "Aider quelqu'un à éviter les arnaques",
-    description: "Suivez les progrès d'un proche ou d'un groupe, répondez à ses doutes et imprimez un rapport chaque mois.",
-    lead: "Un parent, un ami, un groupe : vous voyez ce qui est acquis, et vous répondez en un geste quand quelqu'un hésite.",
+    title: "Aider quelqu’un à éviter les arnaques",
+    description: "Suivez les progrès d’un proche ou d’un groupe, répondez à ses doutes et imprimez un rapport chaque mois.",
+    lead: "Un parent, un ami, un groupe : vous voyez ce qui est acquis, et vous répondez en un geste quand quelqu’un hésite.",
     start: "Créer mon espace",
-    signIn: "J'ai déjà un espace",
+    signIn: "J’ai déjà un espace",
     points: [
-      { icon: "question", title: "Répondre à ses doutes", text: "La personne vous envoie sa question, avec une photo de l'écran si besoin. Vous répondez « C'est bon » ou « Stop, appelle-moi »." },
+      { icon: "question", title: "Répondre à ses doutes", text: "La personne vous envoie sa question, avec une photo de l’écran si besoin. Vous répondez « C’est bon » ou « Stop, appelle-moi »." },
       { icon: "checklist", title: "Voir ses progrès", text: "Les leçons validées, les notes, le temps de cours, et ce que la personne sait déjà faire." },
-      { icon: "bell", title: "Être prévenu", text: "Quand elle bloque plusieurs fois sur une leçon, ou quand elle ne vient plus depuis deux semaines." },
+      { icon: "bell", title: "Recevoir une alerte", text: "Quand elle bloque plusieurs fois sur une leçon, ou quand elle ne vient plus depuis deux semaines." },
       { icon: "phone", title: "Être joignable", text: "Un bouton pour vous appeler apparaît chez elle, si vous donnez votre numéro." },
     ],
     organisationTitle: "Pour un établissement",
     organisation: [
-      "Résidence, club, association, mairie, centre social : inscrivez vos élèves avec un simple prénom, et rangez-les dans plusieurs groupes.",
+      "Résidence, club, association, mairie, centre social : inscrivez vos élèves avec un simple prénom, et rangez-les dans plusieurs groupes.",
       "Un carnet de notes, un graphique des thèmes à retravailler, un rapport chaque mois, et un label à afficher quand le groupe a réussi.",
     ],
     stepsTitle: "Comment commencer",
     steps: [
       "Créez votre espace avec votre e-mail.",
       "Ajoutez la personne avec son prénom. Vous recevez un numéro à dix chiffres.",
-      "Donnez-lui sa carte. Elle écrit son numéro une fois, et c'est tout : ni e-mail, ni mot de passe.",
+      "Donnez-lui sa carte. Elle écrit son numéro une fois, et c’est tout : ni e-mail, ni mot de passe.",
     ],
     trustTitle: "La personne sait toujours qui la suit",
-    trust: "Votre nom s'affiche avant qu'elle accepte, puis dans « Mes proches ».",
+    trust: "Votre nom s’affiche avant qu’elle accepte, puis dans « Mes proches ».",
     trustLink: "Vos données, en détail",
   },
   en: {

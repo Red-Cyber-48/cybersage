@@ -3,12 +3,12 @@ import type { Translated } from "./i18n.ts";
 export const SITE_NAME = "Cyber-Sage";
 
 export const siteTitle: Translated<string> = {
-  fr: `${SITE_NAME} : apprendre à éviter les arnaques`,
+  fr: `${SITE_NAME} : apprendre à éviter les arnaques`,
   en: `${SITE_NAME}: learn how to avoid scams`,
 };
 
 export const siteDescription: Translated<string> = {
-  fr: "Leçons de cinq minutes, exercices et aide immédiate pour reconnaître les arnaques du quotidien : faux conseiller bancaire, faux SMS, appels louches, faux e-mails.",
+  fr: "Leçons de cinq minutes, exercices et aide immédiate pour reconnaître les arnaques du quotidien : faux conseiller bancaire, faux SMS, appels louches, faux e-mails.",
   en: "Five-minute lessons, practice and immediate help to spot everyday scams: fake bank advisers, fake texts, strange calls, fake e-mails.",
 };
 

@@ -23,8 +23,9 @@
   border-radius: 0.8rem;
   background: var(--blue);
   color: #fff;
-  /* Limited on small phones, so the number always fits on one line. */
-  font-size: min(1.75rem, 8.4vw);
+  /* Limited on small phones and in narrow panels, so the number always fits on one line. */
+  font-size: min(1.75rem, 6.6vw);
+  white-space: nowrap;
   font-weight: 800;
   line-height: 1.1;
   text-decoration: none;

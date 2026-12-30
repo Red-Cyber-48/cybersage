@@ -11,19 +11,19 @@ import styles from "./StudentCard.module.css";
 
 const texts = {
   fr: {
-    title: "La carte de l'élève",
-    once: "Ce numéro s'affiche une seule fois. Imprimez la carte, ou recopiez-la.",
+    title: "La carte de l’élève",
+    once: "Ce numéro s’affiche une seule fois. Imprimez la carte, ou recopiez-la.",
     print: "Imprimer la carte",
     share: "Envoyer le numéro",
-    shareText: (name: string, code: string) => `Bonjour ${name}, voici ton numéro pour apprendre à éviter les arnaques avec Cyber-Sage : ${code}`,
-    number: "Mon numéro d'élève",
-    step1: "J'ouvre le site :",
-    step2: "Je touche « Se connecter », en bas de la page.",
-    step3: "J'écris mon numéro.",
-    keep: "Ce numéro ouvre seulement mes leçons. Il ne donne accès ni à une banque, ni à de l'argent.",
+    shareText: (name: string, code: string) => `Bonjour ${name}, voici ton numéro pour apprendre à éviter les arnaques avec Cyber-Sage : ${code}`,
+    number: "Mon numéro d’élève",
+    step1: "J’ouvre le site :",
+    step2: "Je touche « Se connecter », en bas de la page.",
+    step3: "J’écris mon numéro.",
+    keep: "Ce numéro ouvre seulement mes leçons. Il ne donne accès ni à une banque, ni à de l’argent.",
   },
   en: {
-    title: "The student's card",
+    title: "The student’s card",
     once: "This number is shown only once. Print the card, or copy it.",
     print: "Print the card",
     share: "Send the number",

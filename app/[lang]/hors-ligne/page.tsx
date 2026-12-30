@@ -6,9 +6,9 @@ import { toPath } from "@/lib/navigation";
 const texts = {
   fr: {
     title: "Pas de connexion",
-    text: "Cette page a besoin d'internet. Vos leçons, l'entraînement et les gestes d'urgence marchent quand même.",
+    text: "Cette page a besoin d’internet. Vos leçons, l’entraînement et les gestes d’urgence marchent quand même.",
     lessons: "Continuer mes leçons",
-    urgent: "Voir les gestes d'urgence",
+    urgent: "Voir les gestes d’urgence",
   },
   en: {
     title: "No connection",

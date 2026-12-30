@@ -8,7 +8,7 @@ import { toLang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 
 const texts = {
-  fr: { title: "Arnaque ou normal ?", description: "Dix situations du quotidien, sans limite de temps. Chaque réponse est expliquée.", back: "Tous les exercices" },
+  fr: { title: "Arnaque ou normal ?", description: "Dix situations du quotidien, sans limite de temps. Chaque réponse est expliquée.", back: "Tous les exercices" },
   en: { title: "Scam or normal?", description: "Ten everyday situations, without a time limit. Every answer is explained.", back: "All the exercises" },
 };
 

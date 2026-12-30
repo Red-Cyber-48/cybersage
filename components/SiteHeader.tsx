@@ -13,7 +13,7 @@ import { Logo } from "./Logo";
 import styles from "./SiteHeader.module.css";
 
 const texts = {
-  fr: { home: ", retour à l'accueil", close: "Fermer", menu: "Menu", label: "Menu principal" },
+  fr: { home: ", retour à l’accueil", close: "Fermer", menu: "Menu", label: "Menu principal" },
   en: { home: ", back to the home page", close: "Close", menu: "Menu", label: "Main menu" },
 };
 

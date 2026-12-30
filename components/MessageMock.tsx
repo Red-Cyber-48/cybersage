@@ -17,7 +17,7 @@ const texts = {
       sms: "SMS reçu",
       email: "E-mail reçu",
       call: "Appel téléphonique",
-      screen: "Écran d'ordinateur",
+      screen: "Écran d’ordinateur",
     },
     clue: "indice",
     from: "De",

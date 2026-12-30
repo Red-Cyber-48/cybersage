@@ -10,10 +10,10 @@ const texts = {
   fr: {
     title: "La fiche à garder près du téléphone",
     description:
-      "Une feuille A4 à garder près du téléphone : les trois réflexes, ce qu'une banque ne demande jamais et les numéros utiles.",
-    lead: "Une seule feuille, à imprimer. Complétez les lignes du bas à la main. Pas d'imprimante ? Demandez à un proche, ou recopiez les numéros.",
+      "Une feuille A4 à garder près du téléphone : les trois réflexes, ce qu’une banque ne demande jamais et les numéros utiles.",
+    lead: "Une seule feuille, à imprimer. Complétez les lignes du bas à la main. Pas d’imprimante ? Demandez à un proche, ou recopiez les numéros.",
     print: "Imprimer la fiche",
-    sheet: "Un appel ou un message bizarre ?",
+    sheet: "Un appel ou un message bizarre ?",
     reflexes: "Mes trois réflexes",
     bank: "Ma banque ne me demande jamais",
     numbers: "Les numéros utiles",

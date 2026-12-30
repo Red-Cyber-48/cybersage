@@ -10,16 +10,16 @@ const texts = {
   fr: {
     title: "Les numéros utiles",
     description:
-      "Les numéros à appeler en cas d'arnaque, avec leurs prix et leurs horaires : Info Escroqueries, blocage de carte, aide aux victimes.",
+      "Les numéros à appeler en cas d’arnaque, avec leurs prix et leurs horaires : Info Escroqueries, blocage de carte, aide aux victimes.",
     lead: "Touchez un numéro pour appeler. Les prix et les horaires ont été vérifiés en décembre 2026.",
     groups: [
-      { title: "J'ai un doute, je veux un conseil", ids: ["infoScam"] },
+      { title: "J’ai un doute, je veux un conseil", ids: ["infoScam"] },
       { title: "Je me suis fait avoir", ids: ["cardBlocking", "victimSupport"] },
       { title: "Je suis en danger", ids: ["police"] },
     ],
     otherTitle: "Sans téléphoner",
     sms: "Un SMS ou un appel louche",
-    smsText: "Transférez-le au 33700, sans rien ajouter. C'est le service qui recueille les signalements.",
+    smsText: "Transférez-le au 33700, sans rien ajouter. C’est le service qui recueille les signalements.",
     smsLink: "Comment faire",
     online: "Une question sur internet",
     onlineText: "Le site officiel 17Cyber pose quelques questions, puis conseille.",

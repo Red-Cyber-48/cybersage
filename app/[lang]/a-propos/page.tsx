@@ -10,32 +10,32 @@ import styles from "./page.module.css";
 const texts = {
   fr: {
     title: "À propos de ce site",
-    description: "Pourquoi ce site existe, à qui il s'adresse, comment il a été pensé, et toutes ses sources officielles.",
-    status: "C'est un projet étudiant, pas un service officiel.",
+    description: "Pourquoi ce site existe, à qui il s’adresse, comment il a été pensé, et toutes ses sources officielles.",
+    status: "C’est un projet étudiant, pas un service officiel.",
     whyTitle: "La question de départ",
-    why: "Comment aider chacun à reconnaître et à éviter les arnaques du quotidien : le phishing (un faux message qui imite un organisme connu), le faux conseiller bancaire, les appels « Allô » et les faux SMS ?",
-    whoTitle: "Pour qui ?",
-    who: "Pour tous les adultes, à l'aise ou non avec le numérique. Un proche ou un établissement peut aussi s'en servir pour accompagner quelqu'un.",
+    why: "Comment aider chacun à reconnaître et à éviter les arnaques du quotidien : le phishing (un faux message qui imite un organisme connu), le faux conseiller bancaire, les appels « Allô » et les faux SMS ?",
+    whoTitle: "Pour qui ?",
+    who: "Pour tous les adultes, à l’aise ou non avec le numérique. Un proche ou un établissement peut aussi s’en servir pour accompagner quelqu’un.",
     marksTitle: "Trois repères",
-    marks: ["Méfiance : un signe d'arnaque", "Stop : à ne jamais faire", "Bon réflexe : à faire"],
+    marks: ["Méfiance : un signe d’arnaque", "Stop : à ne jamais faire", "Bon réflexe : à faire"],
     readTitle: "Un site lisible par tous",
     read: [
-      "Le texte est grand, et vous pouvez encore l'agrandir en haut de chaque page.",
-      "Les couleurs se choisissent : clair, sombre, ou contraste fort.",
-      "Chaque leçon existe en « lecture facile », avec des phrases très courtes et des dessins.",
+      "Le texte est grand, et vous pouvez encore l’agrandir en haut de chaque page.",
+      "Les couleurs se choisissent : clair, sombre, ou contraste fort.",
+      "Chaque leçon existe en « lecture facile », avec des phrases très courtes et des dessins.",
       "La police, Atkinson Hyperlegible Next, a été dessinée pour les personnes malvoyantes.",
       "Si votre appareil a une voix française, un bouton lit la page à voix haute.",
-      "Tout le site s'utilise au clavier, et il n'y a jamais de limite de temps.",
+      "Tout le site s’utilise au clavier, et il n’y a jamais de limite de temps.",
     ],
     dataTitle: "Vos données",
     data: "Sans compte, rien ne quitte votre appareil.",
     dataLink: "Lire le détail",
     examplesTitle: "Les exemples",
     examples:
-      "Tous les messages, les dialogues et les histoires sont inventés. Les numéros affichés dans ces exemples sont réservés à la fiction, et les adresses des faux sites ne mènent nulle part. « L'arnaque du jour », elle, décrit de vraies arnaques, avec sa source.",
+      "Tous les messages, les dialogues et les histoires sont inventés. Les numéros affichés dans ces exemples sont réservés à la fiction, et les adresses des faux sites ne mènent nulle part. « L’arnaque du jour », elle, décrit de vraies arnaques, avec sa source.",
     sourcesTitle: "Les sources",
     sources:
-      "Les conseils et les numéros viennent de sites officiels, consultés en décembre 2026. Les prix et les horaires peuvent changer : en cas de doute, ouvrez la page officielle.",
+      "Les conseils et les numéros viennent de sites officiels, consultés en décembre 2026. Les prix et les horaires peuvent changer : en cas de doute, ouvrez la page officielle.",
   },
   en: {
     title: "About this site",
@@ -61,7 +61,7 @@ const texts = {
     dataLink: "Read the details",
     examplesTitle: "The examples",
     examples:
-      "All the messages, dialogues and stories are invented. The numbers shown in these examples are reserved for fiction, and the addresses of the fake sites lead nowhere. “Today's scam” is different: it describes real scams, with their source.",
+      "All the messages, dialogues and stories are invented. The numbers shown in these examples are reserved for fiction, and the addresses of the fake sites lead nowhere. “Today’s scam” is different: it describes real scams, with their source.",
     sourcesTitle: "Sources",
     sources:
       "The advice and the numbers come from official French websites, consulted in December 2026. Prices and opening hours may change: if in doubt, open the official page.",

@@ -15,7 +15,7 @@
   /* Each color has one meaning: act, danger, good habit, suspicious. */
   --blue: #1b45d7;
   --blue-dark: #1233a3;
-  --red: #b9162b;
+  --red: #ac1428;
   --red-dark: #8e0e1f;
   --red-soft: #fdeced;
   --green: #0b6540;
@@ -98,6 +98,12 @@ body {
   color: var(--text);
   font-family: var(--font-atkinson), Verdana, sans-serif;
   line-height: 1.6;
+  /* A long word in very large text is cut rather than hidden outside the screen. */
+  overflow-wrap: anywhere;
+}
+
+/* In a table, "anywhere" would squeeze the columns down to one letter. */
+table {
   overflow-wrap: break-word;
 }
 
@@ -198,8 +204,10 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+  max-width: 100%;
   min-height: 60px;
-  padding: 0.7rem 1.5rem;
+  /* Less empty space on the sides when a big text meets a small phone. */
+  padding: 0.7rem min(1.5rem, 6vw);
   border: 2px solid var(--button-border);
   border-radius: 0.8rem;
   background: var(--blue);
@@ -435,6 +443,10 @@ a:hover {
 
 /* On paper, always black on white. */
 @media print {
+  @page {
+    margin: 14mm;
+  }
+
   :root,
   :root[data-theme] {
     color-scheme: light;
@@ -447,6 +459,19 @@ a:hover {
     --strong: #23282d;
     --link: #000;
     --button-border: transparent;
+    --blue: #1b45d7;
+    --red: #ac1428;
+    --red-soft: #fdeced;
+    --green: #0b6540;
+    --green-soft: #e6f4ec;
+    --yellow: #ffd84a;
+    --yellow-soft: #fff5d1;
+    --ink: #17181c;
+  }
+
+  /* The paper size does not change, so neither does the text: a sheet stays on its page. */
+  :root[data-text-size] {
+    font-size: 125%;
   }
 
   .no-print,

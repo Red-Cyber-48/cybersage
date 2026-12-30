@@ -17,15 +17,15 @@ import { StepBar } from "./StepBar";
 
 const texts = {
   fr: {
-    intro: "Voici un téléphone d'essai. Il va recevoir des SMS, des appels et des e-mails, comme le vôtre. À vous de décider quoi faire.",
-    calm: "Rien n'est réel : aucun message ne part, aucun appel n'est passé.",
+    intro: "Voici un téléphone d’essai. Il va recevoir des SMS, des appels et des e-mails, comme le vôtre. À vous de décider quoi faire.",
+    calm: "Rien n’est réel : aucun message ne part, aucun appel n’est passé.",
     habits: "Ajouter ma banque et mes services",
     start: "Allumer le téléphone",
     invented: "Exemple inventé",
     step: (step: number, total: number) => `Message ${step} sur ${total}`,
     newItem: { sms: "Nouveau SMS", email: "Nouvel e-mail", call: "Appel entrant" },
-    open: { sms: "Lire le SMS", email: "Lire l'e-mail", call: "Décrocher" },
-    question: "Que faites-vous ?",
+    open: { sms: "Lire le SMS", email: "Lire l’e-mail", call: "Décrocher" },
+    question: "Que faites-vous ?",
     you: "Vous",
     safe: "Bonne décision",
     unsafe: "Attention",
@@ -33,7 +33,7 @@ const texts = {
     finish: "Voir mon résultat",
     score: (score: number, total: number) =>
       `${score} ${score > 1 ? "bonnes décisions" : "bonne décision"} sur ${total}`,
-    end: "Dans la vraie vie, vous avez toujours une décision de plus : attendre, et en parler à quelqu'un.",
+    end: "Dans la vraie vie, vous avez toujours une décision de plus : attendre, et en parler à quelqu’un.",
     restart: "Recommencer",
     back: "Autres exercices",
   },

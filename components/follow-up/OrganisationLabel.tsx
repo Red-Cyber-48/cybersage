@@ -14,15 +14,15 @@ import styles from "./OrganisationLabel.module.css";
 
 const texts = {
   fr: {
-    title: "Le label de l'établissement",
-    lead: `Une affiche à mettre à l'entrée, quand trois élèves sur quatre ont validé les sept leçons, avec au moins ${LABEL_MIN_STUDENTS} élèves.`,
+    title: "Le label de l’établissement",
+    lead: `Une affiche à mettre à l’entrée, quand trois élèves sur quatre ont validé les sept leçons, avec au moins ${LABEL_MIN_STUDENTS} élèves.`,
     progress: (finished: number, needed: number) => `${finished} ${finished > 1 ? "élèves ont" : "élève a"} tout validé, il en faut ${needed}`,
     keepGoing: "Encore un peu de patience. Le tableau de votre espace montre qui encourager.",
     earned: "Bravo, votre établissement a gagné son label.",
-    print: "Imprimer l'affiche",
+    print: "Imprimer l’affiche",
     poster: "Ici, on est formé aux arnaques",
     detail: (count: number) => `${count} personnes ont appris à déjouer les sept arnaques du quotidien.`,
-    note: "Label délivré par un projet étudiant. Ce n'est pas une certification officielle.",
+    note: "Label délivré par un projet étudiant. Ce n’est pas une certification officielle.",
   },
   en: {
     title: "The label of the organisation",

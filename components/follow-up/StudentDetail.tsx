@@ -12,6 +12,7 @@ import {
   setGroupMember,
   stopFollowing,
   type FollowUp,
+  type Group,
   type Student,
 } from "@/lib/follow-up";
 import { formatDate, formatDuration, type Lang } from "@/lib/i18n";
@@ -28,29 +29,29 @@ import styles from "./StudentDetail.module.css";
 
 const texts = {
   fr: {
-    notFound: "Cette personne n'est pas dans votre espace",
+    notFound: "Cette personne n’est pas dans votre espace",
     facts: { lessons: "Leçons validées", time: "Temps de cours", last: "Dernière visite" },
     never: "Pas encore commencé",
     skills: "Ce que la personne sait faire",
     columns: { skill: "Sait…", state: "Où elle en est", grade: "Meilleure note", tries: "Essais" },
     training: "Entraînements",
-    activities: { quiz: "Arnaque ou normal ?", simulator: "Téléphone d'essai", duo: "Jeu à deux" },
-    result: (date: string, score: number, total: number) => `${date} : ${score} sur ${total}`,
+    activities: { quiz: "Arnaque ou normal ?", simulator: "Téléphone d’essai", duo: "Jeu à deux" },
+    result: (date: string, score: number, total: number) => `${date} : ${score} sur ${total}`,
     noTraining: "Aucun entraînement pour le moment.",
     doubts: "Ses questions",
-    answers: { ok: "C'est bon", stop: "Stop", none: "Sans réponse" },
-    reuse: "D'accord pour en faire un exercice",
+    answers: { ok: "C’est bon", stop: "Stop", none: "Sans réponse" },
+    reuse: "D’accord pour en faire un exercice",
     photo: "Une photo",
     groups: "Ses groupes",
     settings: "Gérer",
     number: "Créer un nouveau numéro",
-    numberQuestion: "L'ancien numéro ne marchera plus, et les appareils connectés seront déconnectés. Les notes restent. Continuer ?",
+    numberQuestion: "L’ancien numéro ne marchera plus, et les appareils connectés seront déconnectés. Les notes restent. Continuer ?",
     name: "Prénom ou surnom",
     save: "Enregistrer",
-    saved: "C'est enregistré.",
-    failed: "Cela n'a pas marché. Réessayez dans un moment.",
+    saved: "C’est enregistré.",
+    failed: "Cela n’a pas marché. Réessayez dans un moment.",
     remove: "Ne plus suivre cette personne",
-    removeQuestion: (name: string) => `Vous ne verrez plus les progrès de ${name}. Si personne d'autre ne suit cette personne et qu'elle n'utilise pas le site, ses notes seront effacées. Continuer ?`,
+    removeQuestion: (name: string) => `Vous ne verrez plus les progrès de ${name}. Si personne d’autre ne suit cette personne et qu’elle n’utilise pas le site, ses notes seront effacées. Continuer ?`,
   },
   en: {
     notFound: "This person is not in your space",
@@ -155,21 +156,47 @@ function Detail({ lang, profile, data, student }: DetailProps) {
         <fieldset className="choice-group" style={{ marginTop: "3rem" }}>
           <legend>{text.groups}</legend>
           {data.groups.map((group) => (
-            <label key={group.id} className="choice">
-              <input
-                type="checkbox"
-                checked={student.groupIds.includes(group.id)}
-                onChange={(event) =>
-                  void setGroupMember(group.id, student.id, event.target.checked)
-                }
-              />
-              {group.name}
-            </label>
+            <GroupChoice key={group.id} lang={lang} group={group} student={student} />
           ))}
         </fieldset>
       )}
 
       <Settings lang={lang} student={student} isCreator={student.created_by === profile.id} />
+    </>
+  );
+}
+
+type GroupChoiceProps = { lang: Lang; group: Group; student: Student };
+
+/** The box changes at once, then goes back if the change could not be saved. */
+function GroupChoice({ lang, group, student }: GroupChoiceProps) {
+  const [isMember, setIsMember] = useState(student.groupIds.includes(group.id));
+  const [hasFailed, setHasFailed] = useState(false);
+
+  async function change(isChecked: boolean) {
+    setIsMember(isChecked);
+    setHasFailed(false);
+    try {
+      await setGroupMember(group.id, student.id, isChecked);
+    } catch {
+      setIsMember(!isChecked);
+      setHasFailed(true);
+    }
+  }
+
+  return (
+    <>
+      <label className="choice">
+        <input
+          type="checkbox"
+          checked={isMember}
+          onChange={(event) => void change(event.target.checked)}
+        />
+        {group.name}
+      </label>
+      <p role="alert" className={hasFailed ? "form-message" : undefined}>
+        {hasFailed && texts[lang].failed}
+      </p>
     </>
   );
 }

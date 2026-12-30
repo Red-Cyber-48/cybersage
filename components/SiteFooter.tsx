@@ -6,7 +6,7 @@ import styles from "./SiteFooter.module.css";
 const texts = {
   fr: {
     label: "Toutes les pages",
-    student: "Projet étudiant. Ce site n'est pas un service officiel.",
+    student: "Projet étudiant. Ce site n’est pas un service officiel.",
     data: "Aucune publicité, aucun suivi publicitaire. Sans compte, rien ne quitte votre appareil.",
   },
   en: {

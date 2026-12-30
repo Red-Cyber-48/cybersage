@@ -5,10 +5,10 @@ export type NavigationLink = { href: string; label: Translated<string>; isUrgent
 /** The menu: one entry for each thing a person comes to do. */
 export const mainLinks: NavigationLink[] = [
   { href: "/cours", label: { fr: "Apprendre", en: "Learn" } },
-  { href: "/entrainement", label: { fr: "M'entraîner", en: "Practise" } },
-  { href: "/doute", label: { fr: "J'ai un doute", en: "I have a doubt" } },
+  { href: "/entrainement", label: { fr: "M’entraîner", en: "Practise" } },
+  { href: "/doute", label: { fr: "J’ai un doute", en: "I have a doubt" } },
   { href: "/mon-parcours", label: { fr: "Mon parcours", en: "My progress" } },
-  { href: "/urgence", label: { fr: "Je me suis fait avoir", en: "I've been scammed" }, isUrgent: true },
+  { href: "/urgence", label: { fr: "Je me suis fait avoir", en: "I’ve been scammed" }, isUrgent: true },
 ];
 
 /** Everything else, listed at the bottom of each page. */
@@ -24,7 +24,7 @@ export const footerLinks: { title: Translated<string>; links: NavigationLink[] }
     ],
   },
   {
-    title: { fr: "Accompagner quelqu'un", en: "Helping someone" },
+    title: { fr: "Accompagner quelqu’un", en: "Helping someone" },
     links: [
       { href: "/accompagner", label: { fr: "Proches et établissements", en: "Families and organisations" } },
       { href: "/suivi", label: { fr: "Mon espace de suivi", en: "My follow-up space" } },

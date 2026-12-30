@@ -27,7 +27,7 @@ const texts = {
   fr: {
     duration: "Environ cinq minutes. Vous pouvez vous arrêter quand vous voulez.",
     start: "Commencer",
-    resume: "Reprendre où j'en étais",
+    resume: "Reprendre où j’en étais",
     restart: "Recommencer au début",
     review: "Répondre aux trois questions",
     reviewIntro: "Vous avez déjà validé cette leçon. Trois questions suffisent pour ne pas oublier.",
@@ -40,7 +40,7 @@ const texts = {
     story: "Ce qui se passe",
     look: "À quoi cela ressemble",
     signs: "Ce qui doit vous alerter",
-    advice: "Ce qu'il faut faire",
+    advice: "Ce qu’il faut faire",
     never: "Ne faites jamais cela",
     do: "Les bons réflexes",
     question: (step: number, total: number) => `Question ${step} sur ${total}`,
@@ -49,13 +49,13 @@ const texts = {
     seeResult: "Voir mon résultat",
     score: (score: number, total: number) =>
       `${score} ${score > 1 ? "bonnes réponses" : "bonne réponse"} sur ${total}`,
-    passed: "Leçon validée. Vous savez maintenant :",
-    failed: "Ce n'est pas grave, ces pièges sont faits pour tromper. Relisez la leçon, puis réessayez.",
+    passed: "Leçon validée. Vous savez maintenant :",
+    failed: "Ce n’est pas grave, ces pièges sont faits pour tromper. Relisez la leçon, puis réessayez.",
     readAgain: "Relire la leçon",
     tryAgain: "Refaire les questions",
     diploma: "Voir mon diplôme",
     share: "Partager",
-    shareText: (skill: string) => `J'ai appris à ${skill} avec Cyber-Sage. Et vous ?`,
+    shareText: (skill: string) => `J’ai appris à ${skill} avec Cyber-Sage. Et vous ?`,
     sheet: "Lire la fiche complète",
   },
   en: {
@@ -192,11 +192,15 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
     );
   }
 
+  // Each screen starts with its own visible heading. The page title stays for screen readers.
+  const pageTitle = <h1 className="visually-hidden">{scam.title}</h1>;
+
   if (isFinished) {
     const score = answers.filter(Boolean).length;
     const hasPassed = isPassed({ score, total: questions.length });
     return (
       <div className={styles.lesson}>
+        {pageTitle}
         <h2 ref={headingRef} tabIndex={-1} className={styles.score}>
           {text.score(score, questions.length)}
         </h2>
@@ -249,6 +253,7 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
   if (questionIndex >= 0) {
     return (
       <div className={styles.lesson}>
+        {pageTitle}
         <StepBar label={text.question(questionIndex + 1, questions.length)} step={step + 1} total={total} />
         <Question
           key={questionIndex}
@@ -266,6 +271,7 @@ export function Lesson({ lang, scam, easy, questions, skill, titles }: LessonPro
   const screen = screens[step];
   return (
     <div className={styles.lesson}>
+      {pageTitle}
       <StepBar label={text.step(step + 1, total)} step={step + 1} total={total} />
 
       {screen === "story" && (

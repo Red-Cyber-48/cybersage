@@ -4,7 +4,7 @@ import { DoMark, AlertMark } from "./marks";
 import styles from "./AddressLesson.module.css";
 
 const texts = {
-  fr: { title: "Comment lire une adresse", trusted: "Site de l'État.", fake: "Faux site." },
+  fr: { title: "Comment lire une adresse", trusted: "Site de l’État.", fake: "Faux site." },
   en: { title: "How to read an address", trusted: "State website.", fake: "Fake website." },
 };
 

@@ -16,12 +16,12 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
     "faux-conseiller-bancaire": {
       story: [
         { icon: "phone", text: "Le téléphone sonne." },
-        { icon: "people", text: "Une personne dit : « Je suis votre banque. »" },
-        { icon: "close", text: "C'est faux. C'est un voleur." },
+        { icon: "people", text: "Une personne dit : « Je suis votre banque. »" },
+        { icon: "close", text: "C’est faux. C’est un voleur." },
       ],
       signs: [
         { icon: "lock", text: "Il demande un code." },
-        { icon: "clock", text: "Il dit : « Vite ! »" },
+        { icon: "clock", text: "Il dit : « Vite ! »" },
         { icon: "card", text: "Il veut votre carte." },
       ],
       actions: [
@@ -33,7 +33,7 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
     "appel-allo": {
       story: [
         { icon: "phone", text: "Le téléphone sonne." },
-        { icon: "speaker", text: "Vous dites : « Allô ? »" },
+        { icon: "speaker", text: "Vous dites : « Allô ? »" },
         { icon: "stop", text: "Personne ne parle." },
       ],
       signs: [
@@ -43,36 +43,36 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
       actions: [
         { icon: "hand", text: "Raccrochez." },
         { icon: "close", text: "Ne rappelez pas. Cela peut coûter cher." },
-        { icon: "check", text: "Votre argent n'est pas en danger." },
+        { icon: "check", text: "Votre argent n’est pas en danger." },
       ],
     },
     "faux-proche": {
       story: [
         { icon: "phone", text: "Une personne appelle ou écrit." },
-        { icon: "people", text: "Elle dit : « Maman, c'est moi. »" },
-        { icon: "close", text: "Ce n'est pas votre enfant. C'est un voleur." },
+        { icon: "people", text: "Elle dit : « Maman, c’est moi. »" },
+        { icon: "close", text: "Ce n’est pas votre enfant. C’est un voleur." },
       ],
       signs: [
         { icon: "question", text: "Le numéro est nouveau." },
-        { icon: "card", text: "La personne veut de l'argent." },
-        { icon: "lock", text: "Elle dit : « C'est un secret. »" },
+        { icon: "card", text: "La personne veut de l’argent." },
+        { icon: "lock", text: "Elle dit : « C’est un secret. »" },
       ],
       actions: [
         { icon: "hand", text: "Raccrochez." },
         { icon: "phone", text: "Appelez votre enfant sur son vrai numéro." },
-        { icon: "close", text: "N'envoyez pas d'argent." },
+        { icon: "close", text: "N’envoyez pas d’argent." },
       ],
     },
     "faux-sms": {
       story: [
         { icon: "sms", text: "Vous recevez un SMS." },
-        { icon: "exclamation", text: "Il parle d'un colis ou d'une amende." },
-        { icon: "close", text: "C'est faux." },
+        { icon: "exclamation", text: "Il parle d’un colis ou d’une amende." },
+        { icon: "close", text: "C’est faux." },
       ],
       signs: [
         { icon: "internet", text: "Il y a un lien." },
         { icon: "card", text: "On demande de payer." },
-        { icon: "clock", text: "On dit : « Vite ! »" },
+        { icon: "clock", text: "On dit : « Vite ! »" },
       ],
       actions: [
         { icon: "hand", text: "Ne touchez pas le lien." },
@@ -84,50 +84,50 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
       story: [
         { icon: "email", text: "Vous recevez un e-mail." },
         { icon: "people", text: "Il imite une banque ou un service." },
-        { icon: "close", text: "C'est faux." },
+        { icon: "close", text: "C’est faux." },
       ],
       signs: [
-        { icon: "exclamation", text: "Il fait peur, ou il promet de l'argent." },
+        { icon: "exclamation", text: "Il fait peur, ou il promet de l’argent." },
         { icon: "hand", text: "Il y a un bouton." },
         { icon: "lock", text: "On demande un mot de passe." },
       ],
       actions: [
         { icon: "close", text: "Ne touchez pas le bouton." },
-        { icon: "internet", text: "Allez sur le vrai site. Écrivez l'adresse vous-même." },
+        { icon: "internet", text: "Allez sur le vrai site. Écrivez l’adresse vous-même." },
         { icon: "people", text: "Demandez à un proche." },
       ],
     },
     "faux-depannage": {
       story: [
-        { icon: "internet", text: "L'écran devient rouge." },
+        { icon: "internet", text: "L’écran devient rouge." },
         { icon: "speaker", text: "Une alarme sonne." },
-        { icon: "check", text: "L'ordinateur n'est pas cassé." },
+        { icon: "check", text: "L’ordinateur n’est pas cassé." },
       ],
       signs: [
         { icon: "exclamation", text: "Le message fait peur." },
         { icon: "phone", text: "Il y a un numéro à appeler." },
       ],
       actions: [
-        { icon: "close", text: "N'appelez pas le numéro." },
-        { icon: "power", text: "Éteignez l'ordinateur." },
+        { icon: "close", text: "N’appelez pas le numéro." },
+        { icon: "power", text: "Éteignez l’ordinateur." },
         { icon: "people", text: "Demandez à un proche." },
       ],
     },
     "arnaque-sentimentale": {
       story: [
         { icon: "sms", text: "Vous parlez avec une personne sur internet." },
-        { icon: "people", text: "Elle dit : « Je vous aime. »" },
-        { icon: "question", text: "Vous ne l'avez jamais vue." },
+        { icon: "people", text: "Elle dit : « Je vous aime. »" },
+        { icon: "question", text: "Vous ne l’avez jamais vue." },
       ],
       signs: [
         { icon: "close", text: "Elle ne veut pas se montrer." },
-        { icon: "card", text: "Elle demande de l'argent." },
-        { icon: "lock", text: "Elle dit : « N'en parlez pas. »" },
+        { icon: "card", text: "Elle demande de l’argent." },
+        { icon: "lock", text: "Elle dit : « N’en parlez pas. »" },
       ],
       actions: [
-        { icon: "close", text: "N'envoyez jamais d'argent." },
+        { icon: "close", text: "N’envoyez jamais d’argent." },
         { icon: "people", text: "Parlez-en à un proche." },
-        { icon: "check", text: "Ce n'est pas votre faute." },
+        { icon: "check", text: "Ce n’est pas votre faute." },
       ],
     },
   },
@@ -168,7 +168,7 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
     "faux-proche": {
       story: [
         { icon: "phone", text: "Someone calls or writes." },
-        { icon: "people", text: "They say: “Mum, it's me.”" },
+        { icon: "people", text: "They say: “Mum, it’s me.”" },
         { icon: "close", text: "It is not your child. It is a thief." },
       ],
       signs: [

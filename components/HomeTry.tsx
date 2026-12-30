@@ -8,11 +8,11 @@ import styles from "./Quiz.module.css";
 
 const texts = {
   fr: {
-    question: "Ce SMS vient d'arriver. Qu'en pensez-vous ?",
-    scam: "C'est une arnaque",
-    normal: "C'est normal",
-    right: "Exact, c'est une arnaque.",
-    wrong: "C'était une arnaque. Tout le monde peut se faire avoir.",
+    question: "Ce SMS vient d’arriver. Qu’en pensez-vous ?",
+    scam: "C’est une arnaque",
+    normal: "C’est normal",
+    right: "Exact, c’est une arnaque.",
+    wrong: "C’était une arnaque. Tout le monde peut se faire avoir.",
   },
   en: {
     question: "This text has just arrived. What do you think?",

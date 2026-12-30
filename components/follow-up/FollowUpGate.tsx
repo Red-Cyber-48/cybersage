@@ -13,8 +13,8 @@ const texts = {
   fr: {
     title: "Mon espace de suivi",
     signedOut: "Connectez-vous pour voir les progrès des personnes que vous accompagnez.",
-    how: "Comment ça marche ?",
-    student: "Cet espace est pour les proches et les établissements. Vos progrès à vous sont dans « Mon parcours ».",
+    how: "Comment ça marche ?",
+    student: "Cet espace est pour les proches et les établissements. Vos progrès à vous sont dans « Mon parcours ».",
     myProgress: "Ouvrir mon parcours",
     loading: "Chargement…",
     failed: "Pas de réponse. Vérifiez votre connexion, puis réessayez.",

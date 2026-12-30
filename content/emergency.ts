@@ -10,19 +10,19 @@ export const losses: { id: LossId; label: Translated<string> }[] = [
     id: "card",
     label: { fr: "Mon numéro de carte, ou un code reçu par SMS", en: "My card number, or a code received by text" },
   },
-  { id: "transfer", label: { fr: "J'ai fait un virement", en: "I made a bank transfer" } },
+  { id: "transfer", label: { fr: "J’ai fait un virement", en: "I made a bank transfer" } },
   {
     id: "handed",
-    label: { fr: "J'ai remis ma carte ou de l'argent à quelqu'un", en: "I handed my card or money to someone" },
+    label: { fr: "J’ai remis ma carte ou de l’argent à quelqu’un", en: "I handed my card or money to someone" },
   },
   { id: "password", label: { fr: "Un mot de passe", en: "A password" } },
   {
     id: "remote",
-    label: { fr: "Quelqu'un a pris la main sur mon ordinateur", en: "Someone took control of my computer" },
+    label: { fr: "Quelqu’un a pris la main sur mon ordinateur", en: "Someone took control of my computer" },
   },
   {
     id: "identity",
-    label: { fr: "Une copie de ma carte d'identité", en: "A copy of my identity card" },
+    label: { fr: "Une copie de ma carte d’identité", en: "A copy of my identity card" },
   },
 ];
 
@@ -50,10 +50,10 @@ export const emergencySteps: EmergencyStep[] = [
   {
     id: "unplug",
     for: ["remote"],
-    title: { fr: "Éteignez l'ordinateur", en: "Turn off the computer" },
+    title: { fr: "Éteignez l’ordinateur", en: "Turn off the computer" },
     text: {
       fr: [
-        "Appuyez longtemps sur le bouton de démarrage. L'escroc ne peut plus rien voir.",
+        "Appuyez longtemps sur le bouton de démarrage. L’escroc ne peut plus rien voir.",
         "Avant de vous en resservir, faites-le regarder par un proche ou un réparateur que vous connaissez.",
       ],
       en: [
@@ -68,8 +68,8 @@ export const emergencySteps: EmergencyStep[] = [
     title: { fr: "Faites bloquer votre carte", en: "Have your card blocked" },
     text: {
       fr: [
-        "Appelez votre banque, avec le numéro au dos de votre carte ou sur un relevé. Dites : « Je veux bloquer ma carte et contester une opération. »",
-        "Vous ne trouvez pas le numéro ? Appelez celui-ci :",
+        "Appelez votre banque, avec le numéro au dos de votre carte ou sur un relevé. Dites : « Je veux bloquer ma carte et contester une opération. »",
+        "Vous ne trouvez pas le numéro ? Appelez celui-ci :",
       ],
       en: [
         "Call your bank, with the number on the back of your card or on a statement. Say: “I want to block my card and dispute a payment.”",
@@ -83,7 +83,7 @@ export const emergencySteps: EmergencyStep[] = [
     for: ["transfer"],
     title: { fr: "Demandez à annuler le virement", en: "Ask to cancel the transfer" },
     text: {
-      fr: ["Appelez votre banque maintenant. Dites : « J'ai été victime d'une arnaque. Pouvez-vous rappeler ce virement ? » Plus vous appelez tôt, plus il y a de chances."],
+      fr: ["Appelez votre banque maintenant. Dites : « J’ai été victime d’une arnaque. Pouvez-vous rappeler ce virement ? » Plus vous appelez tôt, plus il y a de chances."],
       en: ["Call your bank now. Say: “I have been scammed. Can you recall this transfer?” The sooner you call, the better the chances."],
     },
   },
@@ -92,7 +92,7 @@ export const emergencySteps: EmergencyStep[] = [
     for: ["password", "remote"],
     title: { fr: "Changez vos mots de passe", en: "Change your passwords" },
     text: {
-      fr: ["Commencez par votre boîte e-mail, puis votre banque, puis le compte concerné. Utilisez un autre appareil si quelqu'un a pris la main sur votre ordinateur."],
+      fr: ["Commencez par votre boîte e-mail, puis votre banque, puis le compte concerné. Utilisez un autre appareil si quelqu’un a pris la main sur votre ordinateur."],
       en: ["Start with your e-mail account, then your bank, then the account concerned. Use another device if someone took control of your computer."],
     },
   },
@@ -101,14 +101,14 @@ export const emergencySteps: EmergencyStep[] = [
     for: [],
     title: { fr: "Gardez les preuves", en: "Keep the evidence" },
     text: {
-      fr: ["N'effacez rien : messages, numéros, relevés de compte. Prenez l'écran en photo si c'est plus simple."],
+      fr: ["N’effacez rien : messages, numéros, relevés de compte. Prenez l’écran en photo si c’est plus simple."],
       en: ["Delete nothing: messages, numbers, bank statements. Take a photo of the screen if that is easier."],
     },
   },
   {
     id: "help",
     for: [],
-    title: { fr: "Parlez à quelqu'un dont c'est le métier", en: "Talk to someone whose job it is" },
+    title: { fr: "Parlez à quelqu’un dont c’est le métier", en: "Talk to someone whose job it is" },
     text: {
       fr: ["On vous écoute, on ne vous juge pas, et on vous dit quoi faire ensuite."],
       en: ["They listen, they do not judge you, and they tell you what to do next."],
@@ -120,7 +120,7 @@ export const emergencySteps: EmergencyStep[] = [
     for: ["card"],
     title: { fr: "Signalez la fraude à la carte", en: "Report the card fraud" },
     text: {
-      fr: ["Si vous avez toujours votre carte et que vous l'avez fait bloquer, vous pouvez signaler la fraude en ligne."],
+      fr: ["Si vous avez toujours votre carte et que vous l’avez fait bloquer, vous pouvez signaler la fraude en ligne."],
       en: ["If you still have your card and have had it blocked, you can report the fraud online in France."],
     },
     links: ["perceval"],

@@ -24,13 +24,13 @@ export default function GlobalNotFound() {
       </head>
       <body>
         <main className="container page-main">
-          <h1>Cette page n&apos;existe pas</h1>
+          <h1>Cette page n’existe pas</h1>
           <p className="lead prose">
-            L&apos;adresse est peut-être incomplète. Vous n&apos;avez rien fait de mal.
+            L’adresse est peut-être incomplète. Vous n’avez rien fait de mal.
           </p>
           <p>
             <Link href="/fr" className="button">
-              Revenir à l&apos;accueil
+              Revenir à l’accueil
             </Link>
           </p>
           <div lang="en">

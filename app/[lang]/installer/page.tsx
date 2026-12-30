@@ -6,17 +6,17 @@ import styles from "./page.module.css";
 const texts = {
   fr: {
     title: "Mettre le site sur mon écran",
-    description: "Comment ajouter Cyber-Sage à l'écran d'accueil d'un iPhone, d'un téléphone Android ou d'un ordinateur.",
-    lead: "Le site devient un petit dessin sur votre écran, comme une application. Il s'ouvre d'un geste, même sans internet.",
-    button: "L'ajouter maintenant",
+    description: "Comment ajouter Cyber-Sage à l’écran d’accueil d’un iPhone, d’un téléphone Android ou d’un ordinateur.",
+    lead: "Le site devient un petit dessin sur votre écran, comme une application. Il s’ouvre d’un geste, même sans internet.",
+    button: "L’ajouter maintenant",
     guides: [
       {
         title: "Sur un iPhone ou un iPad",
         steps: [
           "Ouvrez ce site avec Safari.",
-          "Touchez le bouton Partager : un carré avec une flèche vers le haut.",
-          "Faites défiler, puis touchez « Sur l'écran d'accueil ».",
-          "Touchez « Ajouter ».",
+          "Touchez le bouton Partager : un carré avec une flèche vers le haut.",
+          "Faites défiler, puis touchez « Sur l’écran d’accueil ».",
+          "Touchez « Ajouter ».",
         ],
       },
       {
@@ -24,7 +24,7 @@ const texts = {
         steps: [
           "Ouvrez ce site avec Chrome.",
           "Touchez les trois points, en haut à droite.",
-          "Touchez « Ajouter à l'écran d'accueil », ou « Installer l'application ».",
+          "Touchez « Ajouter à l’écran d’accueil », ou « Installer l’application ».",
           "Confirmez.",
         ],
       },
@@ -32,12 +32,12 @@ const texts = {
         title: "Sur un ordinateur",
         steps: [
           "Ouvrez ce site avec Chrome ou Edge.",
-          "Cliquez sur le petit écran avec une flèche, au bout de la barre d'adresse.",
-          "Cliquez sur « Installer ».",
+          "Cliquez sur le petit écran avec une flèche, au bout de la barre d’adresse.",
+          "Cliquez sur « Installer ».",
         ],
       },
     ],
-    help: "Cela ne marche pas ? Montrez cette page à un proche. Les mots peuvent changer un peu selon les appareils.",
+    help: "Cela ne marche pas ? Montrez cette page à un proche. Les mots peuvent changer un peu selon les appareils.",
   },
   en: {
     title: "Put the site on my screen",

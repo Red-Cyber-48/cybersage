@@ -6,7 +6,7 @@ export const phoneEvents: PhoneEvent[] = [
     time: "9:12",
     message: {
       kind: "sms",
-      sender: "06 39 98 41 27",
+      sender: "06 39 98 41 27",
       lines: ["Delivery failed: your parcel goes back tomorrow. Choose a new time (€0.95): new-parcel-slot…"],
     },
     choices: [
@@ -36,7 +36,7 @@ export const phoneEvents: PhoneEvent[] = [
   {
     id: "dentist",
     time: "11:25",
-    context: "You have an appointment at the dentist's on Thursday.",
+    context: "You have an appointment at the dentist’s on Thursday.",
     message: {
       kind: "sms",
       sender: "Dental surgery",
@@ -52,11 +52,11 @@ export const phoneEvents: PhoneEvent[] = [
     time: "14:05",
     message: {
       kind: "sms",
-      sender: "06 39 98 65 10",
-      lines: ["Dad, this is my temporary number, I dropped my phone in water.", "I have a bill to pay today, could you lend me €780? I'll send you the bank details."],
+      sender: "06 39 98 65 10",
+      lines: ["Dad, this is my temporary number, I dropped my phone in water.", "I have a bill to pay today, could you lend me €780? I’ll send you the bank details."],
     },
     choices: [
-      { text: "Ask “Is that you, Julien?”", isSafe: false, result: "The scammer will answer “Yes, it's Julien”. You have just given them the first name." },
+      { text: "Ask “Is that you, Julien?”", isSafe: false, result: "The scammer will answer “Yes, it’s Julien”. You have just given them the first name." },
       { text: "Call my child on their usual number", isSafe: true, result: "Exactly. If they pick up, everything is clear in ten seconds." },
       { text: "Make the transfer, they are in a hurry", isSafe: false, result: "A bank transfer is very hard to get back. The rush is there to stop you from calling." },
     ],
@@ -87,8 +87,8 @@ export const phoneEvents: PhoneEvent[] = [
       caller: "Monique (neighbour)",
       turns: [
         { speaker: "caller", text: "Good evening! I have a parcel for you, the driver left it with me." },
-        { speaker: "you", text: "That's kind of you, I'll come and get it." },
-        { speaker: "caller", text: "Whenever you like, I'm at home." },
+        { speaker: "you", text: "That’s kind of you, I’ll come and get it." },
+        { speaker: "caller", text: "Whenever you like, I’m at home." },
       ],
     },
     choices: [

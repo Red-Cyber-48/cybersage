@@ -8,19 +8,19 @@ export const reflexes: Translated<Reflex[]> = {
   fr: [
     {
       id: "stop",
-      title: "Je m'arrête",
-      text: "Je raccroche. Je ne clique pas. Rien n'est urgent au point de ne pas pouvoir attendre dix minutes.",
+      title: "Je m’arrête",
+      text: "Je raccroche. Je ne clique pas. Rien n’est urgent au point de ne pas pouvoir attendre dix minutes.",
       short: "Je raccroche. Je ne clique pas.",
     },
     {
       id: "check",
       title: "Je vérifie moi-même",
-      text: "J'appelle avec un numéro que je connais déjà, comme celui au dos de ma carte. Jamais avec celui du message.",
-      short: "J'appelle avec un numéro que je connais déjà.",
+      text: "J’appelle avec un numéro que je connais déjà, comme celui au dos de ma carte. Jamais avec celui du message.",
+      short: "J’appelle avec un numéro que je connais déjà.",
     },
     {
       id: "talk",
-      title: "J'en parle",
+      title: "J’en parle",
       text: "À un proche, à un voisin, ou à Info Escroqueries. À deux, on voit mieux le piège.",
       short: "À un proche ou à Info Escroqueries.",
     },
@@ -52,12 +52,12 @@ export const bankNeverAsks: Translated<string[]> = {
   fr: [
     "un code reçu par SMS ou le code de ma carte",
     "un mot de passe ou un identifiant",
-    "de valider une opération dans l'application",
-    "de faire un virement vers un « compte sécurisé »",
+    "de valider une opération dans l’application",
+    "de faire un virement vers un « compte sécurisé »",
     "de donner ma carte à un coursier",
   ],
   en: [
-    "a code received by text, or my card's PIN",
+    "a code received by text, or my card’s PIN",
     "a password or a login",
     "to approve something in the app",
     'to transfer money to a "safe account"',

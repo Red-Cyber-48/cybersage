@@ -12,17 +12,17 @@ import styles from "./DoubtAnswers.module.css";
 const texts = {
   fr: {
     waiting: "Votre question est envoyée.",
-    waitingText: "En attendant, ne répondez pas et ne donnez rien. La réponse s'affichera ici toute seule.",
-    notify: "Vous pouvez fermer cette page et être prévenu quand la réponse arrive.",
+    waitingText: "En attendant, ne répondez pas et ne donnez rien. La réponse s’affichera ici toute seule.",
+    notify: "Vous pouvez fermer cette page et recevoir une alerte quand la réponse arrive.",
     someone: "Votre proche",
-    ok: (name: string) => `${name} vous répond : c'est bon.`,
+    ok: (name: string) => `${name} vous répond : c’est bon.`,
     okText: "Aucun problème repéré. Si quelque chose vous gêne encore, appelez quand même.",
-    stop: (name: string) => `${name} vous répond : stop, appelle-moi.`,
+    stop: (name: string) => `${name} vous répond : stop, appelle-moi.`,
     stopText: "Ne répondez pas au message et ne payez rien.",
-    yourQuestion: "Votre question :",
+    yourQuestion: "Votre question :",
     photoOnly: "une photo",
     past: "Mes questions précédentes",
-    answers: { ok: "C'est bon", stop: "Stop", none: "Sans réponse" },
+    answers: { ok: "C’est bon", stop: "Stop", none: "Sans réponse" },
   },
   en: {
     waiting: "Your question has been sent.",

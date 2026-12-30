@@ -7,8 +7,8 @@ import { formatDate, type Lang } from "@/lib/i18n";
 import styles from "./DailyMessageCard.module.css";
 
 const texts = {
-  fr: { title: "L'arnaque du jour", advice: "À retenir :", source: "Source :", date: "page du" },
-  en: { title: "Today's scam", advice: "Remember:", source: "Source:", date: "page dated" },
+  fr: { title: "L’arnaque du jour", advice: "À retenir :", source: "Source :", date: "page du" },
+  en: { title: "Today’s scam", advice: "Remember:", source: "Source:", date: "page dated" },
 };
 
 const DAY = 24 * 60 * 60 * 1000;
