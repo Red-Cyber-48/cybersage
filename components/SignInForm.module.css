@@ -1,0 +1,20 @@
+/* Warning shown before a student number is accepted. */
+.beware {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 40rem;
+  margin: 1.5rem 0;
+  padding: 1.2rem;
+  border: 3px solid var(--yellow);
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+}
+
+.beware svg {
+  flex: none;
+  width: 2.6rem;
+}
+
+.beware p {
+  margin: 0;
+}

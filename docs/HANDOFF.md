@@ -2,11 +2,65 @@
 
 ## État
 
-Le site est complet et testé en local. Il reste la mise en ligne et la relecture des numéros (voir `PROGRESS.md`).
+Le site est complet et testé en local, avec et sans comptes. Il reste la mise en ligne (voir `PROGRESS.md`).
 
-## Commandes
+## Mettre en ligne sans les comptes
 
-`npm run dev`, `npm run build`, `npm start`, `npm test`, `npm run lint`, `npm run typecheck`.
+1. Dans Vercel : *Add New > Project*, puis choisir ce dépôt. Aucun réglage n'est nécessaire.
+2. Le site marche. Les pages de compte disent simplement que les comptes ne sont pas encore ouverts.
+
+## Ouvrir les comptes
+
+À faire une seule fois. Les clés se copient directement d'un site à l'autre : ne les écrivez jamais dans le dépôt ni dans une conversation.
+
+1. **Supabase.** Créer un projet dans une région de l'Union européenne.
+2. **Base de données.** *SQL Editor* : coller le contenu de `supabase/migrations/20261230120000_accounts_and_progress.sql`, puis *Run*.
+3. **Connexion.** Dans *Authentication* :
+   - activer les connexions anonymes (*Anonymous sign-ins*). Elles servent aux numéros d'élève ;
+   - garder l'e-mail activé, avec la confirmation de l'adresse, et exiger dix caractères pour le mot de passe ;
+   - *URL Configuration* : mettre l'adresse du site dans *Site URL*, et `https://ADRESSE/**` dans *Redirect URLs* ;
+   - pour plus de quelques inscriptions par heure, brancher un service d'envoi d'e-mails (*SMTP*). Celui de Supabase est très limité.
+4. **Clés de notification.** `npx web-push generate-vapid-keys`
+5. **Vercel.** *Settings > Environment Variables* : ajouter les six variables de `.env.example`, puis relancer un déploiement. Seules celles qui commencent par `NEXT_PUBLIC_` sont visibles dans le navigateur.
+6. **GitHub.** *Settings > Secrets and variables > Actions* : ajouter `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY`.
+7. **Confidentialité.** Ajouter une adresse de contact dans `app/[lang]/confidentialite/page.tsx`. Elle est nécessaire dès que de vraies personnes ouvrent un compte.
+8. **Essai.** Créer un établissement, ajouter un élève, ouvrir le site sur un téléphone avec son numéro, envoyer un doute, y répondre.
+
+## Les tâches automatiques
+
+| Quand | Où | Quoi |
+|---|---|---|
+| Chaque jour à 9 h (UTC) | Vercel, `vercel.json` | Rappels, alertes, et effacement des captures d'écran de plus de 30 jours |
+| Tous les 6 jours | GitHub, `keep-database-awake.yml` | Écrit une ligne dans la base et l'efface aussitôt, pour que le projet Supabase gratuit reste actif |
+
+GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans activité. Il envoie un e-mail avant, et un bouton les relance dans l'onglet *Actions*. La tâche quotidienne de Vercel garde de toute façon la base active.
+
+## Décisions
+
+- **Français d'abord, anglais ensuite.** Les adresses sont les mêmes dans les deux langues (`/fr/doute`, `/en/doute`) : le bouton de langue garde donc la page ouverte.
+- **Une seule fonction « J'ai un doute ».** Vérification, photo et avis d'un proche sont dans le même parcours.
+- **« Stop » gagne toujours.** Si deux proches répondent, un « Stop » remplace un « C'est bon », jamais l'inverse.
+- **Le lien avec l'établissement.** Un élève inscrit par un établissement ne peut pas retirer ce lien, sinon le suivi n'aurait plus de sens. Il en est averti avant d'accepter, puis sur « Mes proches ». Tous les autres liens se retirent à tout moment. La règle est dans la base (`private.is_required_follow_up`), pas seulement dans l'interface.
+- **La banque et les services restent sur l'appareil.** Ils servent à personnaliser les exemples. Ils ne sont jamais envoyés.
+- **Pas de rappel après deux mois de silence.** Et jamais plus d'un par semaine.
+- **Le label** demande trois élèves au moins, et trois élèves sur quatre avec les sept leçons validées. L'affiche précise que ce n'est pas une certification officielle.
+- **Les histoires** sont inventées, et la page le dit.
+- **Les couleurs ont un sens.** Un bleu pour agir, un rouge pour le danger, un vert pour le bon réflexe, un jaune pour ce qui est suspect. Les blocs ont la forme d'une bulle de message, comme le logo.
+
+## Limites connues
+
+- **Un établissement n'est pas vérifié.** N'importe qui peut créer ce type de compte, sous n'importe quel nom. L'écran d'acceptation demande donc à l'élève de vérifier qui lui a donné le numéro. Avant une grande diffusion, il faudrait valider chaque établissement à la main.
+- **Un proche peut se tromper.** Si l'outil voyait un risque très élevé, un « C'est bon » s'affiche avec un avertissement.
+- **Les comptes inactifs restent.** Aucune durée maximale n'est encore fixée. Il faudra en choisir une et l'écrire sur la page « Vos données ».
+- **Pas de sauvegarde automatique** avec l'offre gratuite de Supabase.
+
+## Transformer un doute en exercice
+
+Un élève peut accepter que son cas serve d'exercice (`can_reuse`). Rien n'est publié automatiquement.
+
+1. Dans Supabase, lire les cas acceptés : `select channel, level, note from doubts where can_reuse order by created_at desc;`
+2. Réécrire le cas à la main : aucun nom, aucune vraie adresse, un numéro en `06 39 98`.
+3. L'ajouter dans `content/fr/quiz.ts` et `content/en/quiz.ts`, puis lancer `npm test`.
 
 ## Vérification des faits (30 décembre 2026)
 
@@ -25,32 +79,35 @@ Pages officielles ouvertes et relues :
 
 Confirmés seulement par un moteur de recherche, car ces sites refusent les lectures automatiques. **À ouvrir à la main avant la mise en ligne :**
 
-- le prix de 0,35 € la minute (banque-france.fr) ;
-- les 516 millions d'euros et les 34 % (banque-france.fr) ;
+- le prix de 0,35 € la minute et les chiffres de la fraude (banque-france.fr) ;
 - le coursier et la voix imitée (economie.gouv.fr).
 
-Non retrouvé en ligne : les plages 06 39 98 et 01 99 00 réservées à la fiction. Elles viennent du brief.
+Non retrouvé en ligne : les plages 06 39 98 et 01 99 00 réservées à la fiction.
 
-Le lien Service-Public F35460 du brief ne mène plus à la bonne page. Il a été remplacé par F31241.
-
-Points appris pendant la vérification :
-
-- L'ANTAI écrit sur antai.gouv.fr qu'elle n'envoie jamais de SMS. Le conseil principal reste « tapez vous-même amendes.gouv.fr ».
-- Depuis le 14 octobre 2026, Perceval se trouve sur « Ma Sécurité ». Le lien va vers la page Service-Public, qui oriente vers le bon endroit. Il faut avoir toujours sa carte et l'avoir déjà fait bloquer.
-
-## Décisions
-
-- **Tout est statique.** Pas de `cacheComponents` : le site n'a aucune donnée dynamique, et `dynamicParams = false` renvoie une vraie 404.
-- **Écran d'accueil du quiz.** L'ordre est mélangé au clic sur « Commencer », donc sans erreur d'hydratation et sans clignotement.
-- **Bouton d'écoute caché sans voix française.** Une voix anglaise qui lit du français est incompréhensible. On préfère une voix installée sur l'appareil.
-- **Container queries en `rem`.** Elles suivent la taille de texte choisie, contrairement aux media queries. Le menu se replie donc aussi en très grand texte.
-- **Pas de police de secours ajustée.** Next.js n'a pas les mesures de cette police, d'où `adjustFontFallback: false`.
+`content/daily-messages.ts` contient sept arnaques réelles et datées. Il faut les renouveler de temps en temps.
 
 ## Pièges
 
 - Les textes contiennent des espaces insécables (avant `: ; ? !`, dans les numéros et les guillemets) et des apostrophes courbes. Une recherche avec une espace normale peut ne rien trouver.
-- Un indice s'écrit `[[1:texte]]`. Un test vérifie que chaque indice de la liste est bien marqué dans le message.
-- Un test refuse tout numéro d'exemple hors des plages réservées à la fiction, et toute adresse complète.
-- Chrome peut afficher un avertissement jaune « preloaded but not used ». Il vient du préchargement des pages par Next.js. Ce n'est pas une erreur.
+- Un indice s'écrit `[[1:texte]]`, et le nom de la banque `{bank|votre banque}`. Des tests vérifient les indices et la structure des deux langues.
+- Un test refuse tout numéro d'exemple hors des plages de fiction, toute adresse complète et tout tiret cadratin.
+- Dans une fonction PL/pgSQL, `found` est un nom réservé : ne pas l'utiliser pour une variable.
+- Sur iPhone et iPad, les notifications marchent seulement quand le site est sur l'écran d'accueil.
+- En développement (`npm run dev`), le mode hors ligne et les notifications sont coupés. Pour les essayer : `npm run build`, puis `npm start`.
 - La CSP bloque la barre d'outils de Vercel sur les déploiements de préversion. C'est sans effet sur le site public.
-- Pour changer l'image de partage, remplacer `app/opengraph-image.png` (1200 × 630).
+- Chrome peut afficher un avertissement « preloaded but not used ». Il vient du préchargement des pages par Next.js. Ce n'est pas une erreur.
+- Pour changer l'image de partage, remplacer `app/opengraph-image.png` (1200 × 630) et sa description.
+
+## Évolutions possibles
+
+Idées gardées pour plus tard :
+
+- un SMS d'essai surprise, avec l'accord de la personne et un organisme inventé ;
+- des mini-leçons préparées à partir des alertes officielles, relues par un humain avant publication ;
+- un mode pour apprendre avec ses petits-enfants ;
+- un carnet des numéros de confiance ;
+- une aide pendant un appel en cours ;
+- des attestations reconnues par un partenaire ;
+- de courtes vidéos ;
+- une application à télécharger ;
+- une voix plus naturelle que celle du navigateur.

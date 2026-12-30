@@ -13,6 +13,8 @@ import {
 import type { Lang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 import { AccountsDisabled } from "./AccountNotice";
+import { AlertMark } from "./marks";
+import styles from "./SignInForm.module.css";
 
 const texts = {
   fr: {
@@ -24,6 +26,7 @@ const texts = {
     hello: (name: string) => `Bonjour ${name}`,
     followed: (names: string) => `${names} verra vos progrès et vos notes, pour vous aider.`,
     required: "C’est cet établissement qui gère votre inscription : lui seul peut arrêter ce suivi.",
+    beware: "Acceptez seulement si vous connaissez vraiment ces personnes et qu’elles vous ont donné ce numéro. Quelqu’un vous l’a dicté au téléphone sans que vous le connaissiez ? Raccrochez.",
     itsMe: "C’est bien moi",
     notMe: "Ce n’est pas moi",
     emailTitle: "J’ai un compte avec un e-mail",
@@ -52,6 +55,7 @@ const texts = {
     hello: (name: string) => `Hello ${name}`,
     followed: (names: string) => `${names} will see your progress and your grades, to help you.`,
     required: "This organisation manages your registration: only they can end this follow-up.",
+    beware: "Accept only if you really know these people and they gave you this number. Did a stranger read it to you over the phone? Hang up.",
     itsMe: "Yes, it is me",
     notMe: "It is not me",
     emailTitle: "I have an account with an e-mail address",
@@ -153,6 +157,11 @@ export function SignInForm({ lang }: { lang: Lang }) {
           </p>
         )}
         {preview.isRequired && <p className="prose">{text.required}</p>}
+        {/* Anyone can open an organisation account under any name: the person must check. */}
+        <div className={styles.beware}>
+          <AlertMark />
+          <p>{text.beware}</p>
+        </div>
         <p role="alert" className={error ? "form-message" : undefined}>
           {error && text.errors[error.id]}
         </p>

@@ -23,8 +23,6 @@ export type Account =
       status: "student";
       studentId: string;
       name: string;
-      /** A student who uses a number has no e-mail account of their own. */
-      hasEmail: boolean;
       followers: Follower[];
     };
 
@@ -76,7 +74,6 @@ async function readAccount(user: User): Promise<Account> {
     status: "student",
     studentId: login.student_id,
     name: student.display_name,
-    hasEmail: !user.is_anonymous,
     followers,
   };
 }

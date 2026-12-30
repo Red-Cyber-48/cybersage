@@ -25,7 +25,8 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
           "votre prénom ou votre surnom, et votre e-mail si vous en avez donné un ;",
           "vos résultats, la leçon en cours et votre temps de cours par jour ;",
           "les questions que vous envoyez, avec la capture d’écran si vous en joignez une ;",
-          "le numéro de téléphone de la personne qui vous suit, si elle l’a écrit.",
+          "le numéro de téléphone de la personne qui vous suit, si elle l’a écrit ;",
+          "une adresse technique de votre appareil, si vous acceptez les notifications.",
         ],
       },
       {
@@ -46,6 +47,7 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "Combien de temps ?",
         paragraphs: [
           "Les captures d’écran sont effacées au bout de 30 jours. Le reste est gardé jusqu’à ce que le compte soit supprimé.",
+          "Le site est hébergé par Vercel, et la base de données par Supabase.",
         ],
       },
       {
@@ -82,7 +84,8 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
           "your first name or nickname, and your e-mail address if you gave one;",
           "your results, the current lesson and your study time per day;",
           "the questions you send, with the screenshot if you attach one;",
-          "the phone number of the person who follows you, if they wrote it down.",
+          "the phone number of the person who follows you, if they wrote it down;",
+          "a technical address of your device, if you accept notifications.",
         ],
       },
       {
@@ -103,6 +106,7 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "For how long?",
         paragraphs: [
           "Screenshots are erased after 30 days. The rest is kept until the account is deleted.",
+          "The site is hosted by Vercel, and the database by Supabase.",
         ],
       },
       {

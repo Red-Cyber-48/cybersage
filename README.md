@@ -1,48 +1,51 @@
 # Cyber-Sage
 
-Un site pour aider les personnes âgées à reconnaître et à éviter les arnaques du quotidien.
+Apprendre à reconnaître et à éviter les arnaques du quotidien, cinq minutes à la fois. En français et en anglais.
 
 **Adresse du site :** à ajouter après la mise en ligne sur Vercel.
 
-![Accueil : un poteau avec quatre panneaux de direction](docs/screenshots/home.png)
+![Page d'accueil : un faux SMS à juger, et l'accès aux leçons](docs/screenshots/home.png)
 
 ## La problématique
 
-Comment aider les personnes âgées à reconnaître et à éviter les arnaques du quotidien : phishing (un faux message qui imite un organisme connu), faux conseiller bancaire, appels « Allô », faux SMS ?
+Comment aider chacun à reconnaître et à éviter les arnaques du quotidien : phishing (un faux message qui imite un organisme connu), faux conseiller bancaire, appels « Allô », faux SMS ?
 
-L'objectif : en dix minutes, la personne sait repérer les signes d'une arnaque, sait quoi faire en cas de doute, et sait qui appeler si elle s'est fait avoir.
+Le site s'adresse à tous les adultes, à l'aise ou non avec le numérique. Il répond à trois moments :
 
-## L'idée : le code de la route des arnaques
+- **avant** : j'apprends, avec des leçons courtes et des exercices ;
+- **pendant** : j'ai un doute, je vérifie et je demande l'avis d'un proche ;
+- **après** : je me suis fait avoir, je sais quoi faire et qui appeler.
 
-Les personnes âgées connaissent déjà un langage visuel d'alerte, les panneaux routiers. Le site le réutilise partout :
+## Ce que fait le site
 
-- triangle à bord rouge : un signe d'arnaque ;
-- octogone STOP : ce qu'il ne faut jamais faire ;
-- rond bleu : ce qu'il faut faire.
-
-## Les pages
-
-| Page | Rôle |
-|---|---|
-| `/` | Le poteau avec les quatre panneaux, les trois réflexes |
-| `/arnaques` et `/arnaques/[slug]` | Sept fiches, rangées par moyen de contact |
-| `/entrainement` | Un quiz de dix situations, avec les indices expliqués |
-| `/doute` | « Que vous demande-t-on ? » : un conseil immédiat |
-| `/urgence` | Les gestes à faire après une arnaque, dans l'ordre |
-| `/fiche` | Une feuille A4 à imprimer |
-| `/a-propos` | La démarche, la confidentialité et les sources |
-
-| Fiche sur mobile | Entraînement | Urgence |
+| Pour apprendre | Pour agir | Pour accompagner |
 |---|---|---|
-| ![Fiche sur mobile](docs/screenshots/scam-mobile.png) | ![Réponse expliquée](docs/screenshots/quiz-mobile.png) | ![Page urgence](docs/screenshots/emergency-mobile.png) |
+| 7 leçons de cinq minutes, avec reprise automatique | « J'ai un doute » : vérification guidée | Espace famille et espace établissement |
+| Version « lecture facile » de chaque leçon | Avis d'un proche, avec photo de l'écran | Carnet de notes et suivi par compétence |
+| Révisions espacées | Réponse « C'est bon » ou « Stop, appelle-moi » | Plusieurs groupes, graphique des difficultés |
+| Quiz, jeu à deux, téléphone d'essai | Trousse de secours après une arnaque | Alertes si quelqu'un bloque ou ne vient plus |
+| Badges et diplômes à imprimer | Numéros utiles et fiches à imprimer | Rapport du mois en PDF, label à afficher |
+
+Et partout : trois tailles de texte, thèmes clair, sombre et contraste fort, lecture à voix haute, mode hors ligne, installation sur l'écran d'accueil.
+
+Tout ce qui sert à apprendre marche **sans compte**. Dans ce cas, rien ne quitte l'appareil.
+
+| Leçon | Téléphone d'essai | J'ai un doute |
+|---|---|---|
+| ![Étape d'une leçon](docs/screenshots/lesson-mobile.png) | ![Un faux SMS sur le téléphone d'essai](docs/screenshots/phone-mobile.png) | ![Le conseil après la vérification](docs/screenshots/doubt-mobile.png) |
+
+![Espace d'un établissement : carnet de notes et thèmes à retravailler](docs/screenshots/follow-up.png)
+
+Les prénoms et l'établissement de ces captures sont inventés.
 
 ## La stack
 
-- **Next.js 16** (App Router) et **React 19**
-- **TypeScript**
+- **Next.js 16** (App Router), **React 19** et **TypeScript**
 - **CSS Modules**, avec les couleurs et les tailles en variables dans `app/globals.css`
-- Police **Atkinson Hyperlegible Next**, chargée par `next/font`
-- Aucune bibliothèque de composants, aucune base de données, aucun cookie, aucune statistique de visite
+- **Supabase** (PostgreSQL et connexion) pour les comptes, facultatif
+- **Web Push** pour les notifications
+- Police **Atkinson Hyperlegible Next**
+- Aucune bibliothèque de composants, aucune publicité, aucune statistique de visite
 
 ## Lancer le projet
 
@@ -53,45 +56,55 @@ npm install
 npm run dev        # développement, sur http://localhost:3000
 npm run build      # version de production
 npm start          # lance la version de production
-npm test           # tests de la logique et du contenu
+npm test           # tests de la logique, du contenu et de la base de données
 npm run lint       # vérification du code
+npm run typecheck  # vérification des types
 ```
+
+Sans réglage, le site marche entièrement, mais sans compte. Pour ouvrir les comptes, suivez [docs/HANDOFF.md](docs/HANDOFF.md) et remplissez une copie de `.env.example`.
 
 ## La structure
 
 ```
-app/          une page par dossier, le style global, les icônes
-components/   les morceaux d'interface réutilisés (panneaux, quiz, faux messages...)
-content/      tous les textes : arnaques, quiz, numéros, sources
-lib/          la logique : résultat du doute, mélange du quiz, lecture à voix haute
+app/[lang]/   une page par dossier, sous /fr et /en
+app/api/      les deux adresses du serveur : notifications et tâche quotidienne
+components/   les morceaux d'interface (follow-up/ : l'espace de suivi)
+content/      tous les textes d'apprentissage : leçons, quiz, numéros, sources
+lib/          la logique : progrès, révisions, doute, comptes (server/ : côté serveur)
+public/sw.js  le mode hors ligne et l'affichage des notifications
+supabase/     la base de données et ses règles d'accès
 tests/        les tests automatiques
-docs/         le suivi du projet et les captures d'écran
+docs/         la reprise du projet, l'avancement et les captures
 ```
 
 ## Comment ça marche
 
-**Des pages statiques.** Toutes les pages sont fabriquées au moment du `build`. Le serveur envoie donc du HTML déjà prêt : c'est rapide, et il n'y a rien à pirater derrière. Pour les sept fiches, un seul fichier (`app/arnaques/[slug]/page.tsx`) suffit : `generateStaticParams` donne la liste des adresses à créer.
+**Des pages statiques.** Toutes les pages sont fabriquées au moment du `build`, une fois par langue. Le navigateur reçoit du HTML déjà prêt : c'est rapide, et cela marche hors ligne.
 
-**Le contenu séparé du code.** Pour ajouter une arnaque, on ajoute un objet dans `content/scams.ts`. TypeScript signale tout de suite un champ oublié.
+**Le contenu séparé du code.** Pour ajouter une situation au quiz, on ajoute un objet dans `content/fr/quiz.ts` et sa traduction dans `content/en/quiz.ts`. Un test vérifie que les deux langues restent identiques dans leur structure.
 
-**Du JavaScript seulement où il en faut.** Par défaut, les composants sont rendus sur le serveur. Seuls les éléments interactifs (menu, quiz, outil de doute, taille du texte, lecture, impression) portent la mention `"use client"`.
+**Les progrès d'abord sur l'appareil.** Chaque résultat est écrit dans `localStorage`. Avec un compte, il est aussi mis dans une file d'attente, puis envoyé dès que le réseau revient. On ne perd donc rien dans un endroit sans connexion.
 
-**Le quiz.** L'ordre est tiré au sort après le clic sur « Commencer ». Si on mélangeait pendant le premier affichage, le serveur et le navigateur n'auraient pas le même ordre, et React signalerait une erreur d'hydratation.
+**Les révisions espacées.** Une leçon réussie revient après quelques jours, puis de plus en plus tard. Une erreur la fait revenir plus tôt (`getReviewDate` dans `lib/progress.ts`).
 
-**Les indices.** Dans les textes, `[[1:sous 24 h]]` désigne l'indice numéro 1. La fonction `parseMarkedText` découpe le texte, et le composant `MessageMock` surligne l'indice après la réponse.
+**L'outil de doute.** Quelques questions, puis trois niveaux de réponse (`lib/doubt.ts`). Il ne dit jamais « sans danger » : même sans signe d'arnaque, il conseille de vérifier.
 
-**La taille du texte.** Toutes les dimensions sont en `rem`. Changer la taille de base sur `<html>` agrandit donc toute la page. Le choix est gardé dans `localStorage`. Si le stockage est bloqué, le bouton marche quand même jusqu'à la fermeture de la page.
+**Les droits dans la base de données.** Le navigateur parle directement à Supabase. Ce qui protège les données, ce sont les règles écrites dans `supabase/migrations` : pour chaque table, qui peut lire ou écrire quelle ligne. `tests/database.test.ts` les vérifie en se faisant passer pour chaque type de personne.
 
-**La lecture à voix haute.** Le site utilise la synthèse vocale du navigateur. S'il n'y a pas de voix française, le bouton n'apparaît pas.
+**Pas de mot de passe pour l'élève.** Un établissement inscrit quelqu'un avec un prénom et reçoit un numéro à dix chiffres, à imprimer sur une carte. La base ne garde que l'empreinte de ce numéro. Dix erreurs bloquent les essais pendant une heure.
+
+**Les notifications.** Le navigateur envoie seulement l'identifiant de la question. Le serveur la relit lui-même dans la base, puis décide qui prévenir. Une fois par jour, une tâche envoie les rappels et efface ce qui ne doit pas être gardé.
 
 **La sécurité.** `next.config.ts` ajoute des en-têtes qui interdisent, par exemple, de charger un script venu d'ailleurs ou d'afficher le site dans une autre page.
 
 ## Accessibilité
 
-Texte à 20 px minimum, contrastes élevés, boutons d'au moins 56 px, navigation complète au clavier, aucune information donnée par la couleur seule. Toutes les pages ont été contrôlées avec axe, à trois largeurs d'écran et dans les trois tailles de texte.
+Texte à 20 px minimum, contraste d'au moins 7 pour 1, boutons d'au moins 56 px, navigation complète au clavier, aucune information donnée par la couleur seule, aucune limite de temps. Toutes les pages ont été contrôlées avec axe dans les deux langues et les trois thèmes, et sans débordement de 320 à 1280 px dans les trois tailles de texte.
+
+« Lecture facile » s'inspire des règles du français facile à lire et à comprendre (FALC). Les textes n'ont pas été relus par des personnes concernées : ils n'ont donc pas ce label.
 
 ## Sources
 
-Les faits et les numéros viennent de sites officiels (Banque de France, Service-Public, ministère de l'Économie, Cybermalveillance.gouv.fr, Arcep...). La liste complète est dans `content/sources.ts` et sur la page « À propos ». Les exemples de messages sont inventés.
+Les faits et les numéros viennent de sites officiels (Banque de France, Service-Public, ministère de l'Économie, Cybermalveillance.gouv.fr, Arcep...). La liste est dans `content/sources.ts` et sur la page « À propos ». Les messages, les histoires et les exemples sont inventés, et signalés comme tels.
 
 Projet étudiant, réalisé avec l'aide de l'IA. Ce site n'est pas un service officiel.

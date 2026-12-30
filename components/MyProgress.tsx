@@ -202,8 +202,8 @@ export function MyProgress({ lang, titles, skills }: MyProgressProps) {
                 question={text.signOutQuestion}
                 onConfirm={signOut}
               />
-              {/* A student with a number belongs to whoever registered them. */}
-              {account.hasEmail && (
+              {/* An organisation keeps the record of the students it registered (see /confidentialite). */}
+              {account.followers.every((follower) => !follower.isRequired) && (
                 <ConfirmButton
                   lang={lang}
                   label={text.delete}

@@ -401,9 +401,12 @@ a:hover {
   color: var(--link);
 }
 
-.choice:hover {
-  border-color: var(--link);
-  background: var(--sky);
+/* Only with a mouse: on a touch screen, the color would stay and look like a chosen answer. */
+@media (hover: hover) {
+  .choice:hover {
+    border-color: var(--link);
+    background: var(--sky);
+  }
 }
 
 .choice:has(input:checked) {
