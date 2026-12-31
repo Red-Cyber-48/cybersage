@@ -103,7 +103,7 @@ docs/         la reprise du projet, l'avancement et les captures
 
 **Les notifications.** Le navigateur envoie seulement l'identifiant de la question. Le serveur la relit lui-même dans la base, puis décide qui prévenir. Une fois par jour, une tâche envoie les rappels et efface ce qui ne doit pas être gardé.
 
-**La sécurité.** `next.config.ts` ajoute des en-têtes qui interdisent, par exemple, de charger un script venu d'ailleurs ou d'afficher le site dans une autre page.
+**La sécurité.** `next.config.ts` ajoute des en-têtes qui interdisent, par exemple, de charger un script venu d'ailleurs ou d'afficher le site dans une autre page. Un site ouvert depuis un de nos liens ne sait pas d'où vient le visiteur. La mise en ligne s'arrête si la clé secrète de la base est rangée par erreur parmi les réglages publics, et un compte ne peut pas remplir la base à lui seul.
 
 ## Accessibilité
 

@@ -3,11 +3,14 @@ import type { Translated } from "./i18n.ts";
 export const SITE_NAME = "Cyber-Sage";
 
 /**
- * An invented address: ".example" is reserved, so no message can reach a stranger.
- * Replace it, and the sentence next to it in app/[lang]/confidentialite/page.tsx,
- * before real people open accounts.
+ * The address people can write to. It comes from the settings of the host, never from the
+ * code: the history of a public repository keeps everything for ever.
+ * Without it, "Your data" shows an invented address and says so. ".example" is reserved,
+ * so no message can reach a stranger.
  */
-export const CONTACT_EMAIL = "contact@cyber-sage.example";
+const realContactEmail = process.env.CONTACT_EMAIL?.trim();
+export const HAS_CONTACT_EMAIL = Boolean(realContactEmail);
+export const CONTACT_EMAIL = realContactEmail || "contact@cyber-sage.example";
 
 export const siteTitle: Translated<string> = {
   fr: `${SITE_NAME} : apprendre à éviter les arnaques`,

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { toLang } from "@/lib/i18n";
 import { toMetadata } from "@/lib/metadata";
 import { toPath } from "@/lib/navigation";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, HAS_CONTACT_EMAIL } from "@/lib/site";
 
 type Section = { title: string; paragraphs?: string[]; list?: string[] };
 
@@ -78,7 +78,9 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "Nous écrire",
         paragraphs: [
           `Pour une question sur vos données : ${CONTACT_EMAIL}`,
-          "C’est une adresse d’exemple, car ce site est un projet d’école. Personne ne reçoit encore ces messages.",
+          HAS_CONTACT_EMAIL
+            ? "N’envoyez jamais de mot de passe, de code ni de numéro de carte, même à nous."
+            : "C’est une adresse d’exemple, car ce site est un projet d’école. Personne ne reçoit encore ces messages.",
         ],
       },
     ],
@@ -154,7 +156,9 @@ const texts: Record<"fr" | "en", { title: string; description: string; lead: str
         title: "Write to us",
         paragraphs: [
           `For a question about your data: ${CONTACT_EMAIL}`,
-          "This is an example address, because this site is a school project. Nobody receives these messages yet.",
+          HAS_CONTACT_EMAIL
+            ? "Never send a password, a code or a card number, even to us."
+            : "This is an example address, because this site is a school project. Nobody receives these messages yet.",
         ],
       },
     ],

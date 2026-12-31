@@ -464,6 +464,41 @@ describe("doubts", () => {
   });
 });
 
+describe("protection", () => {
+  test("every table has reading rules", async () => {
+    const open = await asOwner(
+      "select relname from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity",
+    );
+    assert.deepEqual(open, []);
+  });
+
+  test("one account cannot fill the database", async () => {
+    const family = await createAccount("family", "Camille");
+    const { user, studentId } = await createConnectedStudent(family, "Dominique");
+    await as(family, "insert into public.groups (name) select 'Groupe' from generate_series(1, 100)");
+    await assert.rejects(as(family, "insert into public.groups (name) values ('x')"), /Too many/);
+
+    const insert = `insert into public.results (id, student_id, activity, score, total)
+      select gen_random_uuid(), $1, 'quiz', 1, 3 from generate_series(1, $2::int)`;
+    await assert.rejects(as(user, insert, [studentId, 5001]), /Too many/);
+    await as(user, insert, [studentId, 300]);
+    // Another person is not slowed down by the first one.
+    const other = await createAccount("family", "Lou");
+    await as(other, "insert into public.groups (name) values ('x')");
+  });
+
+  test("a person keeps their ten latest devices", async () => {
+    const learner = await createAccount("learner", "Alix");
+    for (let i = 1; i <= 12; i++) {
+      await call(learner, `public.save_push_subscription('https://push.example/${i}', 'k', 'a', 'fr')`);
+    }
+    const rows = await as(learner, "select endpoint from public.push_subscriptions");
+    assert.equal(rows.length, 10);
+    assert.ok(rows.some((row) => row.endpoint === "https://push.example/12"));
+    assert.ok(!rows.some((row) => row.endpoint === "https://push.example/1"));
+  });
+});
+
 describe("housekeeping", () => {
   test("a shared tablet notifies its current user only", async () => {
     const first = await createAccount("learner", "Alix");

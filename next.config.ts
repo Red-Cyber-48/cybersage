@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
+import { isSecretKey } from "./lib/public-key.ts";
 
 const isDev = process.env.NODE_ENV === "development";
 
 // The browser talks to the database directly: its address must be allowed.
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+
+// Two boxes side by side in the settings of the host are easy to mix up: better no site at all.
+if (isSecretKey(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "")) {
+  throw new Error("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY contains the secret key. Change it now.");
+}
 
 // The site only loads its own files, so everything else is limited to 'self'.
 // 'unsafe-inline' is needed by the small scripts Next.js adds to static pages.
@@ -50,7 +56,8 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: contentSecurityPolicy },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Another website never learns that a visitor comes from here.
+          { key: "Referrer-Policy", value: "same-origin" },
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), payment=()",

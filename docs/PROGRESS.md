@@ -24,6 +24,7 @@
 - [x] 139 pages : aucune erreur axe dans les trois thèmes, aucun lien interne cassé, aucun débordement de 320 à 1280 px
 - [x] Parcours complet avec une vraie base Supabase locale : inscription, carte, leçon, doute avec photo, réponse, invitation, retrait d'un proche
 - [x] Relecture complète du code et des textes français : lecture facile, déconnexion (rien de personnel ne reste), liens d'e-mail trop anciens, copie de papiers dans la page d'urgence, vérification du nom avant un virement, mentions légales
+- [x] Sécurité : lecture protégée sur chaque table, clé secrète jamais envoyée au navigateur, aucun secret dans l'historique, liens sans provenance, limites par compte (testés automatiquement)
 - [x] Clavier, impression, hors ligne, stockage bloqué, appareil sans voix
 
 ## Reste à faire
@@ -35,7 +36,7 @@
 - [ ] Rendre le dépôt public (licence « tous droits réservés » dans `LICENSE`)
 - [ ] Importer le dépôt dans Vercel, puis ouvrir les comptes (voir `HANDOFF.md`)
 - [ ] Brancher un service d'envoi d'e-mails avant d'ouvrir les comptes : c'est obligatoire (voir `HANDOFF.md`)
-- [ ] Remplacer l'adresse de contact inventée avant d'ouvrir les comptes (voir `HANDOFF.md`)
+- [ ] Mettre l'adresse de contact dans `CONTACT_EMAIL`, sur Vercel, et vérifier que Git Fork Protection est activé (voir `HANDOFF.md`)
 - [ ] Déclarer le site à Google et à Bing, puis écrire à trois ou quatre lieux (voir `DIFFUSION.md`)
 - [ ] Ajouter l'adresse du site dans le README et dans « About »
 - [ ] Vérifier qu'un nouveau push redéploie le site

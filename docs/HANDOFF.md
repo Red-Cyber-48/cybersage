@@ -21,9 +21,9 @@ Le site est complet et testé en local, avec et sans comptes. Il reste la mise e
    - *URL Configuration* : mettre l'adresse du site dans *Site URL*, et `https://ADRESSE/**` dans *Redirect URLs* ;
    - **obligatoire : brancher un service d'envoi d'e-mails** (*SMTP*). Sans lui, Supabase écrit seulement aux membres de votre équipe Supabase, et deux e-mails par heure. Personne d'autre ne pourrait confirmer son compte ni changer son mot de passe. Les numéros d'élève, eux, marchent sans e-mail.
 4. **Clés de notification.** `npx web-push generate-vapid-keys`
-5. **Vercel.** *Settings > Environment Variables* : ajouter les six variables de `.env.example`, puis relancer un déploiement. Seules celles qui commencent par `NEXT_PUBLIC_` sont visibles dans le navigateur.
+5. **Vercel.** *Settings > Environment Variables* : ajouter les variables de `.env.example`, puis relancer un déploiement. Seules celles qui commencent par `NEXT_PUBLIC_` et l'adresse de contact sont visibles par les visiteurs. Dans *Settings > Security*, vérifier que **Git Fork Protection** est activé : sans lui, n'importe qui pourrait lancer un déploiement avec nos clés en proposant une modification du dépôt public.
 6. **GitHub.** *Settings > Secrets and variables > Actions* : ajouter `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY`.
-7. **Contact.** L'adresse affichée sur « Vos données » est inventée, et la page le dit. Avant que de vraies personnes ouvrent un compte, mettre une vraie adresse dans `lib/site.ts` (`CONTACT_EMAIL`) et retirer la phrase « C'est une adresse d'exemple » dans `app/[lang]/confidentialite/page.tsx`.
+7. **Contact.** Mettre l'adresse dans la variable `CONTACT_EMAIL` de Vercel, jamais dans le code : l'historique d'un dépôt public garde tout. Sans elle, « Vos données » montre une adresse inventée et le dit.
 8. **Essai.** Créer un établissement, le valider (voir plus bas), ajouter un élève, ouvrir le site sur un téléphone avec son numéro, envoyer un doute, y répondre.
 
 ## Valider un établissement

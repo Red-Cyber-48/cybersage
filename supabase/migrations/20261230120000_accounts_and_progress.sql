@@ -685,7 +685,12 @@ begin
   values (new_endpoint, auth.uid(), new_p256dh, new_auth, new_lang)
   on conflict (endpoint) do update
     set user_id = excluded.user_id, p256dh = excluded.p256dh, auth = excluded.auth,
-      lang = excluded.lang;
+      lang = excluded.lang, created_at = now();
+  -- Ten devices each: the oldest one leaves.
+  delete from public.push_subscriptions where endpoint in (
+    select endpoint from public.push_subscriptions
+    where user_id = auth.uid() order by created_at desc offset 10
+  );
 end;
 $$;
 
@@ -738,6 +743,31 @@ begin
     and not exists (select 1 from public.student_logins where student_id = s.id);
 end;
 $$;
+
+-- The browser writes in these tables directly. Without a limit, one account could fill
+-- the database and stop the site for everyone. No real use comes near these numbers.
+create function private.limit_rows() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  owner_column text := tg_argv[0];
+  most integer := tg_argv[1];
+  row_count integer;
+begin
+  execute format('select count(*) from public.%I where %I = $1', tg_table_name, owner_column)
+    into row_count using (to_jsonb(new) ->> owner_column)::uuid;
+  if row_count >= most then
+    raise exception 'Too many lines in %', tg_table_name;
+  end if;
+  return new;
+end;
+$$;
+revoke all on function private.limit_rows() from public;
+create trigger limit_rows before insert on public.results
+  for each row execute function private.limit_rows('student_id', '5000');
+create trigger limit_rows before insert on public.lesson_positions
+  for each row execute function private.limit_rows('student_id', '200');
+create trigger limit_rows before insert on public.groups
+  for each row execute function private.limit_rows('owner_id', '100');
 
 -- The name was part of the check: once verified, an organisation cannot take another one.
 -- auth.uid() is empty in the Supabase dashboard, where a spelling mistake can be corrected.
