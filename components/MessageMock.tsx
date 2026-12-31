@@ -25,6 +25,7 @@ const texts = {
     kinds: {
       sms: "SMS reçu",
       chat: "Message WhatsApp",
+      social: "Message privé",
       email: "E-mail reçu",
       call: "Appel téléphonique",
       video: "Appel vidéo",
@@ -46,6 +47,7 @@ const texts = {
     kinds: {
       sms: "Text received",
       chat: "WhatsApp message",
+      social: "Private message",
       email: "E-mail received",
       call: "Phone call",
       video: "Video call",
@@ -70,6 +72,7 @@ export type MessageKind = keyof typeof texts.fr.kinds;
 const kindIcons: Record<MessageKind, IconName> = {
   sms: "sms",
   chat: "sms",
+  social: "sms",
   email: "email",
   call: "phone",
   video: "camera",
@@ -273,7 +276,7 @@ export function MessageFrame({ lang, kind, children }: MessageFrameProps) {
 
 function getKind(message: Message): MessageKind {
   if (message.kind === "screen") return message.look;
-  if (message.kind === "sms" && message.app) return "chat";
+  if (message.kind === "sms" && message.app) return message.app === "social" ? "social" : "chat";
   if (message.kind === "call" && message.isVideo) return "video";
   return message.kind;
 }

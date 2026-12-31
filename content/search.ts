@@ -485,6 +485,52 @@ export const searchTexts: Record<string, Translated<SearchText>> = {
       ],
     },
   },
+  "faux-concours": {
+    fr: {
+      title: "Faux concours Instagram, Facebook, TikTok : l’arnaque",
+      description:
+        "Un influenceur ou un magasin vous écrit que vous avez gagné ? Comment reconnaître un compte copié, éviter l’abonnement caché et réagir.",
+      questions: [
+        {
+          question: "Un influenceur m’écrit que j’ai gagné un concours : est-ce vrai ?",
+          answer:
+            "Méfiez-vous, surtout s’il faut payer une livraison ou donner un code. Un escroc a pu copier son compte. Ne touchez pas le lien : ouvrez vous-même le vrai compte, et regardez si les gagnants y sont annoncés.",
+        },
+        {
+          question: "J’ai payé 2 € de livraison pour un faux concours : que faire ?",
+          answer:
+            "Appelez votre banque pour bloquer la carte et contester le paiement. Regardez ensuite vos relevés pendant plusieurs mois, car un abonnement peut se cacher derrière. Gardez les messages et portez plainte.",
+        },
+        {
+          question: "Comment signaler un faux compte sur un réseau social ?",
+          answer:
+            "Ouvrez la page du faux compte, touchez les trois petits points, puis « Signaler » et « Bloquer ». Le chemin change un peu selon l’application. Prévenez aussi la personne dont le compte a été copié, sur son vrai compte.",
+        },
+      ],
+    },
+    en: {
+      title: "Fake prize draw on Instagram, Facebook, TikTok",
+      description:
+        "An influencer or a shop writes that you have won? How to spot a copied account, avoid the hidden subscription and react.",
+      questions: [
+        {
+          question: "An influencer writes that I have won a prize draw: is it true?",
+          answer:
+            "Be careful, especially if you must pay for delivery or give a code. A scammer may have copied their account. Do not tap the link: open the real account for yourself, and see if the winners are announced there.",
+        },
+        {
+          question: "I paid €2 of delivery for a fake prize draw: what should I do?",
+          answer:
+            "Call your bank to block the card and dispute the payment. Then check your statements for several months, because a subscription may be hiding behind it. Keep the messages and report it to the police.",
+        },
+        {
+          question: "How do I report a fake account on a social network?",
+          answer:
+            "Open the page of the fake account, tap the three small dots, then “Report” and “Block”. The path changes a little from one app to another. Also warn the person whose account was copied, on their real account.",
+        },
+      ],
+    },
+  },
   "arnaque-sentimentale": {
     fr: {
       title: "Arnaque sentimentale : la reconnaître et réagir",

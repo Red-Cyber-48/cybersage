@@ -21,6 +21,7 @@ export const scamIcons: Record<string, IconName> = {
   "faux-mail": "email",
   "faux-depannage": "internet",
   "faux-site-de-vente": "cart",
+  "faux-concours": "gift",
   "arnaque-sentimentale": "heart",
   "faux-placement": "chart",
   "arnaque-cpf": "book",

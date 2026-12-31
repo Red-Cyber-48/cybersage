@@ -423,6 +423,43 @@ export const scams: Scam[] = [
     sources: ["fakeShops", "withdrawal", "fakeBuyer", "shopChecks", "thesee"],
   },
   {
+    slug: "faux-concours",
+    title: "The fake prize draw on social networks",
+    channel: "internet",
+    summary: "“Well done, you have won!” The message seems to come from a celebrity or a shop. It is a copied account.",
+    story: [
+      "You follow a celebrity or a shop on the internet. A private message arrives: you have won a gift. The photo is right, and so is the name, almost.",
+      "To receive the prize, you must pay a small delivery fee, or give a code. In fact, a scammer has copied the account. They want your card, and sometimes hide a subscription behind it.",
+      "The trap is the same everywhere: Instagram, Facebook, TikTok, YouTube, Snapchat, X, WhatsApp, Telegram, and every other app.",
+    ],
+    example: {
+      kind: "sms",
+      app: "social",
+      sender: "zelie_cuisine_gifts…",
+      lines: [
+        "Well done! You have won my food processor!",
+        "There is €1.95 of delivery left to pay here: gifts-from-zelie… You have 30 minutes.",
+      ],
+    },
+    warningSigns: [
+      "You are asked to pay to receive a gift.",
+      "You did not take part, or the message comes from another account than the one running the draw.",
+      "The name of the account has an extra word, number or dot.",
+      "They rush you, or ask you to move to another app.",
+    ],
+    neverDo: [
+      "Give your bank card for a delivery fee.",
+      "Give a code received by text or a password.",
+      "Share the draw with your friends in order to win.",
+    ],
+    doInstead: [
+      "Open the real account for yourself, the one you have followed for a long time. Are the winners announced there?",
+      "Report the fake account with the “Report” button, then block it.",
+      "You gave your card? Call your bank to block it, and watch your statements for several months.",
+    ],
+    sources: ["fakeDraws", "socialScams", "hiddenSubscriptions", "phishingGuide", "perceval"],
+  },
+  {
     slug: "arnaque-sentimentale",
     title: "The romance scam",
     channel: "internet",

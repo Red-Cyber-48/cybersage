@@ -181,6 +181,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "people", text: "Demandez à un proche." },
       ],
     },
+    "faux-concours": {
+      story: [
+        { icon: "gift", text: "On vous écrit : « Vous avez gagné ! »" },
+        { icon: "card", text: "On demande 2 € de livraison." },
+        { icon: "close", text: "Il n’y a pas de cadeau. On veut votre carte." },
+      ],
+      signs: [
+        { icon: "card", text: "Il faut payer pour un cadeau." },
+        { icon: "people", text: "Le nom du compte est un peu différent." },
+        { icon: "clock", text: "On dit : « Vite ! »" },
+      ],
+      actions: [
+        { icon: "hand", text: "Ne payez pas." },
+        { icon: "search", text: "Allez voir le vrai compte." },
+        { icon: "exclamation", text: "Signalez le faux compte." },
+      ],
+    },
     "arnaque-sentimentale": {
       story: [
         { icon: "sms", text: "Vous parlez avec une personne sur internet." },
@@ -399,6 +416,23 @@ export const easyLessons: Translated<Record<string, EasyLesson>> = {
         { icon: "clock", text: "Wait until tomorrow to buy." },
         { icon: "search", text: "Look up the name of the website with the word “scam”." },
         { icon: "people", text: "Ask someone close." },
+      ],
+    },
+    "faux-concours": {
+      story: [
+        { icon: "gift", text: "Someone writes: “You have won!”" },
+        { icon: "card", text: "They ask for €2 of delivery." },
+        { icon: "close", text: "There is no gift. They want your card." },
+      ],
+      signs: [
+        { icon: "card", text: "You must pay for a gift." },
+        { icon: "people", text: "The name of the account is a little different." },
+        { icon: "clock", text: "They say: “Quick!”" },
+      ],
+      actions: [
+        { icon: "hand", text: "Do not pay." },
+        { icon: "search", text: "Go to the real account." },
+        { icon: "exclamation", text: "Report the fake account." },
       ],
     },
     "arnaque-sentimentale": {

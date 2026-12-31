@@ -34,7 +34,7 @@ export function FullScreen({ lang, screen, headingRef, next }: FullScreenProps) 
 
       {screen.kind === "address" && (
         <>
-          <AddressExamples lang={lang} examples={screen.examples} />
+          <AddressExamples lang={lang} examples={screen.examples} isAccount={screen.about === "account"} />
           <p>{screen.outro}</p>
           {next}
         </>

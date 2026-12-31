@@ -130,6 +130,8 @@ Pages officielles ouvertes et relues :
 | Chantage : ne pas payer, ne pas répondre, garder les preuves, en parler, plainte à la CNIL si le site ne répond pas en un mois | cnil.fr, chantage à la webcam |
 | Demander le retrait d'une page, signaler sur Pharos | service-public.gouv.fr, F31979 |
 | Le 3018 est réservé aux jeunes : il n'est pas cité dans la leçon | service-public.gouv.fr, F32239 |
+| Carte donnée à un faux concours : bloquer, contester, remboursement | service-public.gouv.fr, F31324 |
+| Pharos accepte les signalements de fausses loteries | service-public.gouv.fr, F34800 |
 | Copie de papiers donnée à un escroc : main courante, puis plainte si le nom est utilisé | justice.fr, usurpation-identite |
 | Arnaque aux sentiments : prétextes, chantage, preuves, plainte en ligne avec THESEE | service-public.gouv.fr, F34124 |
 
@@ -141,6 +143,8 @@ Confirmés seulement par un moteur de recherche, car ces sites refusent les lect
 - les vérifications avant un achat : nom du site avec le mot « arnaque », mentions légales, cadenas qui ne prouve rien (economie.gouv.fr) ;
 - la marche à suivre après l'installation d'une application douteuse ou une prise en main à distance (cybermalveillance.gouv.fr) ;
 - le faux enfant qui a « changé de numéro » (cybermalveillance.gouv.fr) et le mot de passe familial contre les voix imitées (economie.gouv.fr) ;
+- les faux jeux-concours au nom de marques, sur les réseaux et les messageries, et l'abonnement caché derrière les « frais d'envoi » (cybermalveillance.gouv.fr, page sur l'hameçonnage et rapport d'activité 2022 ; DGCCRF, abonnements cachés) ;
+- les réseaux sociaux : ne rien donner par message privé, signaler au réseau (economie.gouv.fr). Vérifier aussi, sur un vrai téléphone, le chemin « trois points, Signaler, Bloquer » et le badge payant sur les principales applications ;
 - la fiche « Deepfakes » et la fiche « sextorsion » (economie.gouv.fr) : elles confirment la leçon sur les voix et vidéos truquées, déjà vérifiée sur cnil.fr ;
 - annuler une formation CPF, changer son mot de passe et signaler depuis son compte (economie.gouv.fr et ministère du Travail) ;
 - faire passer l'argent d'un autre est interdit, même pour rendre service (economie.gouv.fr et abe-infoservice.fr) ;

@@ -4,8 +4,8 @@ import { DoMark, AlertMark } from "./marks";
 import styles from "./AddressLesson.module.css";
 
 const texts = {
-  fr: { title: "Comment lire une adresse", trusted: "Site de l’État.", fake: "Faux site." },
-  en: { title: "How to read an address", trusted: "State website.", fake: "Fake website." },
+  fr: { title: "Comment lire une adresse", trusted: "Site de l’État.", fake: "Faux site.", realAccount: "Vrai compte.", copiedAccount: "Compte copié." },
+  en: { title: "How to read an address", trusted: "State website.", fake: "Fake website.", realAccount: "Real account.", copiedAccount: "Copied account." },
 };
 
 type AddressLessonProps = { lang: Lang; lesson: NonNullable<Scam["addressLesson"]> };
@@ -26,8 +26,18 @@ export function AddressLesson({ lang, lesson }: AddressLessonProps) {
   );
 }
 
+type AddressExamplesProps = {
+  lang: Lang;
+  examples: AddressExample[];
+  /** The names of accounts on a social network, instead of web addresses. */
+  isAccount?: boolean;
+};
+
 /** Good and bad addresses, with the part to read in bold. */
-export function AddressExamples({ lang, examples }: { lang: Lang; examples: AddressExample[] }) {
+export function AddressExamples({ lang, examples, isAccount = false }: AddressExamplesProps) {
+  const text = texts[lang];
+  const trusted = isAccount ? text.realAccount : text.trusted;
+  const fake = isAccount ? text.copiedAccount : text.fake;
   return (
     <ul className={styles.examples}>
       {examples.map((example) => {
@@ -42,7 +52,7 @@ export function AddressExamples({ lang, examples }: { lang: Lang; examples: Addr
                 {example.after}
               </p>
               <p>
-                <strong>{example.isTrusted ? texts[lang].trusted : texts[lang].fake}</strong>{" "}
+                <strong>{example.isTrusted ? trusted : fake}</strong>{" "}
                 {example.comment}
               </p>
             </div>

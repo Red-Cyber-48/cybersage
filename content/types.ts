@@ -17,7 +17,7 @@ export type MarkedText = string;
 export type SmsMessage = {
   kind: "sms";
   /** Received in this app. Left out: an ordinary text message. */
-  app?: "whatsapp";
+  app?: "whatsapp" | "social";
   sender: string;
   lines: MarkedText[];
 };
@@ -162,12 +162,12 @@ export type CardsScreen = { kind: "cards"; cards: LessonCard[] };
 /** A message cut into pieces. The person touches what looks suspicious. */
 export type TrapsScreen = {
   kind: "traps";
-  frame: "sms" | "chat" | "email" | "call" | "video" | "alarm" | "page" | "letter";
+  frame: "sms" | "chat" | "social" | "email" | "call" | "video" | "alarm" | "page" | "letter";
   pieces: { text: string; isTrap: boolean; why: string }[];
 };
 
-/** Good and bad web addresses: which part must be read. */
-export type AddressScreen = { kind: "address"; examples: AddressExample[]; outro: string };
+/** Good and bad web addresses, or account names: which part must be read. */
+export type AddressScreen = { kind: "address"; about?: "account"; examples: AddressExample[]; outro: string };
 
 /** Quick answers, one after the other. "judge": scam or normal. "trueFalse": true or false. */
 export type SeriesScreen = {

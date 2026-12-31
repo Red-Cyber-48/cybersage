@@ -610,6 +610,67 @@ export const lessonQuestions: Record<string, LessonQuestion[]> = {
       explanation: "Gardez la commande, les e-mails et l’adresse du site. Pour un faux site de vente, la plainte peut se faire en ligne, avec THESEE.",
     },
   ],
+  "faux-concours": [
+    {
+      question: "Un cuisinier célèbre vous écrit : vous avez gagné. Il reste 2 € de livraison. Que faites-vous ?",
+      choices: [
+        { text: "Je paie, 2 € ce n’est rien", isCorrect: false },
+        { text: "Je ferme, et je vais voir son vrai compte", isCorrect: true },
+        { text: "Je lui réponds pour le remercier", isCorrect: false },
+      ],
+      explanation: "La petite somme sert à obtenir votre carte. Un cadeau ne se paie jamais.",
+    },
+    {
+      question: "Dans ses vidéos, Paul donne le nom de son compte : « jardin_de_paul… ». Lequel est le bon ?",
+      choices: [
+        { text: "« jardin_de_paul_gagnants… »", isCorrect: false },
+        { text: "« jardin.de.paul… »", isCorrect: false },
+        { text: "« jardin_de_paul… »", isCorrect: true },
+      ],
+      explanation: "Un mot ajouté ou un point à la place du trait : ce n’est plus le même compte.",
+    },
+    {
+      question: "Quel détail montre que c’est un piège ?",
+      message: {
+        kind: "sms",
+        app: "social",
+        sender: "Supermarché, service cadeaux",
+        lines: ["Vous gagnez 150 € de courses.", "Envoyez-nous le code que vous allez recevoir par SMS."],
+      },
+      choices: [
+        { text: "On demande un code", isCorrect: true },
+        { text: "Le cadeau vient d’un magasin", isCorrect: false },
+        { text: "Le message est court", isCorrect: false },
+      ],
+      explanation: "Un code ouvre un compte ou valide un paiement. Il ne sert jamais à recevoir un cadeau.",
+    },
+    {
+      question: "Sur quelles applications ce piège existe-t-il ?",
+      choices: [
+        { text: "Seulement sur Instagram", isCorrect: false },
+        { text: "Sur toutes, même les messageries", isCorrect: true },
+        { text: "Seulement sur celles des jeunes", isCorrect: false },
+      ],
+      explanation: "Le message change de place, pas de méthode. Vos bons réflexes marchent partout.",
+    },
+    {
+      question: "Vous avez donné votre carte pour un faux concours. Que faut-il faire en premier ?",
+      choices: [
+        { text: "Attendre de voir si l’on me prend de l’argent", isCorrect: false },
+        { text: "Écrire au faux compte pour me plaindre", isCorrect: false },
+        { text: "Appeler ma banque pour bloquer la carte", isCorrect: true },
+      ],
+      explanation: "Plus vous appelez tôt, mieux c’est. Regardez ensuite vos relevés plusieurs mois : un abonnement peut s’y cacher.",
+    },
+    {
+      question: "Une amie partage un concours : « 200 € offerts, envoyez à dix amis ». Que faites-vous ?",
+      choices: [
+        { text: "Je l’envoie, on ne sait jamais", isCorrect: false },
+        { text: "Je préviens mon amie que c’est sans doute un faux", isCorrect: true },
+      ],
+      explanation: "Le partage sert à répandre le piège. Votre amie croyait faire plaisir : dites-le-lui gentiment.",
+    },
+  ],
   "arnaque-sentimentale": [
     {
       question: "Une personne rencontrée en ligne ne peut jamais faire d’appel vidéo. Qu’en pensez-vous ?",

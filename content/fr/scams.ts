@@ -423,6 +423,43 @@ export const scams: Scam[] = [
     sources: ["fakeShops", "withdrawal", "fakeBuyer", "shopChecks", "thesee"],
   },
   {
+    slug: "faux-concours",
+    title: "Le faux concours sur les réseaux sociaux",
+    channel: "internet",
+    summary: "« Bravo, tu as gagné ! » Le message semble venir d’une personne connue ou d’un magasin. C’est un compte copié.",
+    story: [
+      "Vous suivez une personne connue sur internet, ou un magasin. Un message privé arrive : vous avez gagné un cadeau. La photo est la bonne, et le nom presque aussi.",
+      "Pour recevoir le lot, il faut payer une petite livraison, ou donner un code. En réalité, un escroc a copié le compte. Il veut votre carte, et cache parfois un abonnement derrière.",
+      "Le piège est le même partout : Instagram, Facebook, TikTok, YouTube, Snapchat, X, WhatsApp, Telegram, et toutes les autres applications.",
+    ],
+    example: {
+      kind: "sms",
+      app: "social",
+      sender: "zelie_cuisine_cadeaux…",
+      lines: [
+        "Bravo ! Tu as gagné mon robot de cuisine !",
+        "Il reste 1,95 € de livraison à payer ici : cadeaux-de-zelie… Tu as 30 minutes.",
+      ],
+    },
+    warningSigns: [
+      "On vous demande de payer pour recevoir un cadeau.",
+      "Vous n’avez pas joué, ou le message vient d’un autre compte que celui du concours.",
+      "Le nom du compte a un mot, un chiffre ou un point en plus.",
+      "On vous presse, ou on vous demande de changer d’application.",
+    ],
+    neverDo: [
+      "Donner votre carte bancaire pour des frais de livraison.",
+      "Donner un code reçu par SMS ou un mot de passe.",
+      "Partager le concours avec vos amis pour gagner.",
+    ],
+    doInstead: [
+      "Ouvrez vous-même le vrai compte, celui que vous suivez depuis longtemps. Les gagnants y sont-ils annoncés ?",
+      "Signalez le faux compte avec le bouton « Signaler », puis bloquez-le.",
+      "Vous avez donné votre carte ? Appelez votre banque pour la bloquer, et surveillez vos relevés plusieurs mois.",
+    ],
+    sources: ["fakeDraws", "socialScams", "hiddenSubscriptions", "phishingGuide", "perceval"],
+  },
+  {
     slug: "arnaque-sentimentale",
     title: "L’arnaque sentimentale",
     channel: "internet",

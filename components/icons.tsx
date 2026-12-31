@@ -36,6 +36,7 @@ export type IconName =
   | "settings"
   | "cart"
   | "chart"
+  | "gift"
   | "car";
 
 const drawings: Record<IconName, ReactNode> = {
@@ -184,6 +185,12 @@ const drawings: Record<IconName, ReactNode> = {
     <>
       <path d="M3.5 3.5v17h17" />
       <path d="m7 15 4-4.5 3 2.5 5.5-7" />
+    </>
+  ),
+  gift: (
+    <>
+      <path d="M4.5 12v8.5h15V12M3 7.5h18V12H3zM12 7.5v13" />
+      <path d="M12 7.5C8 7.5 7 6.2 7 5s1-1.8 2-1.8c1.7 0 3 2 3 4.3 0-2.3 1.3-4.3 3-4.3 1 0 2 .6 2 1.8s-1 2.5-5 2.5z" />
     </>
   ),
   car: (

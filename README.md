@@ -20,7 +20,7 @@ Le site s'adresse à tous les adultes, à l'aise ou non avec le numérique. Il r
 
 | Pour apprendre | Pour agir | Pour accompagner |
 |---|---|---|
-| 13 leçons en quatre parties, avec des pauses | « J'ai un doute » : vérification guidée | Espace famille et espace établissement |
+| 14 leçons en quatre parties, avec des pauses | « J'ai un doute » : vérification guidée | Espace famille et espace établissement |
 | Version « lecture facile » de chaque leçon | Avis d'un proche, avec photo de l'écran | Carnet de notes et suivi par compétence |
 | Révisions espacées | Réponse « C'est bon » ou « Stop, appelle-moi » | Plusieurs groupes, graphique des difficultés |
 | Quiz, jeu à deux, téléphone d'essai | Trousse de secours après une arnaque | Alertes si quelqu'un bloque ou ne vient plus |

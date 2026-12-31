@@ -133,6 +133,23 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "prize",
+    time: "15:50",
+    isScam: true,
+    context: "This morning, you took part in the prize draw of a famous traveller.",
+    message: {
+      kind: "sms",
+      app: "social",
+      sender: "voyages_de_max_official…",
+      lines: ["You are the winner! A weekend by the sea for two.", "Send a photo of your bank card to confirm your name."],
+    },
+    choices: [
+      { text: "Send the photo of the card", isSafe: false, result: "With the numbers on the card, the scammer can shop in your place. No prize draw needs them." },
+      { text: "Ask if he is the real one", isSafe: false, result: "He will say yes. A fake account always has a good answer." },
+      { text: "Open Max’s real account myself", isSafe: true, result: "Well spotted. The real account does not have the word “official” in its name, and the draw has not taken place yet." },
+    ],
+  },
+  {
     id: "health",
     time: "16:30",
     isScam: true,

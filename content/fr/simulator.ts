@@ -133,6 +133,23 @@ export const phoneEvents: PhoneEvent[] = [
     ],
   },
   {
+    id: "prize",
+    time: "15 h 50",
+    isScam: true,
+    context: "Ce matin, vous avez participé au concours d’un voyageur célèbre.",
+    message: {
+      kind: "sms",
+      app: "social",
+      sender: "voyages_de_max_officiel…",
+      lines: ["C’est toi le gagnant ! Un week-end à la mer pour deux.", "Envoie une photo de ta carte bancaire pour confirmer ton nom."],
+    },
+    choices: [
+      { text: "Envoyer la photo de la carte", isSafe: false, result: "Avec les numéros de la carte, l’escroc peut acheter à votre place. Aucun concours n’en a besoin." },
+      { text: "Demander s’il est bien le vrai", isSafe: false, result: "Il dira oui. Un faux compte a toujours une bonne réponse." },
+      { text: "Ouvrir moi-même le vrai compte de Max", isSafe: true, result: "Bien vu. Le vrai compte n’a pas le mot « officiel » dans son nom, et le tirage n’a pas encore eu lieu." },
+    ],
+  },
+  {
     id: "health",
     time: "16 h 30",
     isScam: true,

@@ -610,6 +610,67 @@ export const lessonQuestions: Record<string, LessonQuestion[]> = {
       explanation: "Keep the order, the e-mails and the website address. In France, a complaint about a fake shop can be filed online, with THESEE.",
     },
   ],
+  "faux-concours": [
+    {
+      question: "A famous cook writes to you: you have won. There is €2 of delivery to pay. What do you do?",
+      choices: [
+        { text: "I pay, €2 is nothing", isCorrect: false },
+        { text: "I close, and I go to their real account", isCorrect: true },
+        { text: "I reply to say thank you", isCorrect: false },
+      ],
+      explanation: "The small sum is there to get your card. You never pay for a gift.",
+    },
+    {
+      question: "In his videos, Paul gives the name of his account: “jardin_de_paul…”. Which one is right?",
+      choices: [
+        { text: "“jardin_de_paul_winners…”", isCorrect: false },
+        { text: "“jardin.de.paul…”", isCorrect: false },
+        { text: "“jardin_de_paul…”", isCorrect: true },
+      ],
+      explanation: "An extra word, or a dot instead of the underscore: it is no longer the same account.",
+    },
+    {
+      question: "Which detail shows that this is a trap?",
+      message: {
+        kind: "sms",
+        app: "social",
+        sender: "Supermarket, gift department",
+        lines: ["You have won €150 of groceries.", "Send us the code you are about to receive by text."],
+      },
+      choices: [
+        { text: "They ask for a code", isCorrect: true },
+        { text: "The gift comes from a shop", isCorrect: false },
+        { text: "The message is short", isCorrect: false },
+      ],
+      explanation: "A code opens an account or approves a payment. It is never used to receive a gift.",
+    },
+    {
+      question: "On which apps does this trap exist?",
+      choices: [
+        { text: "Only on Instagram", isCorrect: false },
+        { text: "On all of them, even messaging apps", isCorrect: true },
+        { text: "Only on those used by young people", isCorrect: false },
+      ],
+      explanation: "The message changes place, not method. Your good habits work everywhere.",
+    },
+    {
+      question: "You gave your card for a fake prize draw. What should you do first?",
+      choices: [
+        { text: "Wait and see if any money is taken", isCorrect: false },
+        { text: "Write to the fake account to complain", isCorrect: false },
+        { text: "Call my bank to block the card", isCorrect: true },
+      ],
+      explanation: "The sooner you call, the better. Then check your statements for several months: a subscription may be hiding there.",
+    },
+    {
+      question: "A friend shares a draw: “€200 free, send it to ten friends”. What do you do?",
+      choices: [
+        { text: "I send it, you never know", isCorrect: false },
+        { text: "I tell my friend that it is probably a fake", isCorrect: true },
+      ],
+      explanation: "Sharing is how the trap spreads. Your friend meant well: tell them kindly.",
+    },
+  ],
   "arnaque-sentimentale": [
     {
       question: "Someone you met online can never make a video call. What do you think?",

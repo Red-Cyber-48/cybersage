@@ -414,4 +414,18 @@ export const quizSituations: QuizSituation[] = [
     explanation: "Un visage et une voix peuvent être copiés par ordinateur. Raccrochez, et appelez Julie sur son numéro habituel.",
     scamSlug: "voix-et-videos-truquees",
   },
+  {
+    id: 24,
+    context: "Vous avez laissé un commentaire sous le concours d’une fleuriste connue.",
+    message: {
+      kind: "sms",
+      app: "social",
+      sender: "les_fleurs_de_lou_gagnants…",
+      lines: ["Félicitations, tu remportes un an de bouquets !", "[[1:Il reste 2,50 € de livraison]] à régler ici : bouquets-de-lou… [[2:Réponds avant midi]], sinon je tire un autre nom."],
+    },
+    isScam: true,
+    clues: ["Un cadeau qu’il faut payer. On veut votre carte bancaire.", "On vous presse pour que vous n’alliez pas voir le vrai compte."],
+    explanation: "Le nom du compte a aussi un mot en trop : « gagnants ». Ouvrez vous-même le vrai compte de la fleuriste.",
+    scamSlug: "faux-concours",
+  },
 ];

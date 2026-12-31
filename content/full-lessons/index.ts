@@ -6,6 +6,7 @@ import { romanceScam } from "./arnaque-sentimentale.ts";
 import { fakeFine } from "./fausse-amende.ts";
 import { fakeBankAdviser } from "./faux-conseiller-bancaire.ts";
 import { fakeRepair } from "./faux-depannage.ts";
+import { fakePrize } from "./faux-concours.ts";
 import { fakeEmail } from "./faux-mail.ts";
 import { fakeInvestment } from "./faux-placement.ts";
 import { fakeRelative } from "./faux-proche.ts";
@@ -26,6 +27,7 @@ export const fullLessons: Record<string, Translated<FullLesson>> = {
   "faux-mail": fakeEmail,
   "faux-depannage": fakeRepair,
   "faux-site-de-vente": fakeShop,
+  "faux-concours": fakePrize,
   "arnaque-sentimentale": romanceScam,
   "faux-placement": fakeInvestment,
   "arnaque-cpf": trainingAccount,

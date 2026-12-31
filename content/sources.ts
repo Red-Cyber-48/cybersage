@@ -175,6 +175,21 @@ export const sources = {
     publisher: "Service-Public",
     url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33267",
   },
+  fakeDraws: {
+    label: "Faux jeux-concours au nom de marques, sur les réseaux et les messageries",
+    publisher: "Cybermalveillance.gouv.fr",
+    url: "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/arnaques-par-message-electronique-comment-identifier-et-dejouer-lhameconnage",
+  },
+  socialScams: {
+    label: "Arnaques sur les réseaux sociaux : comment s’en protéger",
+    publisher: "Ministère de l’Économie",
+    url: "https://www.economie.gouv.fr/particuliers/eviter-les-arnaques/arnaques-et-cybermenaces-sur-les-reseaux-sociaux-comment-sen",
+  },
+  hiddenSubscriptions: {
+    label: "Abonnements cachés : les éviter et s’en défaire",
+    publisher: "DGCCRF",
+    url: "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/abonnements-caches-ou-assurances-liees-comment-les-eviter-et-sen-defaire",
+  },
   phishingGuide: {
     label: "Hameçonnage : le reconnaître et réagir",
     publisher: "Service-Public",
