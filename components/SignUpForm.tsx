@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { accountStore, signUp, type Role } from "@/lib/account";
+import { accountStore, signIn, signUp, type Role } from "@/lib/account";
 import type { Lang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 import { AccountsDisabled } from "./AccountNotice";
@@ -34,6 +34,11 @@ const texts = {
     signIn: "J’ai déjà un compte",
     sentTitle: "Regardez vos e-mails",
     sent: (email: string) => `Nous avons envoyé un message à ${email}. Touchez le lien qu’il contient pour terminer. C’est bien vous qui l’avez demandé, vous pouvez donc l’ouvrir.`,
+    confirmed: "J’ai confirmé, continuer",
+    otherDevice: "Vous pouvez ouvrir l’e-mail sur un autre appareil, puis revenir ici.",
+    notConfirmed: "Votre adresse n’est pas encore confirmée. Ouvrez l’e-mail, touchez « Confirmer mon compte », puis revenez ici.",
+    wrongPassword: "Un compte existe déjà avec cet e-mail, avec un autre mot de passe. Touchez « J’ai déjà un compte ».",
+    noAnswer: "Pas de réponse. Vérifiez votre connexion, puis réessayez.",
     spam: "Rien reçu après cinq minutes ? Regardez dans les courriers indésirables.",
     maybeExists: "Toujours rien ? Vous avez peut-être déjà un compte avec cet e-mail.",
     failed: "Le compte n’a pas été créé. Vérifiez votre connexion, puis réessayez.",
@@ -64,6 +69,11 @@ const texts = {
     signIn: "I already have an account",
     sentTitle: "Check your e-mail",
     sent: (email: string) => `We have sent a message to ${email}. Tap the link inside to finish. You asked for it yourself, so you can open it.`,
+    confirmed: "I have confirmed, continue",
+    otherDevice: "You can open the e-mail on another device, then come back here.",
+    notConfirmed: "Your address is not confirmed yet. Open the e-mail, tap “Confirm my account”, then come back here.",
+    wrongPassword: "An account already exists with this e-mail address, with another password. Tap “I already have an account”.",
+    noAnswer: "No answer. Check your connection, then try again.",
     spam: "Nothing after five minutes? Look in your spam folder.",
     maybeExists: "Still nothing? You may already have an account with this e-mail address.",
     failed: "The account was not created. Check your connection, then try again.",
@@ -95,6 +105,28 @@ export function SignUpForm({ lang }: { lang: Lang }) {
     if (role || isSent) headingRef.current?.focus();
   }, [role, isSent]);
 
+  const openSpace = () =>
+    router.push(toPath(lang, role === "learner" ? "/mon-parcours" : "/suivi"));
+
+  /**
+   * The e-mail is often opened on a phone while this page waits on a computer.
+   * The password is still here, so nobody has to type it again.
+   */
+  async function continueAfterEmail() {
+    setError("");
+    setIsWorking(true);
+    try {
+      await signIn(email.trim(), password);
+      openSpace();
+    } catch (problem) {
+      const code = (problem as { code?: string }).code;
+      if (code === "email_not_confirmed") setError(text.notConfirmed);
+      else if (code === "invalid_credentials") setError(text.wrongPassword);
+      else setError(text.noAnswer);
+    }
+    setIsWorking(false);
+  }
+
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!role) return;
@@ -104,7 +136,7 @@ export function SignUpForm({ lang }: { lang: Lang }) {
       const values = { role, name: name.trim(), email: email.trim(), password };
       const mustConfirm = await signUp(values, lang);
       if (mustConfirm) setIsSent(true);
-      else router.push(toPath(lang, role === "learner" ? "/mon-parcours" : "/suivi"));
+      else openSpace();
     } catch (problem) {
       const code = (problem as { code?: string }).code;
       if (code === "weak_password") setError(text.weak);
@@ -123,6 +155,20 @@ export function SignUpForm({ lang }: { lang: Lang }) {
           {text.sentTitle}
         </h1>
         <p className="lead prose">{text.sent(email)}</p>
+        <p className="prose">{text.otherDevice}</p>
+        <p role="alert" className={error ? "form-message" : undefined}>
+          {error}
+        </p>
+        <div className="button-row">
+          <button
+            type="button"
+            className="button button-large"
+            disabled={isWorking}
+            onClick={continueAfterEmail}
+          >
+            {text.confirmed}
+          </button>
+        </div>
         <p className="prose">{text.spam}</p>
         <p className="prose">
           {text.maybeExists} <Link href={toPath(lang, "/connexion")}>{text.signIn}</Link>

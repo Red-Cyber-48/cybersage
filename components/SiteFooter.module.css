@@ -53,7 +53,7 @@
   box-shadow: none;
 }
 
-@container (min-width: 58rem) {
+@container (min-width: 62.5rem) {
   .columns {
     display: grid;
   }

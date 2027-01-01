@@ -26,6 +26,10 @@
   text-decoration: none;
 }
 
+.brandName {
+  white-space: nowrap;
+}
+
 .brand:hover {
   text-decoration: underline;
 }
@@ -92,7 +96,12 @@
   color: #fff;
 }
 
-/* Settings, other pages and language: on a wide screen, they are elsewhere on the page. */
+/* Inside the folded menu, it is not shown: Toolbar has it, just under the header. */
+.header .listen {
+  display: none;
+}
+
+/* Settings, other pages and language. On a wide screen, they end the same line. */
 .settings {
   display: grid;
 }
@@ -124,34 +133,93 @@
 }
 
 /* rem units here follow the chosen text size, so the menu folds when it needs to. */
-@container (min-width: 58rem) {
+@container (min-width: 62.5rem) {
+  .inner {
+    flex-wrap: nowrap;
+    column-gap: 0.5rem;
+  }
+
   .header .menuButton {
     display: none;
   }
 
   .nav {
-    display: block;
-    flex-basis: auto;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
   }
 
-  .links {
+  .links,
+  .settings {
     display: flex;
     align-items: center;
     gap: 0.25rem;
   }
 
   .link {
+    gap: 0.5rem;
+    padding-inline: 0.4rem;
     border-top: 0;
+    white-space: nowrap;
   }
 
-  .settings,
-  .linkIcon {
+  .links .linkIcon,
+  .menuOnly {
     display: none;
+  }
+
+  .settings .linkIcon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  /* A link like its neighbours, although it is a button. */
+  .header .listen {
+    display: flex;
+    gap: 0.4rem;
+    min-height: 64px;
+    padding: 0.4rem;
+    border-color: transparent;
+    background: none;
+    color: var(--text);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .header .listen:hover {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .header .listen svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    color: var(--link);
   }
 
   .urgent {
     margin-left: 0.5rem;
     padding-inline: 1rem;
+  }
+}
+
+/* With the listening button, a small computer has no room left for the name: the logo stays. */
+@container (min-width: 62.5rem) and (max-width: 67.99rem) {
+  .inner:has(.listen) .brandName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container (min-width: 67rem) {
+  .inner:not(:has(.listen)) .link:not(.urgent) {
+    padding-inline: 0.75rem;
   }
 }
 

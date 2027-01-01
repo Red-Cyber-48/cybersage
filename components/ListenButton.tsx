@@ -18,13 +18,21 @@ import { Icon } from "./icons";
 type ListenButtonProps = {
   lang: Lang;
   id: string;
-  label: string;
+  label: React.ReactNode;
+  stopLabel?: string;
   className?: string;
   getParts: () => SpeechPart[];
 };
 
 /** Reads a text aloud. Renders nothing if the browser has no voice for this language. */
-export function ListenButton({ lang, id, label, className = "", getParts }: ListenButtonProps) {
+export function ListenButton({
+  lang,
+  id,
+  label,
+  stopLabel = lang === "fr" ? "Arrêter la lecture" : "Stop reading",
+  className = "",
+  getParts,
+}: ListenButtonProps) {
   const isSupported = useSyncExternalStore(
     subscribeToVoices,
     () => canSpeak(lang),
@@ -43,14 +51,22 @@ export function ListenButton({ lang, id, label, className = "", getParts }: List
       data-speech-skip
     >
       <Icon name={isReading ? "stop" : "speaker"} />
-      {isReading ? (lang === "fr" ? "Arrêter la lecture" : "Stop reading") : label}
+      {isReading ? stopLabel : label}
     </button>
   );
 }
 
+type ListenToPageProps = {
+  lang: Lang;
+  className?: string;
+  /** In the menu line, one word fits. The rest stays for people who hear the page. */
+  isShort?: boolean;
+};
+
 /** Reads the main content of the current page, and stops when the page changes. */
-export function ListenToPageButton({ lang, className }: { lang: Lang; className?: string }) {
+export function ListenToPageButton({ lang, className, isShort = false }: ListenToPageProps) {
   const pathname = usePathname();
+  const [listen, page] = lang === "fr" ? ["Écouter", " cette page"] : ["Listen", " to this page"];
 
   useEffect(() => stopSpeech, [pathname]);
 
@@ -58,7 +74,13 @@ export function ListenToPageButton({ lang, className }: { lang: Lang; className?
     <ListenButton
       lang={lang}
       id="page"
-      label={lang === "fr" ? "Écouter cette page" : "Listen to this page"}
+      label={
+        <span>
+          {listen}
+          <span className={isShort ? "visually-hidden" : undefined}>{page}</span>
+        </span>
+      }
+      stopLabel={isShort ? (lang === "fr" ? "Arrêter" : "Stop") : undefined}
       className={className}
       getParts={() => {
         const main = document.querySelector("main");

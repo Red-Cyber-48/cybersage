@@ -3,10 +3,20 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* Without a voice on the device, there is no button: the empty bar disappears. */
+.toolbar:not(:has(button)) {
+  display: none;
+}
+
+/* Same width as in SiteHeader.module.css. */
+@container (min-width: 62.5rem) {
+  .toolbar {
+    display: none;
+  }
+}
+
 .inner {
   display: flex;
-  align-items: center;
-  gap: 1rem;
   padding-block: 0.5rem;
 }
 
@@ -15,32 +25,4 @@
   padding: 0.3rem 1.1rem;
   line-height: 1.15;
   text-align: left;
-}
-
-.wideOnly {
-  display: none;
-}
-
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 56px;
-  font-weight: 700;
-}
-
-/* Same width as the menu bar in SiteHeader.module.css. */
-@container (max-width: 57.99rem) {
-  /* Without a voice on the device, there is no button: the empty bar disappears. */
-  .toolbar:not(:has(button)) {
-    display: none;
-  }
-}
-
-@container (min-width: 58rem) {
-  .wideOnly {
-    display: flex;
-    gap: 1.8rem;
-    margin-left: auto;
-  }
 }

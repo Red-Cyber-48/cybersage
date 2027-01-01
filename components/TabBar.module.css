@@ -49,7 +49,7 @@
 }
 
 /* On a wide screen, the menu is always visible. Same width as in SiteHeader.module.css. */
-@container (min-width: 58rem) {
+@container (min-width: 62.5rem) {
   .tabs {
     display: none;
   }

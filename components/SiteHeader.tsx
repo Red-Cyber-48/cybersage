@@ -9,6 +9,7 @@ import { allPagesLink, mainLinks, settingsLink, toPath, type NavigationLink } fr
 import { SITE_NAME } from "@/lib/site";
 import { Icon } from "./icons";
 import { LanguageLink } from "./LanguageLink";
+import { ListenToPageButton } from "./ListenButton";
 import { Logo } from "./Logo";
 import styles from "./SiteHeader.module.css";
 
@@ -44,7 +45,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       <div className={`container ${styles.inner}`}>
         <Link href={toPath(lang, "/")} className={styles.brand} onClick={() => setIsMenuOpen(false)}>
           <Logo className={styles.logo} />
-          <span>
+          <span className={styles.brandName}>
             {SITE_NAME}
             <span className="visually-hidden">{text.home}</span>
           </span>
@@ -86,11 +87,12 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             })}
           </ul>
           <div className={styles.settings}>
+            <ListenToPageButton lang={lang} className={styles.listen} isShort />
             {[settingsLink, allPagesLink].map((link) => (
               <Link
                 key={link.href}
                 href={toPath(lang, link.href)}
-                className={styles.link}
+                className={`${styles.link} ${link === allPagesLink ? styles.menuOnly : ""}`}
                 aria-current={pathname === toPath(lang, link.href) ? "page" : undefined}
                 onClick={() => setIsMenuOpen(false)}
               >
