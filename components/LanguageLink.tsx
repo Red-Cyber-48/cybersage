@@ -3,8 +3,10 @@
 import { usePathname } from "next/navigation";
 import { switchLang, type Lang } from "@/lib/i18n";
 
+type LanguageLinkProps = { lang: Lang; className?: string; icon?: React.ReactNode };
+
 /** Opens the same page in the other language. The page reloads, so <html lang> changes too. */
-export function LanguageLink({ lang, className }: { lang: Lang; className?: string }) {
+export function LanguageLink({ lang, className, icon }: LanguageLinkProps) {
   const pathname = usePathname();
   const other: Lang = lang === "fr" ? "en" : "fr";
 
@@ -19,6 +21,7 @@ export function LanguageLink({ lang, className }: { lang: Lang; className?: stri
         event.currentTarget.href = switchLang(pathname, other) + location.search + location.hash;
       }}
     >
+      {icon}
       {other === "fr" ? "Français" : "English"}
     </a>
   );

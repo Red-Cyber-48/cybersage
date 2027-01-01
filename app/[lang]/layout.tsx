@@ -4,7 +4,6 @@ import { AppStart } from "@/components/AppStart";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TabBar } from "@/components/TabBar";
-import { Toolbar } from "@/components/Toolbar";
 import { displayScript } from "@/lib/display";
 import { languages, toLang } from "@/lib/i18n";
 import { SITE_NAME, SITE_URL, siteDescription, siteTitle } from "@/lib/site";
@@ -64,9 +63,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         </a>
         <SiteHeader lang={lang} />
         <div className="page">
-          <div className="no-print">
-            <Toolbar lang={lang} />
-          </div>
           <main id="content" tabIndex={-1}>
             {children}
           </main>

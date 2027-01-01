@@ -96,14 +96,67 @@
   color: #fff;
 }
 
-/* Inside the folded menu, it is not shown: Toolbar has it, just under the header. */
+/* In the folded menu: a small symbol, at the end of the "Settings" line. */
 .header .listen {
+  grid-area: 1 / 2;
+  align-self: center;
+  width: 56px;
+  min-height: 56px;
+  padding: 0;
+}
+
+.header .listen > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* While the page is being read, the button that stops it takes the place of the name. */
+.header .stop {
+  margin-left: auto;
+  padding-inline: 1rem;
+}
+
+@container (max-width: 62.49rem) {
+  .inner:has(.stop) .brandName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Listening, account, settings, other pages and language. */
+.tools {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border-top: 1px solid var(--line);
+}
+
+/* On a phone, the lines of AccountMenu belong to the grid above. */
+.account,
+.accountLinks {
+  display: contents;
+}
+
+.header .accountButton,
+.wideOnly {
   display: none;
 }
 
-/* Settings, other pages and language. On a wide screen, they end the same line. */
-.settings {
-  display: grid;
+.tools .link {
+  grid-column: 1 / -1;
+}
+
+.tools .firstLine {
+  border-top: 0;
+}
+
+.tools .listen + .account .firstLine {
+  grid-column: 1;
 }
 
 .linkIcon {
@@ -116,7 +169,8 @@
   color: inherit;
 }
 
-@container (max-width: 19rem) {
+/* Most phones: the name and the button hold on one line, even when it says "Close". */
+@container (max-width: 20.5rem) {
   .inner {
     gap: 0.3rem;
   }
@@ -126,7 +180,8 @@
     font-size: 1.1rem;
   }
 
-  .header .menuButton {
+  .header .menuButton,
+  .header .stop {
     gap: 0.35rem;
     padding-inline: 0.6rem;
   }
@@ -152,10 +207,11 @@
   }
 
   .links,
-  .settings {
+  .tools {
     display: flex;
     align-items: center;
     gap: 0.25rem;
+    border-top: 0;
   }
 
   .link {
@@ -170,15 +226,44 @@
     display: none;
   }
 
-  .settings .linkIcon {
-    width: 1.4rem;
-    height: 1.4rem;
+  .account {
+    display: block;
+    position: relative;
   }
 
-  /* A link like its neighbours, although it is a button. */
+  .accountLinks {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    min-width: 15rem;
+    padding: 0.5rem;
+    border: 2px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--page);
+  }
+
+  .accountOpen {
+    display: grid;
+  }
+
+  .accountLinks .link {
+    display: flex;
+    gap: 0.75rem;
+    min-height: 56px;
+    padding-inline: 0.75rem;
+  }
+
+  .accountLinks .menuOnly {
+    display: none;
+  }
+
+  /* Links like their neighbours, although they are buttons. */
+  .header .accountButton,
   .header .listen {
     display: flex;
     gap: 0.4rem;
+    width: auto;
     min-height: 64px;
     padding: 0.4rem;
     border-color: transparent;
@@ -188,12 +273,25 @@
     white-space: nowrap;
   }
 
+  .header .listen > span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .header .stop {
+    display: none;
+  }
+
+  .header .accountButton:hover,
   .header .listen:hover {
     color: var(--link);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
+  .header .accountButton svg,
   .header .listen svg {
     width: 1.4rem;
     height: 1.4rem;
@@ -206,19 +304,8 @@
   }
 }
 
-/* With the listening button, a small computer has no room left for the name: the logo stays. */
-@container (min-width: 62.5rem) and (max-width: 67.99rem) {
-  .inner:has(.listen) .brandName {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-
 @container (min-width: 67rem) {
-  .inner:not(:has(.listen)) .link:not(.urgent) {
+  .links .link:not(.urgent) {
     padding-inline: 0.75rem;
   }
 }
