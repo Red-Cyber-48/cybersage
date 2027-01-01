@@ -119,4 +119,4 @@ Les faits et les numéros viennent de sites officiels (Banque de France, Service
 
 © 2026 Red-Cyber-48. Tous droits réservés. Ce projet n'est pas libre : le lire sur GitHub est permis, mais le copier, l'exécuter, le modifier ou le réutiliser demande un accord écrit. Voir [LICENSE](LICENSE).
 
-Projet étudiant, réalisé avec l'aide de l'IA. Ce site n'est pas un service officiel.
+Projet étudiant. Ce site n'est pas un service officiel.
