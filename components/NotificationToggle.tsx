@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 import {
+  BrowserRefusal,
   disableNotifications,
   enableNotifications,
   getNotificationStatus,
@@ -20,6 +21,7 @@ const texts = {
     blocked: "Les notifications sont bloquées dans les réglages de votre appareil. Demandez à un proche de les autoriser pour ce site.",
     install: "Sur iPhone et iPad, les notifications marchent quand le site est sur votre écran d’accueil.",
     installLink: "Voir comment faire",
+    refused: "Votre navigateur n’a pas réussi à activer les notifications. Essayez avec un autre navigateur, comme Chrome, Edge ou Firefox. Avec Brave, il faut d’abord autoriser « Services Google pour la messagerie push » dans ses réglages de confidentialité.",
     failed: "Cela n’a pas marché. Vérifiez votre connexion, puis réessayez.",
   },
   en: {
@@ -29,6 +31,7 @@ const texts = {
     blocked: "Notifications are blocked in your device settings. Ask someone close to allow them for this site.",
     install: "On an iPhone or iPad, notifications work once the site is on your home screen.",
     installLink: "See how to do it",
+    refused: "Your browser could not turn notifications on. Try another browser, such as Chrome, Edge or Firefox. With Brave, first allow “Use Google services for push messaging” in its privacy settings.",
     failed: "It did not work. Check your connection, then try again.",
   },
 };
@@ -39,14 +42,14 @@ type NotificationToggleProps = { lang: Lang; title?: string; reason: string };
 export function NotificationToggle({ lang, title, reason }: NotificationToggleProps) {
   const text = texts[lang];
   const [status, setStatus] = useState<NotificationStatus>("unsupported");
-  const [hasFailed, setHasFailed] = useState(false);
+  const [problem, setProblem] = useState<"refused" | "failed" | null>(null);
 
   useEffect(() => {
     void getNotificationStatus().then(setStatus);
   }, []);
 
   async function toggle() {
-    setHasFailed(false);
+    setProblem(null);
     try {
       if (status === "on") {
         await disableNotifications();
@@ -54,8 +57,8 @@ export function NotificationToggle({ lang, title, reason }: NotificationTogglePr
       } else {
         setStatus(await enableNotifications(lang));
       }
-    } catch {
-      setHasFailed(true);
+    } catch (error) {
+      setProblem(error instanceof BrowserRefusal ? "refused" : "failed");
     }
   }
 
@@ -79,7 +82,7 @@ export function NotificationToggle({ lang, title, reason }: NotificationTogglePr
           </button>
         </>
       )}
-      <p role="alert">{hasFailed && text.failed}</p>
+      <p role="alert">{problem && text[problem]}</p>
     </section>
   );
 }

@@ -36,14 +36,19 @@ function decodeKey(key: string): Uint8Array<ArrayBuffer> {
   return Uint8Array.from(atob(base64), (letter) => letter.charCodeAt(0));
 }
 
+/** The browser accepted the question, then could not reach its own notification service. */
+export class BrowserRefusal extends Error {}
+
 /** Must be called from a click: browsers refuse to ask the question otherwise. */
 export async function enableNotifications(lang: Lang): Promise<NotificationStatus> {
   if ((await Notification.requestPermission()) !== "granted") return getNotificationStatus();
   const registration = await navigator.serviceWorker.ready;
-  const subscription = await registration.pushManager.subscribe({
-    userVisibleOnly: true,
-    applicationServerKey: decodeKey(publicKey!),
-  });
+  const subscription = await registration.pushManager
+    .subscribe({ userVisibleOnly: true, applicationServerKey: decodeKey(publicKey!) })
+    .catch((error: unknown) => {
+      // Brave does this until a setting is changed. Without network, the cause is elsewhere.
+      throw navigator.onLine ? new BrowserRefusal(String(error)) : error;
+    });
   const { endpoint, keys } = subscription.toJSON();
   try {
     const supabase = await getSupabase();
