@@ -1,6 +1,6 @@
 # Faire connaître le site
 
-À lire quand le site est en ligne. Remplacez `ADRESSE-DU-SITE` par la vraie adresse.
+Le site est en ligne. À lire avant de le faire connaître.
 
 ## 1. Le faire lire par Google et Bing (une seule fois)
 
@@ -24,7 +24,7 @@ Les premières visites depuis Google arrivent rarement tout de suite : comptez p
 >
 > C'est un projet étudiant, sans publicité. Les conseils viennent de sites officiels, cités sur chaque fiche.
 >
-> Tout est expliqué ici, avec une page à imprimer : ADRESSE-DU-SITE/fr/presentation
+> Tout est expliqué ici, avec une page à imprimer : https://cybersage-prevention.vercel.app/fr/presentation
 >
 > Seriez-vous d'accord pour l'essayer avec un petit groupe ? Vos remarques m'aideraient beaucoup.
 >
@@ -40,4 +40,4 @@ Les premières visites depuis Google arrivent rarement tout de suite : comptez p
 
 ## 3. Message court, pour un proche
 
-> J'ai fait un site gratuit pour apprendre à éviter les arnaques. Peux-tu l'essayer cinq minutes, et me dire ce que tu ne comprends pas ? ADRESSE-DU-SITE
+> J'ai fait un site gratuit pour apprendre à éviter les arnaques. Peux-tu l'essayer cinq minutes, et me dire ce que tu ne comprends pas ? https://cybersage-prevention.vercel.app

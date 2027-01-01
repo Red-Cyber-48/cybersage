@@ -2,7 +2,7 @@
 
 Apprendre à reconnaître et à éviter les arnaques du quotidien, cinq minutes à la fois. En français et en anglais.
 
-**Adresse du site :** à ajouter après la mise en ligne sur Vercel.
+**Adresse du site :** https://cybersage-prevention.vercel.app
 
 ![Page d'accueil : un faux SMS à juger, et l'accès aux leçons](docs/screenshots/home.png)
 

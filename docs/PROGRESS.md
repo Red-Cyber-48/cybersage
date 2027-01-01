@@ -34,9 +34,11 @@
 - [ ] Faire relire l'anglais par une personne dont c'est la langue
 - [ ] Faire essayer le site par quelques personnes du public visé
 - [ ] Rendre le dépôt public (licence « tous droits réservés » dans `LICENSE`)
-- [ ] Importer le dépôt dans Vercel, puis ouvrir les comptes (voir `HANDOFF.md`)
+- [x] Importer le dépôt dans Vercel (1er janvier 2027)
+- [ ] Ouvrir les comptes (voir `HANDOFF.md`)
 - [ ] Brancher un service d'envoi d'e-mails avant d'ouvrir les comptes : c'est obligatoire (voir `HANDOFF.md`)
 - [ ] Mettre l'adresse de contact dans `CONTACT_EMAIL`, sur Vercel, et vérifier que Git Fork Protection est activé (voir `HANDOFF.md`)
 - [ ] Déclarer le site à Google et à Bing, puis écrire à trois ou quatre lieux (voir `DIFFUSION.md`)
-- [ ] Ajouter l'adresse du site dans le README et dans « About »
+- [x] Ajouter l'adresse du site dans le README
+- [ ] Ajouter l'adresse du site dans « About », sur GitHub
 - [ ] Vérifier qu'un nouveau push redéploie le site
