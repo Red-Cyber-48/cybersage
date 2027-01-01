@@ -37,7 +37,7 @@
 - [x] Importer le dépôt dans Vercel (1er janvier 2027)
 - [x] Ouvrir les comptes, et les essayer sur le vrai site : inscription, e-mail, numéro d'élève, leçon visible dans le suivi (1er janvier 2027)
 - [x] Réveil de la base tous les six jours par GitHub
-- [ ] Ajouter les deux clés de notification dans Vercel
+- [x] Notifications : clés dans Vercel, alerte d'un doute reçue pour de vrai dans Chrome sur ordinateur (1er janvier 2027)
 - [x] Créer la base Supabase à Paris, régler la connexion et l'envoi des e-mails (1er janvier 2027)
 - [x] Adresse de contact dans `CONTACT_EMAIL`, et Git Fork Protection activé
 - [ ] Déclarer le site à Google et à Bing, puis écrire à trois ou quatre lieux (voir `DIFFUSION.md`)
