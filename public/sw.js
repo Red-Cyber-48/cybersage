@@ -3,22 +3,11 @@
  * and displays the notifications.
  */
 
-const VERSION = new URL(self.location.href).searchParams.get("v") ?? "1";
-const CACHE = `cyber-sage-${VERSION}`;
+const PREFIX = "cyber-sage-";
 
-self.addEventListener("install", () => self.skipWaiting());
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    (async () => {
-      const names = await caches.keys();
-      await Promise.all(
-        names.filter((name) => name.startsWith("cyber-sage-") && name !== CACHE).map((name) => caches.delete(name)),
-      );
-      await self.clients.claim();
-    })(),
-  );
-});
+// A new version of this file waits until every tab is closed. Replacing the old one at once
+// can leave another open tab without an answer while it loads a page.
+self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
 /** Saves a page and the scripts, styles and fonts it uses. */
 async function savePage(cache, page) {
@@ -45,19 +34,25 @@ async function saveFile(cache, file) {
   await cache.put(file, response);
 }
 
+/** Each version of the site has its own copy. The old copy stays until the new one is complete. */
 self.addEventListener("message", (event) => {
-  if (event.data?.type !== "save-pages") return;
+  const { type, version, pages } = event.data ?? {};
+  if (type !== "save-pages" || !version) return;
   event.waitUntil(
     (async () => {
-      const cache = await caches.open(CACHE);
+      const name = PREFIX + version;
+      const cache = await caches.open(name);
       // One after the other: the visitor's own requests stay fast.
-      for (const page of event.data.pages) {
+      for (const page of pages) {
         try {
           await savePage(cache, page);
         } catch {
           // The network stopped: the next visit continues.
           return;
         }
+      }
+      for (const other of await caches.keys()) {
+        if (other.startsWith(PREFIX) && other !== name) await caches.delete(other);
       }
     })(),
   );
@@ -83,12 +78,11 @@ async function openPage(request, url) {
   try {
     return await fetch(request);
   } catch {
-    const cache = await caches.open(CACHE);
     const lang = url.pathname.startsWith("/en") ? "en" : "fr";
     const page = url.pathname === "/" ? "/fr" : url.pathname;
     return (
-      (await cache.match(page, { ignoreSearch: true, ignoreVary: true })) ??
-      (await cache.match(`/${lang}/hors-ligne`, { ignoreVary: true })) ??
+      (await caches.match(page, { ignoreSearch: true, ignoreVary: true })) ??
+      (await caches.match(`/${lang}/hors-ligne`, { ignoreVary: true })) ??
       Response.error()
     );
   }

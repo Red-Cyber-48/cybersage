@@ -66,6 +66,7 @@ GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans
 - **Les histoires** sont inventées, et la page le dit.
 - **Les couleurs ont un sens.** Un bleu pour agir, un rouge pour le danger, un vert pour le bon réflexe, un jaune pour ce qui est suspect. Les blocs ont la forme d'une bulle de message, comme le logo.
 - **Une seule ligne dans tout le site.** Vert : c'est fait. Bleu : vous êtes ici. Jaune : à revoir. Gris : pour plus tard. Les arrêts sont dans `components/Stop.tsx`, la page « Mon chemin » dans `components/LessonPath.tsx`, l'accueil dans `HomeNext.tsx` et `PathPreview.tsx`, les quatre parties d'une leçon dans `components/lesson/PartRail.tsx`. L'élève peut choisir ses leçons dans l'ordre qu'il veut : rien n'est bloqué.
+- **Une mise en ligne arrive toute seule chez les gens.** Une page restée ouverte compare sa version avec `/version.txt` quand la personne y revient (`lib/new-version.ts`). L'accueil se recharge ; ailleurs, c'est le prochain lien touché, pour ne jamais couper une leçon. `public/sw.js` ne doit pas utiliser `skipWaiting` : avec deux onglets ouverts, le second pouvait rester bloqué au rechargement.
 - **Pas de numéro payant.** Le serveur interbancaire d'opposition (0 892 705 705) est officiel, mais l'appel coûte 0,35 € la minute. Le site demande d'appeler sa banque, avec le numéro au dos de la carte, sur un relevé ou dans son application.
 
 ## Limites connues

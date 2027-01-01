@@ -33,12 +33,12 @@ export async function startOfflineMode(lang: Lang) {
   // In development, a saved copy would hide the latest changes.
   if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
   try {
-    // The version changes with each deployment, so the old copy is replaced.
-    const version = process.env.NEXT_PUBLIC_BUILD_ID;
-    await navigator.serviceWorker.register(`/sw.js?v=${version}`, { updateViaCache: "none" });
+    await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" });
     const registration = await navigator.serviceWorker.ready;
     registration.active?.postMessage({
       type: "save-pages",
+      // It changes with each deployment, so the old copy is replaced.
+      version: process.env.NEXT_PUBLIC_BUILD_ID,
       pages: offlinePages.map((page) => `/${lang}${page}`),
     });
   } catch {

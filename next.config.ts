@@ -28,14 +28,16 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+// Identifies each deployment. This file is read by several processes, which must agree on it.
+process.env.NEXT_PUBLIC_BUILD_ID ??=
+  process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? String(Date.now());
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Otherwise "next dev" writes an AGENTS.md file at the root of the project.
   agentRules: false,
-  // Identifies each deployment. The offline copy is renewed when it changes.
-  env: {
-    NEXT_PUBLIC_BUILD_ID: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? String(Date.now()),
-  },
+  // The offline copy and the pages left open are renewed when it changes.
+  env: { NEXT_PUBLIC_BUILD_ID: process.env.NEXT_PUBLIC_BUILD_ID },
   // Pages live under /fr and /en, so an unknown address has no layout: it needs its own page.
   experimental: { globalNotFound: true, agentUpgrade: false },
   async redirects() {
