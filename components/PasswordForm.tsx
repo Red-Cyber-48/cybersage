@@ -55,7 +55,7 @@ export function PasswordForm({ lang }: { lang: Lang }) {
       if (isRecovery) {
         await changePassword(value);
         const isSupervisor = accountStore.get().status === "supervisor";
-        router.push(toPath(lang, isSupervisor ? "/suivi" : "/mon-parcours"));
+        router.push(toPath(lang, isSupervisor ? "/suivi" : "/cours"));
       } else {
         await askNewPassword(value.trim(), lang);
         setStatus("sent");

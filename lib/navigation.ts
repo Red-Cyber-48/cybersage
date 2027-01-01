@@ -8,10 +8,11 @@ export type NavigationLink = {
   isUrgent?: boolean;
 };
 
-const lessons: NavigationLink = {
+/** The lessons and the progress, on one page. */
+const path: NavigationLink = {
   href: "/cours",
-  label: { fr: "Cours", en: "Lessons" },
-  icon: "book",
+  label: { fr: "Mon chemin", en: "My path" },
+  icon: "path",
 };
 const exercises: NavigationLink = {
   href: "/entrainement",
@@ -26,10 +27,9 @@ const doubt: NavigationLink = {
 
 /** The menu: one entry for each thing a person comes to do. */
 export const mainLinks: NavigationLink[] = [
-  lessons,
+  path,
   exercises,
   doubt,
-  { href: "/mon-parcours", label: { fr: "Mon parcours", en: "My progress" }, icon: "check" },
   {
     href: "/urgence",
     label: { fr: "Je me suis fait avoir", en: "I’ve been scammed" },
@@ -41,7 +41,7 @@ export const mainLinks: NavigationLink[] = [
 /** The bar at the bottom of a phone. The words are short: four must fit side by side. */
 export const tabs: NavigationLink[] = [
   { href: "/", label: { fr: "Accueil", en: "Home" }, icon: "home" },
-  lessons,
+  path,
   exercises,
   { ...doubt, label: { fr: "Un doute", en: "Doubt" } },
 ];

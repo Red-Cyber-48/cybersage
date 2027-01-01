@@ -1,0 +1,71 @@
+/* Four large stops on the same line. */
+.channels {
+  position: relative;
+  display: grid;
+  gap: 0.8rem;
+  max-width: 34rem;
+  margin-bottom: 1.5rem;
+}
+
+.channels::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  bottom: 2rem;
+  left: 2.2rem;
+  width: 0.8rem;
+  background: var(--path-later);
+}
+
+.channel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 1.2rem;
+  align-items: center;
+  min-height: 4.6rem;
+  padding: 0.7rem 1.2rem;
+  border: 3px solid var(--text);
+  border-radius: 1.4rem 1.4rem 1.4rem 0.35rem;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.channel:hover {
+  border-color: var(--link);
+  background: var(--sky);
+  text-decoration: underline;
+}
+
+.icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--link);
+}
+
+.arrow {
+  color: var(--link);
+}
+
+@container (max-width: 15rem) {
+  .channel {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding-inline: 0.8rem;
+  }
+
+  .icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .arrow {
+    display: none;
+  }
+}

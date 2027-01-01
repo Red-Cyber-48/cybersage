@@ -14,8 +14,8 @@
   align-items: center;
   min-height: 5.4rem;
   padding: 0.9rem 1rem;
-  border: 2px solid var(--line);
-  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+  border: 3px solid var(--text);
+  border-radius: 1.4rem 1.4rem 1.4rem 0.35rem;
   background: var(--page);
   color: var(--text);
   line-height: 1.3;

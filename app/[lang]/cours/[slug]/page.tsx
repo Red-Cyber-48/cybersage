@@ -46,7 +46,7 @@ export default async function LessonPage({ params }: PageProps<"/[lang]/cours/[s
       <StructuredData items={describeLesson(lang, scam, skills[lang][slug])} />
       <Link href={toPath(lang, "/cours")} className="back-link">
         <Icon name="arrow" />
-        {lang === "fr" ? "Toutes les leçons" : "All the lessons"}
+        {lang === "fr" ? "Tout mon chemin" : "My whole path"}
       </Link>
       <Lesson
         lang={lang}

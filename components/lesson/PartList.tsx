@@ -1,7 +1,7 @@
 import type { Lang } from "@/lib/i18n";
 import { partIds } from "@/lib/lesson-steps";
 import { Icon, type IconName } from "../icons";
-import { DoMark, IconMark } from "../marks";
+import { Stop } from "../Stop";
 import styles from "./PartList.module.css";
 
 export const partTexts = {
@@ -24,7 +24,7 @@ const texts = {
   en: { done: "Done", now: "To do now", later: "Later" },
 };
 
-const icons: Record<(typeof partIds)[number], IconName> = {
+export const partIcons: Record<(typeof partIds)[number], IconName> = {
   understand: "people",
   spot: "search",
   react: "hand",
@@ -38,7 +38,7 @@ type PartListProps = {
   onOpen: (part: number) => void;
 };
 
-/** The map of the lesson: what is done, what to do now, what comes later. */
+/** The four stops of the lesson: what is done, what to do now, what comes later. */
 export function PartList({ lang, current, onOpen }: PartListProps) {
   return (
     <ol className={styles.parts}>
@@ -47,12 +47,8 @@ export function PartList({ lang, current, onOpen }: PartListProps) {
         const state = index < current ? "done" : index === current ? "now" : "later";
         const content = (
           <>
-            {state === "done" ? (
-              <DoMark className={styles.mark} />
-            ) : (
-              <IconMark icon={icons[id]} className={styles.mark} />
-            )}
-            <span>
+            <Stop icon={partIcons[id]} state={state} />
+            <span className={styles.words}>
               <span className={styles.title}>
                 {index + 1}. {title}
               </span>

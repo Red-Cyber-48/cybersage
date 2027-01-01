@@ -4,8 +4,8 @@ import type { Lang } from "@/lib/i18n";
 import { partIds } from "@/lib/lesson-steps";
 import { toPath } from "@/lib/navigation";
 import { Icon } from "../icons";
-import { DoMark } from "../marks";
 import { partTexts } from "./PartList";
+import { PartRail } from "./PartRail";
 import styles from "./PartPause.module.css";
 
 const texts = {
@@ -38,12 +38,10 @@ export function PartPause({ lang, part, remember, headingRef, onNext }: PartPaus
   const text = texts[lang];
   return (
     <>
-      <div className={styles.done}>
-        <DoMark className={styles.mark} />
-        <h2 ref={headingRef} tabIndex={-1}>
-          {text.done(part + 1)}
-        </h2>
-      </div>
+      <PartRail lang={lang} part={part + 1} />
+      <h2 ref={headingRef} tabIndex={-1} className={styles.done}>
+        {text.done(part + 1)}
+      </h2>
       <div className={styles.remember}>
         <h3>{text.remember}</h3>
         <p>{remember}</p>

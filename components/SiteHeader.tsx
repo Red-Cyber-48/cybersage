@@ -23,7 +23,7 @@ const accountTexts = {
   en: { button: "My account", manage: "Manage my account", signIn: "Sign in" },
 };
 
-/** People who follow students see their own space instead of "My progress". */
+/** Only for the people who follow students. */
 const followUpLink: NavigationLink = {
   href: "/suivi",
   label: { fr: "Mon suivi", en: "My follow-up" },
@@ -36,9 +36,10 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   const account = accountStore.use();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const links = mainLinks.map((link) =>
-    link.href === "/mon-parcours" && account.status === "supervisor" ? followUpLink : link,
-  );
+  const links =
+    account.status === "supervisor"
+      ? mainLinks.flatMap((link) => (link.isUrgent ? [followUpLink, link] : [link]))
+      : mainLinks;
 
   return (
     <header

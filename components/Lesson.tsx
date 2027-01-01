@@ -20,13 +20,13 @@ import { useStudyTime } from "@/lib/use-study-time";
 import { AnswerResult } from "./AnswerResult";
 import { Icon, type IconName } from "./icons";
 import { FullScreen } from "./lesson/FullScreen";
-import { PartList, partTexts } from "./lesson/PartList";
+import { PartList } from "./lesson/PartList";
 import { PartPause } from "./lesson/PartPause";
+import { PartRail } from "./lesson/PartRail";
 import pauseStyles from "./lesson/PartPause.module.css";
 import { DoMark, IconMark, NeverMark } from "./marks";
 import { MessageMock } from "./MessageMock";
-import { NextLesson } from "./NextLesson";
-import { ShareButton } from "./ShareButton";
+import { LessonSuccess } from "./LessonSuccess";
 import { StepBar } from "./StepBar";
 import styles from "./Lesson.module.css";
 
@@ -35,7 +35,6 @@ const texts = {
     duration: "Environ cinq minutes. Vous pouvez faire une pause à tout moment.",
     durationFull: "Quatre petites parties. Faites-en une seule, ou continuez si vous en avez envie.",
     plan: "Au programme",
-    partOf: (part: number, title: string) => `Partie ${part} sur 4 : ${title}`,
     remember: "À retenir",
     questions: "Trois questions",
     start: "Commencer",
@@ -59,20 +58,15 @@ const texts = {
     seeResult: "Voir mon résultat",
     score: (score: number, total: number) =>
       `${score} ${score > 1 ? "bonnes réponses" : "bonne réponse"} sur ${total}`,
-    passed: "Leçon validée. Vous savez maintenant :",
     failed: "Ce n’est pas grave, ces pièges sont faits pour tromper. Relisez la leçon, puis réessayez.",
     readAgain: "Relire la leçon",
     tryAgain: "Refaire les questions",
-    diploma: "Voir mon diplôme",
-    share: "Partager",
-    shareText: (skill: string) => `J’ai appris à ${skill} avec Cyber-Sage. Et vous ?`,
     sheet: "Lire la fiche complète",
   },
   en: {
     duration: "About five minutes. You can take a break at any time.",
     durationFull: "Four small parts. Do just one, or carry on if you feel like it.",
     plan: "In this lesson",
-    partOf: (part: number, title: string) => `Part ${part} of 4: ${title}`,
     remember: "To remember",
     questions: "Three questions",
     start: "Start",
@@ -96,13 +90,9 @@ const texts = {
     seeResult: "See my result",
     score: (score: number, total: number) =>
       `${score} right ${score === 1 ? "answer" : "answers"} out of ${total}`,
-    passed: "Lesson passed. You now know how to:",
     failed: "Never mind, these traps are made to fool people. Read the lesson again, then have another try.",
     readAgain: "Read the lesson again",
     tryAgain: "Answer the questions again",
-    diploma: "See my certificate",
-    share: "Share",
-    shareText: (skill: string) => `I have learned how to ${skill} with Cyber-Sage. How about you?`,
     sheet: "Read the full sheet",
   },
 };
@@ -276,32 +266,20 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
     return (
       <div className={styles.lesson}>
         {pageTitle}
-        <h2 ref={headingRef} tabIndex={-1} className={styles.score}>
-          {text.score(score, QUESTION_COUNT)}
-        </h2>
         {hasPassed ? (
-          <>
-            <p className={styles.skill}>
-              <DoMark className={styles.mark} />
-              <span>
-                {text.passed} <strong>{skill}</strong>.
-              </span>
-            </p>
-            <NextLesson lang={lang} titles={titles} />
-            <div className="button-row">
-              <Link href={toPath(lang, `/diplome/${scam.slug}`)} className="button button-secondary">
-                {text.diploma}
-              </Link>
-              <ShareButton
-                lang={lang}
-                label={text.share}
-                text={text.shareText(skill)}
-                path={toPath(lang, `/cours/${scam.slug}`)}
-              />
-            </div>
-          </>
+          <LessonSuccess
+            lang={lang}
+            slug={scam.slug}
+            skill={skill}
+            score={text.score(score, QUESTION_COUNT)}
+            titles={titles}
+            headingRef={headingRef}
+          />
         ) : (
           <>
+            <h2 ref={headingRef} tabIndex={-1} className={styles.score}>
+              {text.score(score, QUESTION_COUNT)}
+            </h2>
             <p>{text.failed}</p>
             <div className="button-row">
               <button type="button" className="button" onClick={() => goTo(0)}>
@@ -338,11 +316,7 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
       <div className={styles.lesson}>
         {pageTitle}
         {steps ? (
-          <StepBar
-            label={text.partOf(4, partTexts[lang].check.title)}
-            step={questionIndex + 1}
-            total={QUESTION_COUNT}
-          />
+          <PartRail lang={lang} part={3} done={questionIndex / QUESTION_COUNT} />
         ) : (
           <StepBar label={text.question(questionIndex + 1, QUESTION_COUNT)} step={step + 1} total={total} />
         )}
@@ -362,7 +336,6 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
 
   if (steps) {
     const current = steps[step];
-    const title = partTexts[lang][partIds[current.part]].title;
     if (current.kind === "pause") {
       return (
         <div className={styles.lesson}>
@@ -380,7 +353,7 @@ export function Lesson({ lang, scam, easy, full, questions, skill, titles }: Les
     return (
       <div className={styles.lesson}>
         {pageTitle}
-        <StepBar label={text.partOf(current.part + 1, title)} step={current.index + 1} total={current.count} />
+        <PartRail lang={lang} part={current.part} done={current.index / current.count} />
         {/* The key starts each exercise afresh. */}
         <FullScreen
           key={step}

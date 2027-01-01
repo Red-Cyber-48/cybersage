@@ -21,7 +21,7 @@ import { countPassed, getAttempts, getBestResult, getSkillState, sumSeconds } fr
 import { useDoubts } from "@/lib/use-doubts";
 import { ConfirmButton } from "../ConfirmButton";
 import { Icon } from "../icons";
-import { stateIcons } from "../LessonList";
+import { stateIcons } from "../state-icons";
 import { DoubtInbox } from "./DoubtInbox";
 import { FollowUpGate } from "./FollowUpGate";
 import { StudentCard } from "./StudentCard";

@@ -1,42 +1,18 @@
-.card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1rem;
-  align-items: center;
-  max-width: 34rem;
-  margin: 1.2rem 0;
-  padding: 1.1rem;
-  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
-  background: var(--sky);
-}
-
-:global([data-theme="contrast"]) .card {
-  border: 2px solid #fff;
-}
-
-.mark {
-  width: 4rem;
-}
-
-.words {
-  display: grid;
-  gap: 0.2rem;
+.next p {
   margin: 0;
   line-height: 1.25;
 }
 
-.words strong {
-  font-size: 1.4rem;
+.next .label {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.next .title {
+  max-width: 20em;
+  margin: 0.2rem 0 0.9rem;
+  font-size: 1.45rem;
   font-weight: 800;
   line-height: 1.15;
-}
-
-.action {
-  grid-column: 1 / -1;
-}
-
-@container (max-width: 19rem) {
-  .mark {
-    width: 2.8rem;
-  }
+  text-wrap: balance;
 }

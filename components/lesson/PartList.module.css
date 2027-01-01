@@ -1,22 +1,40 @@
 .parts {
-  display: grid;
-  gap: 0.7rem;
+  --stop: 4rem;
   max-width: 36rem;
-  margin: 1.2rem 0 2rem;
+  margin: 1.4rem 0 2.2rem;
   padding: 0;
   list-style: none;
 }
 
+.parts li {
+  position: relative;
+  padding-bottom: 1.3rem;
+}
+
+.parts li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--stop) / 2);
+  left: calc(var(--stop) / 2 - 0.4rem);
+  width: 0.8rem;
+  height: 100%;
+  background: var(--path-later);
+}
+
+.parts .done:not(:last-child)::before {
+  background: var(--path-done);
+}
+
 .part {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 1rem;
   align-items: center;
   width: 100%;
-  padding: 0.9rem 1rem;
-  border: 2px solid var(--line);
-  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
-  background: var(--page);
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--text);
   font: inherit;
   line-height: 1.3;
@@ -27,34 +45,17 @@ button.part {
   cursor: pointer;
 }
 
-button.part:hover {
-  border-color: var(--link);
-}
-
 button.part:hover .title {
   text-decoration: underline;
 }
 
-.part > span {
+.words {
   display: grid;
-  gap: 0.15rem;
-}
-
-.now .part {
-  border-color: var(--link);
-  background: var(--sky);
-}
-
-.later .part {
-  border-style: dashed;
-}
-
-.mark {
-  width: 3.2rem;
+  gap: 0.1rem;
 }
 
 .title {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 800;
 }
 
@@ -68,9 +69,15 @@ button.part:hover .title {
 }
 
 @container (max-width: 15rem) {
+  .parts {
+    --stop: 3rem;
+  }
+
   .part {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-    padding: 0.6rem;
+    gap: 0.6rem;
+  }
+
+  .arrow {
+    display: none;
   }
 }

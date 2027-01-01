@@ -15,7 +15,7 @@ const texts = {
     title: "Mon espace de suivi",
     signedOut: "Connectez-vous pour voir les progrès des personnes que vous accompagnez.",
     how: "Comment ça marche ?",
-    student: "Cet espace est pour les proches et les établissements. Vos progrès à vous sont dans « Mon parcours ».",
+    student: "Cet espace est pour les proches et les établissements. Vos progrès à vous sont dans « Mon chemin ».",
     myProgress: "Ouvrir mon parcours",
     loading: "Chargement…",
     failed: "Pas de réponse. Vérifiez votre connexion, puis réessayez.",
@@ -26,7 +26,7 @@ const texts = {
     title: "My follow-up space",
     signedOut: "Sign in to see the progress of the people you help.",
     how: "How does it work?",
-    student: "This space is for relatives and organisations. Your own progress is in “My progress”.",
+    student: "This space is for relatives and organisations. Your own progress is in “My path”.",
     myProgress: "Open my progress",
     loading: "Loading…",
     failed: "No answer. Check your connection, then try again.",
@@ -70,7 +70,7 @@ export function FollowUpGate({ lang, isHome = false, isOpenToAll = false, childr
         <h1>{text.title}</h1>
         <p className="lead prose">{isStudent ? text.student : text.signedOut}</p>
         {isStudent ? (
-          <Link href={toPath(lang, "/mon-parcours")} className="button">
+          <Link href={toPath(lang, "/cours")} className="button">
             {text.myProgress}
           </Link>
         ) : (

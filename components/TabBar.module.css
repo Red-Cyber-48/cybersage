@@ -8,7 +8,8 @@
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Each place takes what its word needs. */
+  grid-template-columns: repeat(4, auto);
   margin: 0;
   padding: 0.3rem 0.2rem;
   border-top: 2px solid var(--line);
@@ -23,7 +24,7 @@
   padding-block: 0.2rem;
   color: var(--text);
   /* Follows the text size, but the four words always fit on one line. */
-  font-size: min(1rem, 5.1cqi);
+  font-size: min(1rem, 4.5cqi);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
@@ -34,7 +35,7 @@
   box-sizing: content-box;
   width: 1.6em;
   height: 1.6em;
-  padding: 0.15em 0.8em;
+  padding: 0.15em 0.7em;
   border-radius: 1.2em;
 }
 

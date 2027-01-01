@@ -22,11 +22,13 @@ export function switchLang(pathname: string, lang: Lang): string {
 }
 
 export function formatDate(date: string | Date, lang: Lang): string {
-  return new Date(date).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", {
+  const text = new Date(date).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
+  // In French, the first day of the month is written "1er".
+  return lang === "fr" ? text.replace(/^1 /, "1er ") : text;
 }
 
 /** "45 min", "1 h 05". Anything shorter than a minute counts as one, once started. */

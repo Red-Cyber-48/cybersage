@@ -7,7 +7,7 @@ import type { Student } from "@/lib/follow-up";
 import type { Lang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 import { getBestResult, getSkillState } from "@/lib/progress";
-import { stateIcons } from "../LessonList";
+import { stateIcons } from "../state-icons";
 import { Icon } from "../icons";
 import styles from "./GradeBook.module.css";
 

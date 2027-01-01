@@ -1,0 +1,115 @@
+/* Green from one side of the screen to the other. */
+.success {
+  position: relative;
+  isolation: isolate;
+  margin-top: 0.3rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.2rem;
+  color: #fff;
+}
+
+.success::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -50vw;
+  background: var(--green);
+}
+
+.picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 12rem;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  overflow: visible;
+  translate: -50% 0;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 18;
+}
+
+.ahead {
+  opacity: 0.3;
+}
+
+.tick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 8.4rem;
+  height: 8.4rem;
+  margin-top: 1.6rem;
+  border: 0.45rem solid var(--green);
+  border-radius: 30% 30% 30% 7%;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.tickIcon {
+  width: 4.4rem;
+  height: 4.4rem;
+}
+
+.success h2 {
+  margin: 1rem 0 0.7rem;
+  font-size: clamp(2rem, 1.3rem + 4vw, 3.2rem);
+  line-height: 1.05;
+}
+
+.words {
+  max-width: 32rem;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 32rem;
+  min-height: 4.2rem;
+  margin: 1.4rem 0 1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.next strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.next:hover strong {
+  text-decoration: underline;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* On green, the two other buttons are only outlined. */
+.success .more a,
+.success .more button {
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+}
+
+.success :focus-visible {
+  outline-color: #fff;
+  box-shadow: none;
+}

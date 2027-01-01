@@ -20,6 +20,7 @@ import { DoubtAnswers } from "./DoubtAnswers";
 import { DoubtResult } from "./DoubtResult";
 import { Icon } from "./icons";
 import { StepBar } from "./StepBar";
+import styles from "./DoubtTool.module.css";
 
 const texts = {
   fr: {
@@ -162,20 +163,23 @@ export function DoubtTool({ lang }: { lang: Lang }) {
           <h2 ref={headingRef} tabIndex={-1} style={{ marginTop: 0 }}>
             {text.channel}
           </h2>
-          {channels[lang].map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              className="choice"
-              onClick={() => {
-                setChannel(option.id);
-                goTo("requests");
-              }}
-            >
-              <Icon name={option.id} />
-              {option.question}
-            </button>
-          ))}
+          <div className={styles.channels}>
+            {channels[lang].map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                className={styles.channel}
+                onClick={() => {
+                  setChannel(option.id);
+                  goTo("requests");
+                }}
+              >
+                <Icon name={option.id} className={styles.icon} />
+                {option.question}
+                <Icon name="arrow" className={styles.arrow} />
+              </button>
+            ))}
+          </div>
           <div className="button-row">
             <button type="button" className="button button-secondary" onClick={() => goTo("ask")}>
               <Icon name="people" />

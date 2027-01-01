@@ -80,6 +80,15 @@ export function getSkillState(results: Result[], slug: string, now = new Date())
   return getLessonsToReview(results, [slug], now).length > 0 ? "to-review" : "acquired";
 }
 
+/** A lesson on the line: behind, where the person is, worth seeing again, or still to come. */
+export type StopState = "done" | "now" | "review" | "later";
+
+export function getStopState(results: Result[], slug: string, nextSlug?: string): StopState {
+  if (slug === nextSlug) return "now";
+  const skill = getSkillState(results, slug);
+  return skill === "to-review" ? "review" : skill === "acquired" ? "done" : "later";
+}
+
 export type LessonState = "todo" | "started" | "retry" | "passed";
 
 export function getLessonState(progress: Progress, slug: string): LessonState {

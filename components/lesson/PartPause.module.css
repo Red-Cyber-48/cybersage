@@ -1,17 +1,7 @@
-.done {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.done h2 {
+/* ".done" alone would lose against the headings of Lesson.module.css. */
+h2.done {
   margin: 0;
   font-size: 1.9rem;
-}
-
-.mark {
-  flex: none;
-  width: 4rem;
 }
 
 /* The yellow note to keep in mind. */
@@ -48,12 +38,6 @@
 
 /* Very large text on a small phone. */
 @container (max-width: 15rem) {
-  .done {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.6rem;
-  }
-
   .remember {
     padding: 1rem;
   }

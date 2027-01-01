@@ -106,7 +106,7 @@ export function SignUpForm({ lang }: { lang: Lang }) {
   }, [role, isSent]);
 
   const openSpace = () =>
-    router.push(toPath(lang, role === "learner" ? "/mon-parcours" : "/suivi"));
+    router.push(toPath(lang, role === "learner" ? "/cours" : "/suivi"));
 
   /**
    * The e-mail is often opened on a phone while this page waits on a computer.

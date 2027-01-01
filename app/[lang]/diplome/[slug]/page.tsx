@@ -8,8 +8,8 @@ import { toLang } from "@/lib/i18n";
 import { toPath } from "@/lib/navigation";
 
 const texts = {
-  fr: { title: "Mon diplôme", back: "Mon parcours" },
-  en: { title: "My certificate", back: "My progress" },
+  fr: { title: "Mon diplôme", back: "Mon chemin" },
+  en: { title: "My certificate", back: "My path" },
 };
 
 export const dynamicParams = false;
@@ -30,7 +30,7 @@ export default async function DiplomaPage({ params }: PageProps<"/[lang]/diplome
   const lang = toLang(langParam);
   return (
     <div className="container page-main">
-      <Link href={toPath(lang, "/mon-parcours")} className="back-link no-print">
+      <Link href={toPath(lang, "/cours")} className="back-link no-print">
         <Icon name="arrow" />
         {texts[lang].back}
       </Link>

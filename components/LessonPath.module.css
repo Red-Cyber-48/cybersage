@@ -1,0 +1,224 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 4rem;
+}
+
+.path {
+  --stop: 4.2rem;
+  max-width: 30rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* "--x" is the middle of this stop, "--next" the middle of the next one. */
+.step {
+  position: relative;
+  padding-bottom: 3.1rem;
+}
+
+.step:last-child {
+  padding-bottom: 2rem;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--stop);
+  /* The words start after the stop, wherever it is. */
+  padding-left: calc(var(--x) + var(--stop) / 2 + 0.7rem);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.right .link {
+  justify-content: flex-end;
+  padding-right: calc(100% - var(--x) + var(--stop) / 2 + 0.7rem);
+  padding-left: 0;
+  text-align: right;
+}
+
+/* ".link" gives this rule priority over the one of Stop. */
+.link .stop {
+  position: absolute;
+  top: 0;
+  left: calc(var(--x) - var(--stop) / 2);
+}
+
+.name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a.link:hover .name {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.state {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.line {
+  position: absolute;
+  top: calc(var(--stop) / 2);
+  left: min(var(--x), var(--next));
+  width: max(var(--x) - var(--next), var(--next) - var(--x));
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--path-later);
+  stroke-width: 0.8rem;
+}
+
+.line path {
+  vector-effect: non-scaling-stroke;
+}
+
+.lineDone {
+  stroke: var(--path-done);
+}
+
+.toLeft {
+  transform: scaleX(-1);
+}
+
+.here {
+  --stop: 5.2rem;
+}
+
+.here .name {
+  color: var(--link);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin-top: 0.8rem;
+  padding: 1.1rem;
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+  background: var(--sky);
+}
+
+:global([data-theme="contrast"]) .card {
+  border: 2px solid #fff;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 30rem;
+  padding: 1.1rem 1.2rem;
+  border: 3px solid var(--text);
+  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+}
+
+.end h2,
+.end p {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.end h2 {
+  font-size: 1.3rem;
+}
+
+.end a {
+  margin-top: 0.6rem;
+}
+
+.endIcon {
+  width: 3rem;
+  height: 3rem;
+}
+
+.aside h2 {
+  margin-top: 2.5rem;
+}
+
+.diplomas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.3rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.diplomas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  font-weight: 700;
+}
+
+/* A narrow screen, or very large text: the line goes straight down. */
+@container (max-width: 16.5rem) {
+  .step {
+    --x: 1.7rem !important;
+    --next: 1.7rem !important;
+    padding-bottom: 1.8rem;
+  }
+
+  .path,
+  .here {
+    --stop: 3.4rem;
+  }
+
+  .right .link {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(var(--x) + var(--stop) / 2 + 0.7rem);
+    text-align: left;
+  }
+
+  .line {
+    display: none;
+  }
+
+  .step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 1.7rem;
+    left: 1.35rem;
+    width: 0.7rem;
+    height: 100%;
+    background: var(--path-later);
+  }
+
+  .step:has(.lineDone)::before {
+    background: var(--path-done);
+  }
+
+  .end {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@container (min-width: 50rem) {
+  .page {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  }
+
+  .aside h2:first-child {
+    margin-top: 0.6rem;
+  }
+}

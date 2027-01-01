@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       { source: "/", destination: "/fr", permanent: false },
+      // The progress is now on the same page as the lessons.
+      { source: "/:lang(fr|en)/mon-parcours", destination: "/:lang/cours", permanent: true },
     ];
   },
   async headers() {

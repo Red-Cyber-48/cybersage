@@ -23,6 +23,9 @@
   --green-soft: #e6f4ec;
   --yellow: #ffd84a;
   --yellow-soft: #fff5d1;
+  /* The line that runs through the site: behind, and ahead. */
+  --path-done: #0b6540;
+  --path-later: #d3d6dd;
   /* Text on yellow stays dark in every theme. */
   --ink: #17181c;
   /* Text column: lines stay under 70 characters. */
@@ -47,6 +50,8 @@
   --red-soft: #3a171c;
   --green-soft: #12301f;
   --yellow-soft: #37300f;
+  --path-done: #2c9a69;
+  --path-later: #3b3e48;
 }
 
 :root[data-theme="contrast"] {
@@ -68,6 +73,8 @@
   --green: #074a2e;
   --green-soft: #000;
   --yellow-soft: #000;
+  --path-done: #fff;
+  --path-later: #767676;
 }
 
 :root[data-text-size="large"] {
@@ -130,6 +137,8 @@ table {
 
 main {
   display: block;
+  /* Bands of colour and lines go from one side of the screen to the other. */
+  overflow-x: clip;
 }
 
 .page-main {

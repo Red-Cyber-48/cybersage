@@ -131,7 +131,7 @@ export function SignInForm({ lang }: { lang: Lang }) {
     run("number", async () => {
       const { status } = await redeemCode(number);
       if (status !== "ok") return status as ErrorId;
-      router.push(toPath(lang, "/mon-parcours"));
+      router.push(toPath(lang, "/cours"));
       return null;
     });
 
@@ -146,7 +146,7 @@ export function SignInForm({ lang }: { lang: Lang }) {
         throw problem;
       }
       const isSupervisor = accountStore.get().status === "supervisor";
-      router.push(toPath(lang, isSupervisor ? "/suivi" : "/mon-parcours"));
+      router.push(toPath(lang, isSupervisor ? "/suivi" : "/cours"));
       return null;
     });
 
@@ -198,7 +198,7 @@ export function SignInForm({ lang }: { lang: Lang }) {
       {isSignedIn && (
         <p className="lead">
           {text.already}{" "}
-          <Link href={toPath(lang, account.status === "student" ? "/mon-parcours" : "/suivi")}>
+          <Link href={toPath(lang, account.status === "student" ? "/cours" : "/suivi")}>
             {text.continue}
           </Link>
         </p>

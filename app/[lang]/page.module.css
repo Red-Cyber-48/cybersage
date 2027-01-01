@@ -1,97 +1,121 @@
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-  padding-top: clamp(1.5rem, 5vw, 3.5rem);
+/* Keeps the band of colour behind the words, but above the page. */
+.home {
+  isolation: isolate;
+}
+
+.intro {
+  position: relative;
+  padding: clamp(1.4rem, 5vw, 2.5rem) 0 4.2rem;
+}
+
+/* A band of colour from one side of the screen to the other. */
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: var(--sky);
 }
 
 .intro h1 {
-  max-width: none;
-  font-size: clamp(1.7rem, 0.9rem + 4vw, 3.4rem);
-  line-height: 1.08;
+  max-width: 12em;
+  margin-bottom: 0.7rem;
+  font-size: clamp(2rem, 1.2rem + 5vw, 3.8rem);
+  line-height: 1.03;
 }
 
 .intro .lead {
   max-width: 30rem;
+  margin-bottom: 1.2rem;
 }
 
-.try {
-  padding: clamp(1rem, 4vw, 1.8rem);
-  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
-  background: var(--sky);
-}
-
-:global([data-theme="contrast"]) .try {
-  border: 2px solid #fff;
-}
-
-.actions {
+.help {
   display: grid;
-  gap: 1rem;
-  margin: 3rem 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 30rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.actions a {
-  display: grid;
-  gap: 0.3rem;
-  align-content: end;
+.help a {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
   height: 100%;
-  min-height: 9rem;
-  padding: 1.3rem 1.5rem;
+  min-height: 5rem;
+  padding: 0.7rem 0.9rem;
   border: 2px solid var(--button-border);
-  border-radius: 1.2rem 1.2rem 1.2rem 0.3rem;
-  color: inherit;
-  line-height: 1.35;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+  font-weight: 700;
+  line-height: 1.2;
   text-decoration: none;
 }
 
-.name {
-  font-size: 1.6rem;
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.actions a:hover .name {
+.help a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 0.1em;
-  text-underline-offset: 0.15em;
 }
 
-.icon {
-  width: 2.4rem;
-  height: 2.4rem;
-  margin-bottom: 0.4rem;
-}
-
-.doubt a {
+.doubt {
   background: var(--yellow);
   color: var(--ink);
 }
 
-.practise a {
-  background: var(--blue);
+.urgent {
+  background: var(--red);
   color: #fff;
 }
 
-.urgent a {
-  border-color: var(--red);
-  color: var(--text);
+/* A stop on the left, what it is about on the right, the line behind. */
+.item {
+  --stop: 4rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--stop) minmax(0, 1fr);
+  gap: 0 1rem;
+  padding-bottom: 2.8rem;
 }
 
-.urgent .icon {
-  color: var(--red);
+.item::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--stop) / 2);
+  left: calc(var(--stop) / 2 - 0.4rem);
+  width: 0.8rem;
+  height: 100%;
+  background: var(--path-later);
 }
 
-:global([data-theme="dark"]) .urgent a,
-:global([data-theme="contrast"]) .urgent a {
-  border-color: #ff8b97;
+.next {
+  margin-top: -1.6rem;
 }
 
-:global([data-theme="dark"]) .urgent .icon,
-:global([data-theme="contrast"]) .urgent .icon {
-  color: inherit;
+.arrival {
+  position: absolute;
+  top: -1.9rem;
+  right: calc(50% - 50vw - 1rem);
+  left: calc(var(--stop) / 2);
+  width: calc(50% + 50vw + 1rem - var(--stop) / 2);
+  height: calc(1.9rem + var(--stop) / 2);
+  overflow: visible;
+  fill: none;
+  stroke: var(--path-done);
+  stroke-width: 0.8rem;
+}
+
+.arrival path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Nothing is behind yet: the line has the colour of "you are here". */
+.departure {
+  stroke: var(--blue);
+}
+
+.next > div {
+  padding-top: 2.1rem;
 }
 
 .others {
@@ -104,20 +128,75 @@
   margin-top: 0;
 }
 
-@container (min-width: 50rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 4rem;
-    align-items: center;
+/* Very large text on a small phone: the words need the whole width. */
+@container (max-width: 15rem) {
+  .item {
+    --stop: 3rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .item::before {
+    display: none;
+  }
+
+  .next > div {
+    padding-top: 0.5rem;
+  }
+
+  .help {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (min-width: 50rem) {
   .others {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 4rem;
   }
+}
 
-  /* The doubt comes first and takes more room: it is the urgent need. */
-  .actions {
-    grid-template-columns: 2fr 1.2fr 1.2fr;
+/* A computer: the line lies down, below (see PathPreview.module.css). */
+@container (min-width: 62.5rem) {
+  .top {
+    background: var(--sky);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+    grid-template-rows: auto 1fr;
+    gap: 0 4rem;
+    padding-block: 3rem 2.6rem;
+  }
+
+  .intro {
+    padding: 0;
+  }
+
+  .intro::before,
+  .help,
+  .item::before,
+  .item .stop,
+  .arrival {
+    display: none;
+  }
+
+  .item {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .next > div {
+    padding-top: 0.6rem;
+  }
+
+  .try {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: start;
+    padding: 1.4rem;
+    border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
+    background: var(--page);
   }
 }

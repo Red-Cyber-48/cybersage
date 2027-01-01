@@ -1,0 +1,157 @@
+/* On a phone: the next stops, under the exercise of the home page. */
+.stops {
+  --stop: 4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stops li {
+  display: none;
+  position: relative;
+}
+
+.stops .near {
+  display: block;
+  padding-bottom: 1.1rem;
+}
+
+.near::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--stop) / 2);
+  left: calc(var(--stop) / 2 - 0.4rem);
+  width: 0.8rem;
+  height: 100%;
+  background: var(--path-later);
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.link:hover .name {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.here {
+  display: block;
+  color: var(--link);
+}
+
+.line,
+.before {
+  display: none;
+}
+
+.all {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 56px;
+  margin-left: 5rem;
+  font-weight: 700;
+}
+
+@container (max-width: 15rem) {
+  .stops {
+    --stop: 3rem;
+  }
+
+  .near::before {
+    display: none;
+  }
+
+  .all {
+    margin-left: 0;
+  }
+}
+
+/* On a computer: the line crosses the whole screen, in gentle waves. */
+@container (min-width: 62.5rem) {
+  .stops {
+    --stop: 4.4rem;
+    --wave: 2.4rem;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin-top: 2.2rem;
+  }
+
+  .stops li,
+  .stops .near {
+    display: block;
+    padding: 0;
+  }
+
+  .near::before {
+    display: none;
+  }
+
+  .stops li:nth-child(odd) {
+    padding-top: var(--wave);
+  }
+
+  .link {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .line,
+  .before {
+    display: block;
+    position: absolute;
+    top: calc(var(--stop) / 2);
+    left: 50%;
+    width: 100%;
+    height: var(--wave);
+    overflow: visible;
+    fill: none;
+    stroke: var(--path-later);
+    stroke-width: 0.9rem;
+  }
+
+  .line path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* From a low stop, the line goes up. */
+  .stops li:nth-child(odd) .line {
+    transform: scaleY(-1);
+  }
+
+  .behind .line {
+    stroke: var(--path-done);
+  }
+
+  /* To the edge of the screen. */
+  .stops li:last-child .line {
+    width: calc(50vw - 24rem);
+    min-width: 50%;
+  }
+
+  .before {
+    top: calc(var(--stop) / 2 + var(--wave) - 0.45rem);
+    right: 50%;
+    left: auto;
+    width: 50vw;
+    height: 0.9rem;
+    background: var(--path-done);
+  }
+
+  .all {
+    display: flex;
+    justify-content: center;
+    margin: 1rem 0 0;
+  }
+}

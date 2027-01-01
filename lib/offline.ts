@@ -17,7 +17,6 @@ export const offlinePages = [
   "/entrainement/telephone",
   "/entrainement/a-deux",
   "/doute",
-  "/mon-parcours",
   "/mes-habitudes",
   "/reglages",
   "/reglages/affichage",

@@ -1,0 +1,57 @@
+.stop {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--stop, 4.2rem);
+  height: var(--stop, 4.2rem);
+  /* The gap between the line and the stop. */
+  border: 0.25rem solid var(--page);
+  border-radius: 30% 30% 30% 7%;
+  background: var(--soft);
+  color: var(--control-line);
+}
+
+.icon {
+  width: 52%;
+  height: 52%;
+}
+
+.done {
+  background: var(--green);
+  color: #fff;
+}
+
+.now {
+  background: var(--blue);
+  color: #fff;
+}
+
+.review {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+:global([data-theme="contrast"]) .stop {
+  border-color: #fff;
+}
+
+.tick {
+  position: absolute;
+  top: -0.7rem;
+  right: -0.7rem;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 0.15rem solid var(--green);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+}
+
+.tickIcon {
+  width: 1rem;
+  height: 1rem;
+}
