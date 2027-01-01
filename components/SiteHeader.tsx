@@ -19,8 +19,8 @@ const texts = {
 };
 
 const accountTexts = {
-  fr: { button: "Compte", account: "Mon compte", signIn: "Me connecter" },
-  en: { button: "Account", account: "My account", signIn: "Sign in" },
+  fr: { button: "Mon compte", manage: "Gérer mon compte", signIn: "Me connecter" },
+  en: { button: "My account", manage: "Manage my account", signIn: "Sign in" },
 };
 
 /** People who follow students see their own space instead of "My progress". */
@@ -99,6 +99,15 @@ export function SiteHeader({ lang }: { lang: Lang }) {
               className={styles.listen}
               onToggle={() => setIsMenuOpen(false)}
             />
+            <Link
+              href={toPath(lang, allPagesLink.href)}
+              className={`${styles.link} ${styles.menuOnly}`}
+              aria-current={pathname === toPath(lang, allPagesLink.href) ? "page" : undefined}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              <Icon name={allPagesLink.icon} className={styles.linkIcon} />
+              {allPagesLink.label[lang]}
+            </Link>
             <AccountMenu lang={lang} onChoose={() => setIsMenuOpen(false)} />
           </div>
         </nav>
@@ -108,8 +117,8 @@ export function SiteHeader({ lang }: { lang: Lang }) {
 }
 
 /**
- * Account, settings and language. On a wide screen, they open under one button.
- * On a phone, they are simply the last lines of the menu, and the button is hidden.
+ * Account, settings and language, under one button. On a wide screen, they open in a small
+ * panel. On a phone, the button is the last line of the menu, and they unfold below it.
  */
 function AccountMenu({ lang, onChoose }: { lang: Lang; onChoose: () => void }) {
   const text = accountTexts[lang];
@@ -118,10 +127,13 @@ function AccountMenu({ lang, onChoose }: { lang: Lang; onChoose: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
   const areaRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
 
   // A click anywhere else closes it, like any menu.
   useEffect(() => {
     if (!isOpen) return;
+    // On a small phone, the new lines may open behind the bar at the bottom.
+    linksRef.current?.scrollIntoView({ block: "nearest" });
     const close = (event: PointerEvent) => {
       if (!areaRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
@@ -146,6 +158,8 @@ function AccountMenu({ lang, onChoose }: { lang: Lang; onChoose: () => void }) {
       }}
       onKeyDown={(event) => {
         if (event.key !== "Escape" || !isOpen) return;
+        // The menu of the phone stays open: one step back at a time.
+        event.stopPropagation();
         setIsOpen(false);
         buttonRef.current?.focus();
       }}
@@ -158,33 +172,34 @@ function AccountMenu({ lang, onChoose }: { lang: Lang; onChoose: () => void }) {
         aria-controls="account-menu"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <Icon name="account" />
         {text.button}
+        <Icon name="arrow" className={styles.chevron} />
       </button>
-      <div id="account-menu" className={`${styles.accountLinks} ${isOpen ? styles.accountOpen : ""}`}>
+      <div
+        ref={linksRef}
+        id="account-menu"
+        className={`${styles.accountLinks} ${isOpen ? styles.accountOpen : ""}`}
+      >
         {status !== "disabled" && (
           <Link
             href={accountHref}
-            className={`${styles.link} ${styles.wideOnly}`}
+            className={styles.link}
             aria-current={pathname === accountHref ? "page" : undefined}
             onClick={choose}
           >
-            <Icon name="account" className={styles.linkIcon} />
-            {isSignedOut ? text.signIn : text.account}
+            <Icon name="lock" className={styles.linkIcon} />
+            {isSignedOut ? text.signIn : text.manage}
           </Link>
         )}
-        {[settingsLink, allPagesLink].map((link) => (
-          <Link
-            key={link.href}
-            href={toPath(lang, link.href)}
-            className={`${styles.link} ${link === allPagesLink ? styles.menuOnly : styles.firstLine}`}
-            aria-current={pathname === toPath(lang, link.href) ? "page" : undefined}
-            onClick={choose}
-          >
-            <Icon name={link.icon} className={styles.linkIcon} />
-            {link.label[lang]}
-          </Link>
-        ))}
+        <Link
+          href={toPath(lang, settingsLink.href)}
+          className={styles.link}
+          aria-current={pathname === toPath(lang, settingsLink.href) ? "page" : undefined}
+          onClick={choose}
+        >
+          <Icon name={settingsLink.icon} className={styles.linkIcon} />
+          {settingsLink.label[lang]}
+        </Link>
         <LanguageLink
           lang={lang}
           className={styles.link}

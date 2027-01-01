@@ -96,9 +96,9 @@
   color: #fff;
 }
 
-/* In the folded menu: a small symbol, at the end of the "Settings" line. */
+/* In the folded menu: a small symbol, at the end of the "Account" line. */
 .header .listen {
-  grid-area: 1 / 2;
+  grid-area: 2 / 2;
   align-self: center;
   width: 56px;
   min-height: 56px;
@@ -129,34 +129,58 @@
   }
 }
 
-/* Listening, account, settings, other pages and language. */
+/* Other pages, listening, and the account. */
 .tools {
   display: grid;
   grid-template-columns: 1fr auto;
-  border-top: 1px solid var(--line);
+  column-gap: 0.5rem;
 }
 
-/* On a phone, the lines of AccountMenu belong to the grid above. */
-.account,
-.accountLinks {
+.tools > .link {
+  grid-area: 1 / 1 / auto / -1;
+}
+
+/* On a phone, the button and its lines belong to the grid above. */
+.account {
   display: contents;
 }
 
-.header .accountButton,
-.wideOnly {
-  display: none;
+.header .accountButton {
+  grid-area: 2 / 1;
+  min-height: 56px;
+  padding: 0.4rem 0.9rem;
 }
 
-.tools .link {
+/* Without a voice on the device, there is no symbol beside it. */
+.tools:not(:has(.listen)) .accountButton {
   grid-column: 1 / -1;
 }
 
-.tools .firstLine {
-  border-top: 0;
+.header .accountButton .chevron {
+  width: 1.2rem;
+  height: 1.2rem;
+  rotate: 90deg;
 }
 
-.tools .listen + .account .firstLine {
-  grid-column: 1;
+.header .accountButton[aria-expanded="true"] .chevron {
+  rotate: -90deg;
+}
+
+.accountLinks {
+  display: none;
+  grid-area: 3 / 1 / auto / -1;
+  margin: 0.5rem 0 0.5rem 1rem;
+  border-left: 3px solid var(--link);
+  /* Keeps clear of the bar at the bottom of the screen. */
+  scroll-margin-bottom: 6rem;
+}
+
+.accountOpen {
+  display: grid;
+}
+
+.accountLinks .link:first-child {
+  border-top: 0;
 }
 
 .linkIcon {
@@ -211,7 +235,6 @@
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    border-top: 0;
   }
 
   .link {
@@ -222,7 +245,8 @@
   }
 
   .links .linkIcon,
-  .menuOnly {
+  .tools > .menuOnly,
+  .header .accountButton .chevron {
     display: none;
   }
 
@@ -232,34 +256,30 @@
   }
 
   .accountLinks {
-    display: none;
     position: absolute;
     top: calc(100% + 0.4rem);
     right: 0;
     min-width: 15rem;
+    margin: 0;
     padding: 0.5rem;
     border: 2px solid var(--line);
     border-radius: 0.8rem;
     background: var(--page);
   }
 
-  .accountOpen {
-    display: grid;
-  }
-
   .accountLinks .link {
-    display: flex;
     gap: 0.75rem;
     min-height: 56px;
     padding-inline: 0.75rem;
   }
 
-  .accountLinks .menuOnly {
-    display: none;
+  .header .accountButton {
+    margin-left: 0.25rem;
+    padding-inline: 0.7rem;
+    white-space: nowrap;
   }
 
-  /* Links like their neighbours, although they are buttons. */
-  .header .accountButton,
+  /* A link like its neighbours, although it is a button. */
   .header .listen {
     display: flex;
     gap: 0.4rem;
@@ -284,14 +304,12 @@
     display: none;
   }
 
-  .header .accountButton:hover,
   .header .listen:hover {
     color: var(--link);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
-  .header .accountButton svg,
   .header .listen svg {
     width: 1.4rem;
     height: 1.4rem;

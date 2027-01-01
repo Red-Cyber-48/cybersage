@@ -19,7 +19,6 @@ export type IconName =
   | "hand"
   | "search"
   | "people"
-  | "account"
   | "globe"
   | "question"
   | "exclamation"
@@ -102,12 +101,6 @@ const drawings: Record<IconName, ReactNode> = {
     <>
       <circle cx="12" cy="12" r="8.7" />
       <path d="M3.3 12h17.4M12 3.3c5 5.2 5 12.2 0 17.4-5-5.2-5-12.2 0-17.4z" />
-    </>
-  ),
-  account: (
-    <>
-      <circle cx="12" cy="8.2" r="3.9" />
-      <path d="M4.5 20.2c.4-4 3.5-6.2 7.5-6.2s7.1 2.2 7.5 6.2z" />
     </>
   ),
   people: (
