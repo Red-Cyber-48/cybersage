@@ -257,7 +257,7 @@ export const fakeRepair: Translated<FullLesson> = {
                   icon: "power",
                   title: "Sur un ordinateur",
                   steps: [
-                    "Appuyez sur la touche « Échap », en haut à gauche du clavier.",
+                    "Appuyez sur la touche « Échap », en haut à gauche du clavier. Rien ne bouge ? Essayez la touche F11.",
                     "Fermez la page avec la croix.",
                     "Rien ne marche ? Appuyez dix secondes sur le bouton de démarrage.",
                     "Rallumez. Si l’on vous propose de rouvrir les pages, refusez.",
@@ -335,6 +335,7 @@ export const fakeRepair: Translated<FullLesson> = {
               isEmergency: true,
               steps: [
                 "Appelez votre banque : bloquez la carte et contestez le paiement.",
+                "Vous avez fait un virement ? Demandez tout de suite à l’annuler.",
                 "Gardez le numéro, le nom du programme et la facture.",
                 "Portez plainte.",
               ],
@@ -609,7 +610,7 @@ export const fakeRepair: Translated<FullLesson> = {
                   icon: "power",
                   title: "On a computer",
                   steps: [
-                    "Press the “Esc” key, at the top left of the keyboard.",
+                    "Press the “Esc” key, at the top left of the keyboard. Nothing moves? Try the F11 key.",
                     "Close the page with the cross.",
                     "Nothing works? Press the power button for ten seconds.",
                     "Switch on again. If it offers to reopen the pages, refuse.",
@@ -687,6 +688,7 @@ export const fakeRepair: Translated<FullLesson> = {
               isEmergency: true,
               steps: [
                 "Call your bank: block the card and dispute the payment.",
+                "Did you make a bank transfer? Ask to cancel it right away.",
                 "Keep the number, the name of the program and the invoice.",
                 "Make a police complaint.",
               ],

@@ -29,7 +29,8 @@
 
 ## Reste à faire
 
-- [ ] Ouvrir à la main les pages Banque de France, economie.gouv.fr, cybermalveillance.gouv.fr, abe-infoservice.fr et moncompteformation.gouv.fr (voir `HANDOFF.md`)
+- [x] Comparer les pages officielles les plus importantes : faux dépannage, piratage de compte, CPF, abonnements cachés, faux votes, virements, carte (1er janvier 2027)
+- [ ] Ouvrir à la main les dernières pages, moins urgentes (voir `HANDOFF.md`)
 - [ ] Essayer la voix et les notifications sur de vrais téléphones (testées seulement avec une voix et un service simulés)
 - [ ] Faire relire l'anglais par une personne dont c'est la langue
 - [ ] Faire essayer le site par quelques personnes du public visé

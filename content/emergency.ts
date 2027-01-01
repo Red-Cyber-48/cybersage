@@ -121,8 +121,8 @@ export const emergencySteps: EmergencyStep[] = [
     for: ["password", "remote"],
     title: { fr: "Changez vos mots de passe", en: "Change your passwords" },
     text: {
-      fr: ["Commencez par votre boîte e-mail, puis votre banque, puis le compte concerné. Utilisez un autre appareil si quelqu’un a pris la main sur votre ordinateur."],
-      en: ["Start with your e-mail account, then your bank, then the account concerned. Use another device if someone took control of your computer."],
+      fr: ["Commencez par votre boîte e-mail, puis votre banque, puis le compte concerné. Utilisez un autre appareil si quelqu’un a pris la main sur votre ordinateur.", "Vous utilisiez le même mot de passe ailleurs ? Changez-le partout.", "Dans les réglages du compte, regardez le téléphone et l’e-mail de secours : sont-ils bien les vôtres ? Déconnectez les appareils que vous ne connaissez pas."],
+      en: ["Start with your e-mail account, then your bank, then the account concerned. Use another device if someone took control of your computer.", "Did you use the same password elsewhere? Change it everywhere.", "In the account settings, look at the recovery phone and e-mail: are they really yours? Sign out the devices you do not know."],
     },
   },
   {

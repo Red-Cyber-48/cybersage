@@ -103,7 +103,7 @@ export const trainingAccount: Translated<FullLesson> = {
                 caller: "01 99 00 29 73",
                 turns: [{ speaker: "caller", text: "Inscrivez-vous aujourd’hui, et vous recevez un ordinateur portable offert." }],
               },
-              text: "Ce cadeau serait payé avec votre argent, ou n’arriverait jamais.",
+              text: "Un centre de formation n’a pas le droit d’offrir un cadeau ou de l’argent pour vous inscrire. C’est le signe d’un piège.",
             },
             {
               icon: "share",
@@ -323,7 +323,7 @@ export const trainingAccount: Translated<FullLesson> = {
               isEmergency: true,
               steps: [
                 "Ouvrez moncompteformation.gouv.fr et changez votre mot de passe.",
-                "Changez-le aussi partout où vous utilisez le même.",
+                "Changez-le aussi partout où vous utilisez le même. Vous entrez avec FranceConnect ? Changez aussi ce mot de passe-là.",
                 "Regardez si une formation a été ajoutée.",
               ],
             },
@@ -333,7 +333,7 @@ export const trainingAccount: Translated<FullLesson> = {
               isEmergency: true,
               steps: [
                 "Annulez-la tout de suite, depuis votre compte.",
-                "Signalez la fraude, depuis votre compte aussi.",
+                "Signalez la fraude : dans votre compte, touchez « Besoin d’aide », puis « Signalement de fraude ».",
                 "Appelez le 09 70 82 35 51 si vous êtes bloqué.",
                 "Portez plainte. La copie servira à demander vos droits.",
               ],
@@ -445,7 +445,7 @@ export const trainingAccount: Translated<FullLesson> = {
                 caller: "01 99 00 29 73",
                 turns: [{ speaker: "caller", text: "Sign up today, and you will receive a free laptop." }],
               },
-              text: "This present would be paid with your money, or would never arrive.",
+              text: "A training centre is not allowed to offer a gift or money to make you sign up. It is the sign of a trap.",
             },
             {
               icon: "share",
@@ -665,7 +665,7 @@ export const trainingAccount: Translated<FullLesson> = {
               isEmergency: true,
               steps: [
                 "Open moncompteformation.gouv.fr and change your password.",
-                "Change it everywhere else you use the same one.",
+                "Change it everywhere else you use the same one. Do you sign in with FranceConnect? Change that password too.",
                 "See whether a course has been added.",
               ],
             },
@@ -675,7 +675,7 @@ export const trainingAccount: Translated<FullLesson> = {
               isEmergency: true,
               steps: [
                 "Cancel it right away, from your account.",
-                "Report the fraud, also from your account.",
+                "Report the fraud: in your account, tap “Besoin d’aide” (help), then “Signalement de fraude” (report a fraud).",
                 "Call 09 70 82 35 51 if you are stuck.",
                 "Make a police complaint. The copy will help you claim your credit back.",
               ],

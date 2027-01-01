@@ -39,7 +39,7 @@ export const shareImage: Translated<{ url: string; alt: string; width: number; h
 };
 
 /** Last time the texts were checked. Shown on the sheets, and given to search engines. */
-export const CONTENT_DATE = "2026-12-31";
+export const CONTENT_DATE = "2027-01-01";
 
 // Vercel fills this variable with the production address at build time.
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;

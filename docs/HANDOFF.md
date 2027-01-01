@@ -106,7 +106,7 @@ Pages officielles ouvertes et relues :
 |---|---|
 | Info Escroqueries : 0 805 805 817, gratuit, lundi au vendredi, 9 h à 18 h 30 | service-public.gouv.fr, F1520 |
 | Bloquer sa carte : 0 892 705 705, 24 h/24 et 7 j/7, certaines banques non reliées | service-public.gouv.fr, F31241 |
-| Aide aux victimes : 116 006, gratuit et confidentiel, 7 j/7, 9 h à 20 h | justice.fr |
+| Aide aux victimes : 116 006, gratuit et confidentiel, 7 j/7, 9 h à 20 h (economie.gouv.fr et cybermalveillance.gouv.fr écrivent 19 h ; le ministère de la Justice gère le numéro) | justice.fr et service-public.gouv.fr, F1520 |
 | 33700, par SMS ou en ligne, pour les SMS et les appels | arcep.fr |
 | SMS suspect : ne pas toucher le lien, le transférer au 33700 sans rien ajouter, c'est gratuit | service-public.gouv.fr, F33267, et arcep.fr |
 | Un nom ou un numéro d'expéditeur peut être copié | arcep.fr |
@@ -144,6 +144,10 @@ Lus en entier le 1er janvier 2027, et conformes à nos textes :
 | --- | --- |
 | Faux vote WhatsApp : code qui ajoute un appareil, appareils connectés, prévenir ses contacts | cybermalveillance.gouv.fr, « Hameçonnage aux faux votes » |
 | Faux bons d'achat et faux jeux-concours sur les réseaux sociaux | cybermalveillance.gouv.fr, page sur l'hameçonnage |
+| Faux dépannage : « Échap » ou F11, redémarrer, supprimer le programme, mots de passe, opposition, annuler un virement, preuves | cybermalveillance.gouv.fr, fiche « faux support technique » |
+| Compte piraté : même mot de passe ailleurs, téléphone et e-mail de secours, appareils inconnus, prévenir ses contacts | cybermalveillance.gouv.fr, fiche « piratage de compte » |
+| CPF : droits sans date limite, pas de cadeau, annuler, « Besoin d'aide » puis « Signalement de fraude », plainte pour retrouver ses droits | economie.gouv.fr, page du 14 septembre 2026 |
+| Offres gratuites qui cachent un abonnement | economie.gouv.fr, DGCCRF |
 | Ne jamais encaisser l'argent d'un autre | abe-infoservice.fr, « mule » |
 | Vérification du nom avant un virement, depuis le 9 octobre 2025 | abe-infoservice.fr |
 | Contester un paiement : 13 mois, ou 70 jours hors de l'Espace économique européen | banque-france.fr, « carte de paiement » |
@@ -152,14 +156,11 @@ Lus en entier le 1er janvier 2027, et conformes à nos textes :
 Confirmés seulement par un moteur de recherche, car ces sites refusent les lectures automatiques. **À ouvrir à la main avant la mise en ligne :**
 
 - le coursier et la voix imitée (economie.gouv.fr) ;
-- l'interdiction du démarchage pour le CPF, sauf pour une formation déjà en cours (loi du 19 décembre 2022, economie.gouv.fr) ;
 - les vérifications avant un achat : nom du site avec le mot « arnaque », mentions légales, cadenas qui ne prouve rien (economie.gouv.fr) ;
-- la marche à suivre après l'installation d'une application douteuse ou une prise en main à distance (cybermalveillance.gouv.fr) ;
 - le faux enfant qui a « changé de numéro » (cybermalveillance.gouv.fr) et le mot de passe familial contre les voix imitées (economie.gouv.fr) ;
-- les faux jeux-concours au nom de marques, sur les réseaux et les messageries, et l'abonnement caché derrière les « frais d'envoi » (cybermalveillance.gouv.fr, page sur l'hameçonnage et rapport d'activité 2022 ; DGCCRF, abonnements cachés) ;
+- les « frais d'envoi » des faux concours, qui cachent un abonnement (rapport d'activité 2022 de cybermalveillance.gouv.fr). La DGCCRF confirme le principe des abonnements cachés ;
 - les réseaux sociaux : ne rien donner par message privé, signaler au réseau (economie.gouv.fr). Vérifier aussi, sur un vrai téléphone, le chemin « trois points, Signaler, Bloquer » et le badge payant sur les principales applications ;
 - la fiche « Deepfakes » et la fiche « sextorsion » (economie.gouv.fr) : elles confirment la leçon sur les voix et vidéos truquées, déjà vérifiée sur cnil.fr ;
-- annuler une formation CPF, changer son mot de passe et signaler depuis son compte (economie.gouv.fr et ministère du Travail) ;
 - les menus de WhatsApp, sur un vrai téléphone Android et un iPhone : « Appareils connectés » et « Vérification en deux étapes » ;
 - le droit de ne pas afficher son nom sur un site non professionnel, en donnant l'hébergeur (LCEN, article 1-1, sur legifrance.gouv.fr) ;
 - le faux SMS qui se range avec les vrais messages d'une banque (orange.fr) ;
