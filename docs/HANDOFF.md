@@ -2,7 +2,7 @@
 
 ## État
 
-Le site est en ligne, sans les comptes : https://cybersage-prevention.vercel.app. Il reste à ouvrir les comptes (voir `PROGRESS.md`).
+Le site est en ligne, avec les comptes : https://cybersage-prevention.vercel.app. Ce qui reste à faire est dans `PROGRESS.md`.
 
 Chaque envoi sur la branche `main` met le site à jour. Si l'adresse change dans Vercel, il faut relancer un déploiement : les pages contiennent l'adresse, pour Google et pour l'image de partage.
 

@@ -35,9 +35,11 @@
 - [ ] Faire essayer le site par quelques personnes du public visé
 - [ ] Rendre le dépôt public (licence « tous droits réservés » dans `LICENSE`)
 - [x] Importer le dépôt dans Vercel (1er janvier 2027)
-- [ ] Ouvrir les comptes (voir `HANDOFF.md`)
+- [x] Ouvrir les comptes, et les essayer sur le vrai site : inscription, e-mail, numéro d'élève, leçon visible dans le suivi (1er janvier 2027)
+- [x] Réveil de la base tous les six jours par GitHub
+- [ ] Ajouter les deux clés de notification dans Vercel
 - [x] Créer la base Supabase à Paris, régler la connexion et l'envoi des e-mails (1er janvier 2027)
-- [ ] Mettre l'adresse de contact dans `CONTACT_EMAIL`, sur Vercel, et vérifier que Git Fork Protection est activé (voir `HANDOFF.md`)
+- [x] Adresse de contact dans `CONTACT_EMAIL`, et Git Fork Protection activé
 - [ ] Déclarer le site à Google et à Bing, puis écrire à trois ou quatre lieux (voir `DIFFUSION.md`)
 - [x] Ajouter l'adresse du site dans le README
 - [ ] Ajouter l'adresse du site dans « About », sur GitHub
