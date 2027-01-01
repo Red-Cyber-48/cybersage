@@ -22,6 +22,7 @@ Chaque envoi sur la branche `main` met le site à jour. Si l'adresse change dans
    - garder l'e-mail activé, avec la confirmation de l'adresse, et exiger dix caractères pour le mot de passe ;
    - *URL Configuration* : mettre l'adresse du site dans *Site URL*, et `https://ADRESSE/**` dans *Redirect URLs* ;
    - **obligatoire : brancher un service d'envoi d'e-mails** (*SMTP*). Sans lui, Supabase écrit seulement aux membres de votre équipe Supabase, et deux e-mails par heure. Personne d'autre ne pourrait confirmer son compte ni changer son mot de passe. Les numéros d'élève, eux, marchent sans e-mail.
+   - **mettre nos e-mails à la place de ceux de Supabase**, qui sont en anglais : voir `supabase/email-templates/README.md`.
 4. **Clés de notification.** `npx web-push generate-vapid-keys`
 5. **Vercel.** *Settings > Environment Variables* : ajouter les variables de `.env.example`, puis relancer un déploiement. Seules celles qui commencent par `NEXT_PUBLIC_` et l'adresse de contact sont visibles par les visiteurs. Dans *Settings > Security*, vérifier que **Git Fork Protection** est activé : sans lui, n'importe qui pourrait lancer un déploiement avec nos clés en proposant une modification du dépôt public.
 6. **GitHub.** *Settings > Secrets and variables > Actions* : ajouter `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY`.

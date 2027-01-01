@@ -36,7 +36,7 @@
 - [ ] Rendre le dépôt public (licence « tous droits réservés » dans `LICENSE`)
 - [x] Importer le dépôt dans Vercel (1er janvier 2027)
 - [ ] Ouvrir les comptes (voir `HANDOFF.md`)
-- [ ] Brancher un service d'envoi d'e-mails avant d'ouvrir les comptes : c'est obligatoire (voir `HANDOFF.md`)
+- [x] Créer la base Supabase à Paris, régler la connexion et l'envoi des e-mails (1er janvier 2027)
 - [ ] Mettre l'adresse de contact dans `CONTACT_EMAIL`, sur Vercel, et vérifier que Git Fork Protection est activé (voir `HANDOFF.md`)
 - [ ] Déclarer le site à Google et à Bing, puis écrire à trois ou quatre lieux (voir `DIFFUSION.md`)
 - [x] Ajouter l'adresse du site dans le README

@@ -1,0 +1,15 @@
+<div style="font-family:Arial,sans-serif;font-size:18px;line-height:1.6;color:#15171c;max-width:560px">
+{{ if eq .Data.lang "en" }}
+<h1 style="font-size:26px;line-height:1.3;margin:0 0 16px">Confirm your account</h1>
+<p style="margin:0 0 24px">You have just created an account on Cyber-Sage, the website to learn how to avoid scams.</p>
+<p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1a44d6;color:#ffffff;font-weight:bold;text-decoration:none;padding:16px 28px;border-radius:12px">Confirm my account</a></p>
+<p style="margin:0 0 16px">This was not you? Do not touch the button, and delete this message. No account will be opened.</p>
+<p style="margin:0">Cyber-Sage will never ask for a code, a password or a card number by e-mail.</p>
+{{ else }}
+<h1 style="font-size:26px;line-height:1.3;margin:0 0 16px">Confirmez votre compte</h1>
+<p style="margin:0 0 24px">Vous venez de créer un compte sur Cyber-Sage, le site pour apprendre à éviter les arnaques.</p>
+<p style="margin:0 0 24px"><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1a44d6;color:#ffffff;font-weight:bold;text-decoration:none;padding:16px 28px;border-radius:12px">Confirmer mon compte</a></p>
+<p style="margin:0 0 16px">Ce n’était pas vous ? Ne touchez pas le bouton, et effacez ce message. Aucun compte ne sera ouvert.</p>
+<p style="margin:0">Cyber-Sage ne vous demandera jamais un code, un mot de passe ou un numéro de carte par e-mail.</p>
+{{ end }}
+</div>
