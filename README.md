@@ -4,7 +4,7 @@ Apprendre à reconnaître et à éviter les arnaques du quotidien, cinq minutes 
 
 **Adresse du site :** https://cybersage-prevention.vercel.app
 
-![Page d'accueil : un faux SMS à juger, et l'accès aux leçons](docs/screenshots/home.png)
+![Page d'accueil : un faux SMS à juger, et la ligne des leçons avec « Vous êtes ici »](docs/screenshots/home.png)
 
 ## La problématique
 
@@ -24,15 +24,15 @@ Le site s'adresse à tous les adultes, à l'aise ou non avec le numérique. Il r
 | Version « lecture facile » de chaque leçon | Avis d'un proche, avec photo de l'écran | Carnet de notes et suivi par compétence |
 | Révisions espacées | Réponse « C'est bon » ou « Stop, appelle-moi » | Plusieurs groupes, graphique des difficultés |
 | Quiz, jeu à deux, téléphone d'essai | Trousse de secours après une arnaque | Alertes si quelqu'un bloque ou ne vient plus |
-| Badges et diplômes à imprimer | Numéros utiles et fiches à imprimer | Rapport du mois en PDF, label à afficher |
+| « Mon chemin » : leçons, progrès et diplômes sur une seule ligne | Numéros utiles et fiches à imprimer | Rapport du mois en PDF, label à afficher |
 
 Et partout : trois tailles de texte, thèmes clair, sombre et contraste fort, lecture à voix haute, mode hors ligne, installation sur l'écran d'accueil.
 
 Tout ce qui sert à apprendre marche **sans compte**. Dans ce cas, rien ne quitte l'appareil.
 
-| Leçon | Téléphone d'essai | J'ai un doute |
+| Mon chemin | Une leçon | J'ai un doute |
 |---|---|---|
-| ![Une leçon : trouver les pièges dans un faux SMS](docs/screenshots/lesson-mobile.png) | ![Un faux SMS sur le téléphone d'essai](docs/screenshots/phone-mobile.png) | ![Le conseil après la vérification](docs/screenshots/doubt-mobile.png) |
+| ![Mon chemin : les leçons faites, à revoir et à venir](docs/screenshots/path-mobile.png) | ![Une leçon : trouver les pièges dans un faux SMS](docs/screenshots/lesson-mobile.png) | ![Le conseil après la vérification](docs/screenshots/doubt-mobile.png) |
 
 ![Espace d'un établissement : carnet de notes et thèmes à retravailler](docs/screenshots/follow-up.png)
 

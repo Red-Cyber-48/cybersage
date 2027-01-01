@@ -3,7 +3,7 @@
 ## Fait
 
 - [x] Site en français et en anglais, thèmes clair, sombre et contraste fort, trois tailles de texte, dans les réglages
-- [x] 14 leçons de six questions, dont trois tirées à chaque essai, avec reprise, lecture facile, révisions espacées, badges et diplômes
+- [x] 14 leçons de six questions, dont trois tirées à chaque essai, avec reprise, lecture facile, révisions espacées et diplômes
 - [x] Quiz (24 situations, 10 par partie), jeu à deux, téléphone d'essai personnalisé (15 messages, 6 par partie)
 - [x] « J'ai un doute » : vérification, photo, avis d'un proche et réponse
 - [x] Les 14 leçons complètes, en quatre parties (comprendre, repérer, réagir, vérifier), avec une pause entre chaque
@@ -13,7 +13,8 @@
 - [x] Effacement automatique des comptes inactifs depuis deux ans
 - [x] Espace de suivi : groupes, carnet de notes, graphique, alertes, rapport du mois, label
 - [x] Notifications, tâche quotidienne, tâche de maintien de la base
-- [x] Navigation comme dans une application : barre en bas du téléphone, cartes illustrées, réglages, compte et proches au même endroit
+- [x] Navigation comme dans une application : barre en bas du téléphone, réglages, compte et proches au même endroit
+- [x] « Mon chemin » : une seule ligne relie l'accueil, les leçons et les progrès (2 janvier 2027)
 - [x] Mode hors ligne et installation sur l'écran d'accueil
 - [x] Référencement : titres et descriptions, questions-réponses sur chaque fiche, plan du site, données structurées, image de partage par langue
 - [x] « Envoyer à un proche », et page « Faire connaître le site » avec un atelier d'une heure
