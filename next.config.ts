@@ -30,12 +30,14 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Otherwise "next dev" writes an AGENTS.md file at the root of the project.
+  agentRules: false,
   // Identifies each deployment. The offline copy is renewed when it changes.
   env: {
     NEXT_PUBLIC_BUILD_ID: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? String(Date.now()),
   },
   // Pages live under /fr and /en, so an unknown address has no layout: it needs its own page.
-  experimental: { globalNotFound: true },
+  experimental: { globalNotFound: true, agentUpgrade: false },
   async redirects() {
     return [
       // The browser's first language decides. French is the default.

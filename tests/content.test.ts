@@ -235,7 +235,7 @@ function listFiles(folder: string): string[] {
   const ignored = [
     ...["node_modules", ".next", ".git", "package-lock.json"],
     // Written by Next.js.
-    ...["next-env.d.ts", "AGENTS.md"],
+    ...["next-env.d.ts"],
   ];
   return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
     if (ignored.includes(entry.name)) return [];
