@@ -1,8 +1,14 @@
 import { scamSlugs } from "../content/scams.ts";
 import type { Lang } from "./i18n.ts";
 
-/** Pages that work without network. The spaces that need the database are not in the list. */
+/**
+ * Pages that work without network. The spaces that need the database are not in the list.
+ * They are saved one by one, in this order: the page that explains the problem and the
+ * emergency page come first, in case the network stops after a few seconds.
+ */
 export const offlinePages = [
+  "/hors-ligne",
+  "/urgence",
   "",
   "/cours",
   ...scamSlugs.map((slug) => `/cours/${slug}`),
@@ -11,7 +17,6 @@ export const offlinePages = [
   "/entrainement/telephone",
   "/entrainement/a-deux",
   "/doute",
-  "/urgence",
   "/mon-parcours",
   "/mes-habitudes",
   "/reglages",
@@ -22,7 +27,6 @@ export const offlinePages = [
   "/fiche",
   "/numeros",
   "/dictionnaire",
-  "/hors-ligne",
 ];
 
 /** Installs public/sw.js, then asks it to keep a copy of the pages in the current language. */

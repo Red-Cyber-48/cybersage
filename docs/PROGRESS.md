@@ -41,4 +41,4 @@
 - [ ] Déclarer le site à Google et à Bing, puis écrire à trois ou quatre lieux (voir `DIFFUSION.md`)
 - [x] Ajouter l'adresse du site dans le README
 - [ ] Ajouter l'adresse du site dans « About », sur GitHub
-- [ ] Vérifier qu'un nouveau push redéploie le site
+- [x] Vérifier qu'un nouveau push redéploie le site
