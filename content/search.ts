@@ -35,7 +35,7 @@ export const searchTexts: Record<string, Translated<SearchText>> = {
         {
           question: "J’ai donné un code à un faux conseiller : serai-je remboursé ?",
           answer:
-            "En France, votre banque doit en principe rembourser un paiement que vous n’avez pas accepté. Si elle parle de négligence grave, c’est à elle de la démontrer. Prévenez-la tout de suite, et au plus tard dans les 13 mois.",
+            "En France, votre banque doit en principe rembourser un paiement que vous n’avez pas accepté. Si elle parle de négligence grave, c’est à elle de la démontrer. Prévenez-la tout de suite, et au plus tard dans les 13 mois. Pour un paiement fait hors de l’Union européenne, le délai n’est que de 70 jours.",
         },
       ],
     },
@@ -57,7 +57,7 @@ export const searchTexts: Record<string, Translated<SearchText>> = {
         {
           question: "I gave a code to a fake adviser: will I get my money back?",
           answer:
-            "In France, your bank must in principle refund a payment that you did not accept. If it talks about serious negligence, it has to prove it. Tell your bank at once, and within 13 months at the latest.",
+            "In France, your bank must in principle refund a payment that you did not accept. If it talks about serious negligence, it has to prove it. Tell your bank at once, and within 13 months at the latest. For a payment made outside the European Union, you only have 70 days.",
         },
       ],
     },

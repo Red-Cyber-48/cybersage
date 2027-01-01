@@ -138,6 +138,17 @@ Pages officielles ouvertes et relues :
 | Copie de papiers donnée à un escroc : main courante, puis plainte si le nom est utilisé | justice.fr, usurpation-identite |
 | Arnaque aux sentiments : prétextes, chantage, preuves, plainte en ligne avec THESEE | service-public.gouv.fr, F34124 |
 
+Lus en entier le 1er janvier 2027, et conformes à nos textes :
+
+| Fait | Source |
+| --- | --- |
+| Faux vote WhatsApp : code qui ajoute un appareil, appareils connectés, prévenir ses contacts | cybermalveillance.gouv.fr, « Hameçonnage aux faux votes » |
+| Faux bons d'achat et faux jeux-concours sur les réseaux sociaux | cybermalveillance.gouv.fr, page sur l'hameçonnage |
+| Ne jamais encaisser l'argent d'un autre | abe-infoservice.fr, « mule » |
+| Vérification du nom avant un virement, depuis le 9 octobre 2025 | abe-infoservice.fr |
+| Contester un paiement : 13 mois, ou 70 jours hors de l'Espace économique européen | banque-france.fr, « carte de paiement » |
+| Serveur interbancaire d'opposition : 0 892 705 705 | banque-france.fr, « carte de paiement » |
+
 Confirmés seulement par un moteur de recherche, car ces sites refusent les lectures automatiques. **À ouvrir à la main avant la mise en ligne :**
 
 - le prix de 0,35 € la minute et les chiffres de la fraude (banque-france.fr) ;
@@ -150,9 +161,7 @@ Confirmés seulement par un moteur de recherche, car ces sites refusent les lect
 - les réseaux sociaux : ne rien donner par message privé, signaler au réseau (economie.gouv.fr). Vérifier aussi, sur un vrai téléphone, le chemin « trois points, Signaler, Bloquer » et le badge payant sur les principales applications ;
 - la fiche « Deepfakes » et la fiche « sextorsion » (economie.gouv.fr) : elles confirment la leçon sur les voix et vidéos truquées, déjà vérifiée sur cnil.fr ;
 - annuler une formation CPF, changer son mot de passe et signaler depuis son compte (economie.gouv.fr et ministère du Travail) ;
-- faire passer l'argent d'un autre est interdit, même pour rendre service (economie.gouv.fr et abe-infoservice.fr) ;
-- la page « faux votes » de cybermalveillance.gouv.fr et celle du centre d'aide WhatsApp. Vérifier aussi, sur un vrai téléphone Android et un iPhone, les mots « Appareils connectés » et « Vérification en deux étapes » ;
-- la vérification du nom avant un virement, obligatoire depuis le 9 octobre 2025 (abe-infoservice.fr et economie.gouv.fr) ;
+- les menus de WhatsApp, sur un vrai téléphone Android et un iPhone : « Appareils connectés » et « Vérification en deux étapes » ;
 - le droit de ne pas afficher son nom sur un site non professionnel, en donnant l'hébergeur (LCEN, article 1-1, sur legifrance.gouv.fr) ;
 - le faux SMS qui se range avec les vrais messages d'une banque (orange.fr) ;
 - les gestes pour transférer un SMS (support.apple.com et support.google.com). Le mieux est de les essayer sur un iPhone et sur un téléphone Android.
