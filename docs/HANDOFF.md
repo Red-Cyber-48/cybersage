@@ -147,11 +147,10 @@ Lus en entier le 1er janvier 2027, et conformes à nos textes :
 | Ne jamais encaisser l'argent d'un autre | abe-infoservice.fr, « mule » |
 | Vérification du nom avant un virement, depuis le 9 octobre 2025 | abe-infoservice.fr |
 | Contester un paiement : 13 mois, ou 70 jours hors de l'Espace économique européen | banque-france.fr, « carte de paiement » |
-| Serveur interbancaire d'opposition : 0 892 705 705 | banque-france.fr, « carte de paiement » |
+| Serveur interbancaire d'opposition : 0 892 705 705, 0,35 € la minute plus le prix de l'appel | banque-france.fr, « carte de paiement » |
 
 Confirmés seulement par un moteur de recherche, car ces sites refusent les lectures automatiques. **À ouvrir à la main avant la mise en ligne :**
 
-- le prix de 0,35 € la minute et les chiffres de la fraude (banque-france.fr) ;
 - le coursier et la voix imitée (economie.gouv.fr) ;
 - l'interdiction du démarchage pour le CPF, sauf pour une formation déjà en cours (loi du 19 décembre 2022, economie.gouv.fr) ;
 - les vérifications avant un achat : nom du site avec le mot « arnaque », mentions légales, cadenas qui ne prouve rien (economie.gouv.fr) ;
