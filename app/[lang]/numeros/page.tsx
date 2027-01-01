@@ -12,11 +12,15 @@ const texts = {
     title: "Les numéros utiles",
     searchTitle: "Arnaque : les numéros utiles à appeler",
     description:
-      "Les numéros à appeler en cas d’arnaque, avec leurs prix et leurs horaires : Info Escroqueries, blocage de carte, aide aux victimes.",
+      "Les numéros à appeler en cas d’arnaque, avec leurs prix et leurs horaires : votre banque, Info Escroqueries, aide aux victimes.",
     lead: "Touchez un numéro pour appeler. Les prix et les horaires ont été vérifiés en décembre 2026.",
     groups: [
       { title: "J’ai un doute, je veux un conseil", ids: ["infoScam"] },
-      { title: "Je me suis fait avoir", ids: ["cardBlocking", "victimSupport"] },
+      {
+        title: "Je me suis fait avoir",
+        note: "D’abord, appelez votre banque. Son numéro est au dos de votre carte, sur un relevé ou dans son application. Ne prenez jamais celui d’un message reçu.",
+        ids: ["victimSupport"],
+      },
       { title: "Je suis en danger", ids: ["police"] },
     ],
     otherTitle: "Sans téléphoner",
@@ -32,11 +36,15 @@ const texts = {
     title: "Useful numbers in France",
     searchTitle: "Scams in France: the numbers to call",
     description:
-      "Who to call about a scam in France, with prices and opening hours: scam helpline, card blocking, victim support.",
+      "Who to call about a scam in France, with prices and opening hours: your bank, scam helpline, victim support.",
     lead: "Tap a number to call. These numbers work from France. Prices and opening hours were checked in December 2026.",
     groups: [
       { title: "I have a doubt, I want advice", ids: ["infoScam"] },
-      { title: "I have been scammed", ids: ["cardBlocking", "victimSupport"] },
+      {
+        title: "I have been scammed",
+        note: "First, call your bank. Its number is on the back of your card, on a statement or in its app. Never use the one in a message you received.",
+        ids: ["victimSupport"],
+      },
       { title: "I am in danger", ids: ["police"] },
     ],
     otherTitle: "Without calling",
@@ -48,7 +56,7 @@ const texts = {
     onlineLink: "Open 17Cyber.gouv.fr",
     sources: "Sources of this page",
   },
-} satisfies Record<string, { groups: { title: string; ids: ContactId[] }[] } & Record<string, unknown>>;
+} satisfies Record<string, { groups: { title: string; note?: string; ids: ContactId[] }[] } & Record<string, unknown>>;
 
 export async function generateMetadata({
   params,
@@ -69,6 +77,7 @@ export default async function NumbersPage({ params }: PageProps<"/[lang]/numeros
       {text.groups.map((group) => (
         <section key={group.title}>
           <h2>{group.title}</h2>
+          {"note" in group && <p className="prose">{group.note}</p>}
           <div className={styles.cards}>
             {group.ids.map((id) => (
               <CallCard key={id} lang={lang} contact={contacts[lang][id]} />

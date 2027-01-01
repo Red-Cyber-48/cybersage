@@ -13,19 +13,10 @@ export type Contact = {
   source: SourceId;
 };
 
-export type ContactId = "cardBlocking" | "infoScam" | "victimSupport" | "police";
+export type ContactId = "infoScam" | "victimSupport" | "police";
 
 export const contacts: Translated<Record<ContactId, Contact>> = {
   fr: {
-    cardBlocking: {
-      name: "Bloquer ma carte bancaire",
-      number: "0 892 705 705",
-      dial: "0892705705",
-      price: "0,35 € la minute, plus le prix de l’appel",
-      hours: "24 h/24 et 7 j/7",
-      purpose: "Ce numéro vous dirige vers le service de votre banque. Certaines banques n’y sont pas reliées.",
-      source: "cardBlocking",
-    },
     infoScam: {
       name: "Info Escroqueries",
       number: "0 805 805 817",
@@ -55,15 +46,6 @@ export const contacts: Translated<Record<ContactId, Contact>> = {
     },
   },
   en: {
-    cardBlocking: {
-      name: "Block my bank card",
-      number: "0 892 705 705",
-      dial: "0892705705",
-      price: "€0.35 per minute, plus the price of the call",
-      hours: "24 hours a day, 7 days a week",
-      purpose: "This French number connects you to your bank’s own service. A few banks are not part of it.",
-      source: "cardBlocking",
-    },
     infoScam: {
       name: "Info Escroqueries, the scam helpline",
       number: "0 805 805 817",

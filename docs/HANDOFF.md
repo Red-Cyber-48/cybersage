@@ -65,6 +65,7 @@ GitHub arrête les tâches programmées d'un dépôt public après 60 jours sans
 - **Le label** demande trois élèves au moins, et trois élèves sur quatre avec toutes les leçons validées. L'affiche précise que ce n'est pas une certification officielle.
 - **Les histoires** sont inventées, et la page le dit.
 - **Les couleurs ont un sens.** Un bleu pour agir, un rouge pour le danger, un vert pour le bon réflexe, un jaune pour ce qui est suspect. Les blocs ont la forme d'une bulle de message, comme le logo.
+- **Pas de numéro payant.** Le serveur interbancaire d'opposition (0 892 705 705) est officiel, mais l'appel coûte 0,35 € la minute. Le site demande d'appeler sa banque, avec le numéro au dos de la carte, sur un relevé ou dans son application.
 
 ## Limites connues
 
@@ -105,7 +106,6 @@ Pages officielles ouvertes et relues :
 | Fait | Page |
 |---|---|
 | Info Escroqueries : 0 805 805 817, gratuit, lundi au vendredi, 9 h à 18 h 30 | service-public.gouv.fr, F1520 |
-| Bloquer sa carte : 0 892 705 705, 24 h/24 et 7 j/7, certaines banques non reliées | service-public.gouv.fr, F31241 |
 | Aide aux victimes : 116 006, gratuit et confidentiel, 7 j/7, 9 h à 20 h (economie.gouv.fr et cybermalveillance.gouv.fr écrivent 19 h ; le ministère de la Justice gère le numéro) | justice.fr et service-public.gouv.fr, F1520 |
 | 33700, par SMS ou en ligne, pour les SMS et les appels | arcep.fr |
 | SMS suspect : ne pas toucher le lien, le transférer au 33700 sans rien ajouter, c'est gratuit | service-public.gouv.fr, F33267, et arcep.fr |
@@ -151,7 +151,6 @@ Lus en entier le 1er janvier 2027, et conformes à nos textes :
 | Ne jamais encaisser l'argent d'un autre | abe-infoservice.fr, « mule » |
 | Vérification du nom avant un virement, depuis le 9 octobre 2025 | abe-infoservice.fr |
 | Contester un paiement : 13 mois, ou 70 jours hors de l'Espace économique européen | banque-france.fr, « carte de paiement » |
-| Serveur interbancaire d'opposition : 0 892 705 705, 0,35 € la minute plus le prix de l'appel | banque-france.fr, « carte de paiement » |
 
 Confirmés seulement par un moteur de recherche, car ces sites refusent les lectures automatiques. **À ouvrir à la main avant la mise en ligne :**
 

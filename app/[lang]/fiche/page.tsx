@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/fiche">): 
 export default async function PrintableSheetPage({ params }: PageProps<"/[lang]/fiche">) {
   const lang = toLang((await params).lang);
   const text = texts[lang];
-  const { infoScam, cardBlocking, victimSupport } = contacts[lang];
+  const { infoScam, victimSupport } = contacts[lang];
 
   return (
     <div className="container page-main">
@@ -94,7 +94,7 @@ export default async function PrintableSheetPage({ params }: PageProps<"/[lang]/
         <section>
           <h3>{text.numbers}</h3>
           <dl className={styles.numbers}>
-            {[infoScam, cardBlocking, victimSupport].map((contact) => (
+            {[infoScam, victimSupport].map((contact) => (
               <div key={contact.dial}>
                 <dt>{contact.name}</dt>
                 <dd>

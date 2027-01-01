@@ -111,7 +111,7 @@ export const sources = {
     url: "https://www.service-public.gouv.fr/particuliers/actualites/A18024",
   },
   cardBlocking: {
-    label: "La carte de paiement et le numéro pour la bloquer",
+    label: "La carte de paiement : la bloquer, contester, se faire rembourser",
     publisher: "Banque de France",
     url: "https://www.banque-france.fr/fr/a-votre-service/particuliers/mieux-connaitre-moyens-paiement/carte-paiement",
   },

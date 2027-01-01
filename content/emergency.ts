@@ -97,15 +97,14 @@ export const emergencySteps: EmergencyStep[] = [
     title: { fr: "Faites bloquer votre carte", en: "Have your card blocked" },
     text: {
       fr: [
-        "Appelez votre banque, avec le numéro au dos de votre carte ou sur un relevé. Dites : « Je veux bloquer ma carte et contester une opération. »",
-        "Vous ne trouvez pas le numéro ? Appelez celui-ci :",
+        "Appelez votre banque. Son numéro est au dos de votre carte, sur un relevé ou dans son application. Dites : « Je veux bloquer ma carte et contester une opération. »",
+        "Beaucoup de banques permettent aussi de bloquer la carte soi-même, dans leur application.",
       ],
       en: [
-        "Call your bank, with the number on the back of your card or on a statement. Say: “I want to block my card and dispute a payment.”",
-        "You cannot find the number? In France, call this one:",
+        "Call your bank. Its number is on the back of your card, on a statement or in its app. Say: “I want to block my card and dispute a payment.”",
+        "Many banks also let you block the card yourself, in their app.",
       ],
     },
-    contacts: ["cardBlocking"],
   },
   {
     id: "transfer",
